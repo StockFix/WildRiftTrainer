@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Patch-aware Wild Rift build analysis." />
+    <title>Wild Rift Trainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top">Wild Rift <span>Trainer</span></a>
+      <div class="patch-badge">Patch <strong id="patch-label">7.2e</strong></div>
+    </header>
+    <main id="top" class="shell">
+      <section class="hero">
+        <p class="eyebrow">Deterministic build analysis</p>
+        <h1>Make your next item count.</h1>
+        <p class="lede">Compare builds, inspect gold efficiency, and keep every result tied to a patch and source.</p>
+      </section>
+      <nav class="tabs" aria-label="Main navigation">
+        <button class="tab active" data-view="calculator">Build calculator</button>
+        <button class="tab" data-view="explorer">Build explorer</button>
+        <button class="tab" data-view="catalog">Item catalog</button>
+      </nav>
+      <section id="calculator" class="view active" aria-labelledby="calculator-title">
+        <div class="section-heading"><div><p class="eyebrow">Build calculator</p><h2 id="calculator-title">Assemble a build</h2></div><button id="clear-build" class="button secondary">Clear</button></div>
+        <div class="calculator-grid"><div><label for="item-select">Add an item</label><div class="add-row"><select id="item-select"></select><button id="add-item" class="button">Add</button></div><ol id="build-list" class="build-list"></ol></div><aside id="build-result" class="result-card"></aside></div>
+      </section>
+      <section id="explorer" class="view" aria-labelledby="explorer-title">
+        <div class="section-heading"><div><p class="eyebrow">Build explorer</p><h2 id="explorer-title">Darius · Baron Lane</h2></div><label class="filter">Minimum games <input id="minimum-games" type="number" value="0" min="0" step="100" /></label></div>
+        <div class="table-wrap"><table><thead><tr><th>Build</th><th>Games</th><th>Win rate</th><th>Source</th></tr></thead><tbody id="build-table"></tbody></table></div>
+      </section>
+      <section id="catalog" class="view" aria-labelledby="catalog-title"><div class="section-heading"><div><p class="eyebrow">Item catalog</p><h2 id="catalog-title">Patch-aware item values</h2></div><p class="muted">Base values from the active fixture.</p></div><div id="item-grid" class="item-grid"></div></section>
+      <footer><span>Data is a versioned fixture, not official Riot data.</span><span>Source: <strong id="source-label"></strong> · Captured <strong id="capture-label"></strong></span></footer>
+    </main>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

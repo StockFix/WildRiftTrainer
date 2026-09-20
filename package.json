@@ -1,0 +1,11 @@
+{
+  "name": "wildrift-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A deterministic, patch-aware Wild Rift build trainer.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/domain.js && node --check src/app.js"
+  }
+}

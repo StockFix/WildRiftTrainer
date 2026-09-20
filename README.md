@@ -6,7 +6,7 @@ The product starts with a data MVP: gold efficiency, tier lists and build compar
 
 ## State
 
-The repository contains the initial specification and architectural documentation. There is no implementation yet.
+The repository contains the initial specification, architectural documentation and a working static MVP. The MVP uses versioned fixtures and deterministic client-side calculations; external ingestion and persistence remain future phases.
 
 ## Documentation
 
@@ -17,6 +17,18 @@ The repository contains the initial specification and architectural documentatio
 - [`docs/roadmap.md`](./docs/roadmap.md): delivery phases and exit criteria.
 - [`docs/sdd/README.md`](./docs/sdd/README.md): index of detailed system design documents (SDD), including application boundaries, persistence and import operations.
 - [`docs/adr/0001-scope-and-data-provenance.md`](./docs/adr/0001-scope-and-data-provenance.md): decisions on scope and provenance.
+
+## Run locally
+
+The application is a dependency-free static site. With Node.js installed:
+
+```bash
+python3 -m http.server 4173
+```
+
+Open `http://127.0.0.1:4173/`. Run the domain checks with `npm test` and `npm run check`.
+
+GitHub Pages deployment is configured in `.github/workflows/deploy.yml` and runs on every push to `main`.
 
 ## Initial principles
 
