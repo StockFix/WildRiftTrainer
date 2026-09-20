@@ -1,34 +1,34 @@
-# SDD: Índice de diseño del sistema
+# SDD: System Design Index
 
-## Propósito
+## Purpose
 
-Estos documentos describen cómo debe funcionar Wild Rift Trainer antes de escribir la implementación. Son contratos de diseño, no una garantía de que una fuente externa proporcione todos los datos.
+These documents describe how Wild Rift Trainer should work before writing the implementation. They are design contracts, not a guarantee that all data is provided by an external source.
 
-## Orden de lectura
+## Reading order
 
-1. `00-system-context.md`: límites, actores, flujos y estados globales.
-2. `01-domain-and-data.md`: entidades, invariantes y versionado.
-3. `02-data-pipeline.md`: importación, validación, publicación y auditoría.
-4. `03-gold-efficiency.md`: fórmulas y tratamiento de incertidumbre.
-5. `04-build-explorer-calculator.md`: catálogo, calculadora y comparación.
-6. `05-rankings-and-tier-lists.md`: estadísticas, filtros y ordenación.
-7. `06-match-analysis-ocr.md`: captura, OCR y revisión humana.
-8. `07-recommender.md`: motor de amenazas y recomendaciones.
-9. `08-api-and-frontend.md`: contratos de aplicación y UX.
-10. `09-testing-security-operations.md`: calidad, seguridad, observabilidad y despliegue.
+1. `00-system-context.md`: limits, actors, flows and global states.
+2. `01-domain-and-data.md`: entities, invariants and versioning.
+3. `02-data-pipeline.md`: import, validation, publication and audit.
+4. `03-gold-efficiency.md`: formulas and treatment of uncertainty.
+5. `04-build-explorer-calculator.md`: catalog, calculator and comparison.
+6. `05-rankings-and-tier-lists.md`: statistics, filters and sorting.
+7. `06-match-analysis-ocr.md`: Capture, OCR and human review.
+8. `07-recommender.md`: Threat and recommendation engine.
+9. `08-api-and-frontend.md`: Application contracts and UX.
+10. `09-testing-security-operations.md`: quality, security, observability and deployment.
 
-## Estado
+## State
 
-- `propuesto`: diseñado pero no implementado.
-- `aceptado`: decisión válida para la siguiente implementación.
-- `en revisión`: requiere una decisión del equipo.
-- `obsoleto`: reemplazado por otro SDD o ADR.
+- `proposed`: designed but not implemented.
+- `accepted`: valid decision for the next implementation.
+- 'in review': requires a team decision.
+- `obsolete`: replaced by another SDD or ADR.
 
-Todos los SDD de este índice están en estado `propuesto` hasta que una implementación los valide.
+All SDDs in this index are in `proposed` state until an implementation validates them.
 
-## Convenciones
+## Conventions
 
-- Los identificadores son estables y no dependen del nombre traducido.
-- Las cantidades monetarias de objetos se expresan en oro entero.
-- Los porcentajes se almacenan como valores decimales o puntos base, pero se presentan redondeados únicamente en la interfaz.
-- Cada resultado que pueda influir en una decisión de jugador debe incluir explicación y procedencia.
+- Identifiers are stable and do not depend on the translated name.
+- Monetary amounts of items are expressed in whole gold.
+- Percentages are stored as decimal values or base points, but are presented rounded only in the interface.
+- Each result that may influence a player's decision must include an explanation and provenance.

@@ -1,96 +1,96 @@
-# SDD-09: Testing, seguridad, observabilidad y operación
+# SDD-09: Testing, security, observability and operation
 
-- **Estado:** propuesto
-- **Objetivo:** establecer las barreras necesarias para publicar una aplicación de datos confiable.
+- **Status:** proposed
+- **Goal:** establish the barriers necessary to publish a reliable data application.
 
-## Pirámide de pruebas
+## Test pyramid
 
-### Dominio
+### Domain
 
-Pruebas puras para fórmulas, invariantes, compatibilidad de parches, ranking, muestras y reglas.
+Pure testing for formulas, invariants, patch compatibility, ranking, samples and rules.
 
-### Contratos
+### Contracts
 
-Pruebas de serialización de API, errores, paginación, metadata y compatibilidad de versiones.
+Tested API serialization, errors, pagination, metadata and version compatibility.
 
-### Integración
+### Integration
 
-Pruebas de importación con fixtures, persistencia, transacciones, idempotencia y publicación.
+Import tests with fixtures, persistence, transactions, idempotence and publication.
 
 ### UI
 
-Pruebas de flujos críticos: filtrar, calcular, comparar, ver procedencia, estados vacíos y accesibilidad.
+Testing critical flows: filter, calculate, compare, view provenance, empty states and accessibility.
 
-### Aceptación
+### Acceptance
 
-Escenarios completos con datos sintéticos: seleccionar parche, buscar campeón, comparar builds y explicar una métrica.
+Complete scenarios with synthetic data: select patch, search for champion, compare builds and explain a metric.
 
-No depender de scraping o APIs externas en la suite principal.
+Do not depend on scraping or external APIs in the main suite.
 
-## Seguridad
+## Security
 
-- Separar cliente público, API de consulta y operaciones administrativas.
-- Autenticar y autorizar importaciones y aprobaciones.
-- Validar tamaño y tipo de archivos de imagen.
-- Eliminar EXIF y aplicar límites de procesamiento OCR.
-- Escapar nombres y texto externo para evitar XSS.
-- Rate limit para búsqueda, cálculo y subida de imágenes.
-- No registrar tokens, imágenes, cookies ni payloads sensibles.
-- Usar secretos solo en el gestor de secretos del entorno.
-- Revisar dependencias y fijar versiones reproducibles.
-- Mantener CORS mínimo y CSP explícita.
+- Separate public client, query API and administrative operations.
+- Authenticate and authorize imports and approvals.
+- Validate size and type of image files.
+- Remove EXIF and apply OCR processing limits.
+- Escape names and external text to avoid XSS.
+- Rate limit for image search, calculation and upload.
+- Do not register sensitive tokens, images, cookies or payloads.
+- Use secrets only in the environment's secrets manager.
+- Review dependencies and fix reproducible versions.
+- Maintain minimal CORS and explicit CSP.
 
-## Privacidad
+## Privacy
 
-El MVP anónimo no requiere cuentas. Si se almacenan análisis, debe existir consentimiento, retención configurable, eliminación y exportación del contenido del usuario.
+Anonymous MVP requires no accounts. If analytics are stored, there must be consent, configurable retention, deletion and export of user content.
 
-## Observabilidad
+## Observability
 
-Métricas mínimas:
+Minimum metrics:
 
-- latencia y errores por ruta;
-- consultas por parche;
-- porcentaje de resultados sin datos;
-- importaciones aceptadas y rechazadas;
-- errores de mapping;
-- tiempo de cálculo;
-- tamaño y estado de cola OCR;
-- tasa de campos OCR confirmados o corregidos.
+- latency and errors per route;
+- patch queries;
+- percentage of results without data;
+- accepted and rejected imports;
+- mapping errors;
+- calculation time;
+- OCR queue size and status;
+- rate of confirmed or corrected OCR fields.
 
-Logs estructurados deben incluir correlación, operación, versión y resultado, sin contenido sensible.
+Structured logs should include correlation, operation, version and result, without sensitive content.
 
-## Backups y recuperación
+## Backups and recovery
 
-- Backups cifrados de datos publicados y configuración.
-- Restaurar periódicamente en un entorno aislado.
-- Documentar RPO y RTO antes de producción.
-- Conservar al menos una copia fuera del servidor principal.
-- No depender de reconstruir históricos desde una fuente externa que puede desaparecer.
+- Encrypted backups of published data and configuration.
+- Restore periodically in an isolated environment.
+- Document RPO and RTO before production.
+- Keep at least one copy outside the main server.
+- Do not depend on reconstructing historical data from an external source that may disappear.
 
-## Despliegue
+## Deployment
 
-- Separar entornos local, staging y producción.
-- Validar fixtures y migraciones antes de desplegar.
-- Publicar de forma atómica.
-- Tener rollback de aplicación y datos.
-- Ejecutar health checks de API, persistencia y fuente de datos.
-- No permitir que una importación rompa la consulta del último snapshot válido.
+- Separate local, staging and production environments.
+- Validate fixtures and migrations before deploying.
+- Publish atomically.
+- Have application and data rollback.
+- Run API, persistence and data source health checks.
+- Do not allow an import to break the query for the last valid snapshot.
 
-## Calidad de datos
+## Data quality
 
-Panel de control con:
+Control panel with:
 
-- última importación por fuente;
-- cobertura por parche y región;
-- filas con warnings;
-- snapshots próximos a obsolescencia;
-- cambios de definición detectados;
-- métricas sin valor base.
+- last import by source;
+- coverage by patch and region;
+- rows with warnings;
+- snapshots close to obsolescence;
+- definition changes detected;
+- metrics without base value.
 
-## Criterios de salida
+## Exit criteria
 
-- Hay pruebas automáticas para cada cálculo central.
-- Un fallo de fuente externa no tumba la aplicación pública.
-- Se puede identificar y revertir una publicación.
-- No aparecen secretos en logs o respuestas.
-- Existe un procedimiento probado de backup y recuperación.
+- There are automatic tests for each core calculation.
+- A failure from an external source does not bring down the public application.
+- A post can be identified and reverted.
+- Secrets do not appear in logs or responses.
+- There is a proven backup and recovery procedure.

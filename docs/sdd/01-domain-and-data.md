@@ -1,78 +1,77 @@
-# SDD-01: Dominio, entidades y versionado
+# SDD-01: Domain, entities and versioning
 
-- **Estado:** propuesto
-- **Objetivo:** fijar el modelo conceptual y las invariantes que no debe romper ninguna implementación.
+- **Status:** proposed
+- **Objective:** to establish the conceptual model and the invariants that should not break any implementation.
 
-## Identidad y localización
+## Identity and location
 
-Cada entidad de gameplay tiene un ID estable interno y nombres localizados separados. Cambiar una traducción no crea un objeto nuevo. Si una fuente usa otro ID, el adaptador mantiene un mapa de correspondencia versionado.
+Each gameplay entity has an internal stable ID and separate localized names. Changing a translation does not create a new object. If a source uses another ID, the adapter maintains a versioned mapping.
 
-## Entidades
+## Entities
 
 ### Patch
 
-Representa un estado de reglas del juego. Tiene ID, nombre visible, fechas, estado y notas. Dos snapshots de parches distintos no son intercambiables.
+It represents a state of the rules of the game. It has ID, display name, dates, status and notes. Two snapshots of different patches are not interchangeable.
 
 ### Champion
 
-Representa un campeón en un parche. Sus etiquetas de rol, daño y utilidad son datos versionados, no atributos universales.
+Represents a champion on a patch. Its role, damage, and utility tags are versioned data, not universal attributes.
 
 ### Item
 
-Representa un objeto comprable o componente. Incluye coste, estadísticas explícitas, pasivas, activas, tags, componentes y objetos resultantes.
+Represents a purchasable object or component. Includes cost, explicit, passive, active statistics, tags, components and resulting objects.
 
 ### Build
 
-Es una secuencia de objetos asociada a campeón, rol, parche y fuente. El orden es semántico: primer, segundo y posteriores objetos pueden tener estadísticas distintas.
+It is a sequence of objects associated with champion, role, patch and source. The order is semantic: first, second and subsequent objects can have different statistics.
 
 ### StatisticSnapshot
 
-Es una medición capturada en un momento y contexto concretos. Incluye partidas, victorias, pick rate cuando exista, win rate derivado, muestra, región, rango, rol, fecha y fuente.
+It is a measurement captured at a specific time and context. Includes games, wins, pick rate where applicable, derived win rate, sample, region, rank, role, date and source.
 
 ### Source
 
-Describe de dónde procede un dato, cómo se obtuvo, qué cobertura tiene y cuándo se revisaron sus condiciones de uso.
+Describes where a piece of data comes from, how it was obtained, what coverage it has, and when its conditions of use were revised.
 
 ### GoldValueTable
 
-Mapea una estadística explícita a un valor base de oro en un parche. La tabla también documenta si el valor es directo, derivado o provisional.
+Maps an explicit stat to a base gold value in a patch. The table also documents whether the value is direct, derived, or provisional.
 
 ### DerivedMetric
 
-Resultado calculado desde entidades versionadas. Nunca se edita manualmente; se recalcula cuando cambian los inputs.
+Calculated result from versioned entities. It is never edited manually; It is recalculated when the inputs change.
 
-## Invariantes
+## Invariants
 
-- No puede existir `wins > games`.
-- Un win rate publicado requiere `games > 0`.
-- `winRate = wins / games * 100` y se redondea solo al presentar.
-- Build, campeón, objetos y snapshot deben ser compatibles con el mismo parche.
-- Un objeto repetido debe rechazarse si las reglas del juego no lo permiten.
-- Un cálculo completo debe tener valor para cada estadística explícita incluida.
-- Las pasivas no cuantificadas no entran silenciosamente en la eficiencia.
-- Los snapshots publicados son inmutables.
-- Reimportar el mismo dataset debe ser idempotente.
+- `wins > games`.
+- A published win rate requires `games > 0`.
+- `winRate = wins / games * 100` cannot exist and is rounded only when presenting.
+- Build, champion, items and snapshot must be compatible with the same patch.
+- A repeated object must be rejected if the game rules do not allow it.
+- A complete calculation must have value for each explicit statistic included.
+- Unquantified passives do not enter efficiency silently.
+- Published snapshots are immutable.
+- Reimporting the same dataset must be idempotent.
 
-## Estados de publicación
+## Publication statuses
 
 ```text
 draft → validated → approved → published
    ↘ invalid        ↘ rejected
 published → stale
 ```
+`stale` means that the data should not be the default for new queries, but retains historical value.
 
-`stale` significa que el dato no debe ser el predeterminado para nuevas consultas, pero conserva valor histórico.
+## Versioning
 
-## Versionado
+- Static data is versioned by patch.
+- Statistics datasets are identified by content hash and capture metadata.
+- Recommender rules have a standalone version.
+- A data correction creates a new snapshot with reason and author; it does not silently modify the previous one.
 
-- Los datos estáticos se versionan por parche.
-- Los datasets de estadísticas se identifican por hash de contenido y metadata de captura.
-- Las reglas del recomendador tienen una versión independiente.
-- Una corrección de datos crea un nuevo snapshot con motivo y autor; no modifica silenciosamente el anterior.
+## Exit criteria
 
-## Criterios de salida
-
-- El modelo no necesita nombres de proveedor en el dominio principal.
-- Se pueden representar datos incompletos sin usar valores inventados.
-- La compatibilidad de parche se valida antes de calcular o publicar.
-- Un registro histórico puede reproducirse con sus inputs y versión de reglas.
+- The model does not need provider names in the main domain.
+- Incomplete data can be represented without using invented values.
+- Patch compatibility is validated before calculating or publishing.
+- A historical record can be reproduced with its inputs and rules version.

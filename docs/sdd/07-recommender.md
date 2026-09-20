@@ -1,39 +1,39 @@
-# SDD-07: Motor de recomendación contextual
+# SDD-07: Contextual recommendation engine
 
-- **Estado:** propuesto para fase posterior
-- **Objetivo:** recomendar respuestas de itemización explicables frente a una composición y un momento de partida.
+- **Status:** proposed for later phase
+- **Objective:** recommend explainable itemization responses regarding a composition and a starting moment.
 
-## Principio
+## Principle
 
-El motor no predice una victoria. Evalúa si la build cubre amenazas identificables y propone alternativas basadas en reglas versionadas, datos del parche y estado confirmado.
+The engine does not predict a victory. Evaluates whether the build covers identifiable threats and proposes alternatives based on versioned rules, patch data, and confirmed status.
 
-## Entrada
+## Entrance
 
-- parche;
-- campeón y rol del jugador;
-- objetos actuales y orden;
-- oro disponible si se conoce;
-- campeones enemigos y aliados;
-- objetos enemigos si están confirmados;
-- etiquetas de amenaza;
-- minuto o fase de partida si se conoce;
-- reglas activas y su versión.
+- patch;
+- champion and player role;
+- current objects and order;
+- gold available if known;
+- enemy and allied champions;
+- enemy objects if confirmed;
+- threat tags;
+- minute or phase of departure if known;
+- active rules and their version.
 
-## Salida
+## Exit
 
-Cada recomendación contiene:
+Each recommendation contains:
 
-- objeto o acción de compra sugerida;
-- prioridad;
-- condición activada;
-- amenaza cubierta;
-- alternativa;
-- evidencia de datos;
-- limitaciones;
-- confianza cualitativa: alta, media o baja;
-- versión de reglas.
+- suggested purchase object or action;
+- priority;
+- condition activated;
+- covered threat;
+- alternative;
+- data evidence;
+- limitations;
+- qualitative confidence: high, medium or low;
+- rules version.
 
-## Etiquetas iniciales
+## Initial tags
 
 - `heavy_healing`;
 - `high_magic_burst`;
@@ -45,49 +45,48 @@ Cada recomendación contiene:
 - `multiple_assassins`;
 - `split_push_pressure`.
 
-Las etiquetas tienen condiciones versionadas por parche. No se activan únicamente por el nombre de un campeón si la configuración del parche no lo confirma.
+Tags have patch versioned conditions. They are not activated solely by a champion's name if the patch settings do not confirm this.
 
-## Reglas
+## Rules
 
-Una regla tiene ID, parche, prioridad, condiciones, soluciones, excepciones, explicación y tests. Ejemplo conceptual:
+A rule has ID, patch, priority, conditions, solutions, exceptions, explanation and tests. Conceptual example:
 
 ```text
-si amenaza = heavy_healing
-y existe una solución anti-curación compatible con el campeón
-y no está cubierta por la build
-entonces recomendarla con explicación y alternativas
+if threat = heavy_healing
+and a compatible anti-healing solution exists for the champion
+and it is not covered by the build
+then recommend it with an explanation and alternatives
 ```
+The rules should not impose a single purchase when there are multiple valid answers.
 
-Las reglas no deben imponer una compra única cuando existen varias respuestas válidas.
+## Prioritization
 
-## Priorización
+Sort by:
 
-Ordenar por:
+1. confirmed threat and severity;
+2. lack of response in the build;
+3. champion and role support;
+4. moment and gold available;
+5. explicit efficiency;
+6. contextual statistical evidence.
 
-1. amenaza confirmada y severidad;
-2. ausencia de respuesta en la build;
-3. compatibilidad con campeón y rol;
-4. momento y oro disponible;
-5. eficiencia explícita;
-6. evidencia estadística contextual.
+If essential context is missing, return conditional questions or recommendations.
 
-Si falta contexto esencial, devolver preguntas o recomendaciones condicionales.
+## Assessment
 
-## Evaluación
+Create annotated cases with input, expected threat, acceptable objects and minimal explanation. Measure coverage of threats, false positives, impossible recommendations and clarity of explanation. The accuracy of win rate cannot be the only criterion.
 
-Crear casos anotados con input, amenaza esperada, objetos aceptables y explicación mínima. Medir cobertura de amenazas, falsos positivos, recomendaciones imposibles y claridad de explicación. La exactitud de win rate no puede ser el único criterio.
+## Boundaries
 
-## Límites
+- Do not affirm that an object was obligatory unless the rule defines it and the evidence supports it.
+- Do not recommend against an unconfirmed threat.
+- Do not use unconfirmed OCR as definitive input.
+- Do not automate purchase or interaction with the game client.
 
-- No afirmar que un objeto era obligatorio salvo que la regla lo defina y la evidencia lo sostenga.
-- No recomendar contra una amenaza no confirmada.
-- No usar OCR no confirmado como input definitivo.
-- No automatizar compra ni interacción con el cliente del juego.
+## Acceptance criteria
 
-## Criterios de aceptación
-
-- Toda recomendación explica su condición.
-- El resultado cambia al cambiar el parche o la versión de reglas.
-- Las recomendaciones imposibles se filtran.
-- Los casos ambiguos muestran alternativas y baja confianza.
-- El motor se puede ejecutar offline con fixtures.
+- Every recommendation explains its condition.
+- The result changes when changing the patch or rules version.
+- Impossible recommendations are filtered.
+- Ambiguous cases show alternatives and low confidence.
+- The motor can be run offline with fixtures.

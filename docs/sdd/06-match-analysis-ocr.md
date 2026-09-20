@@ -1,76 +1,75 @@
-# SDD-06: Análisis de partidas mediante OCR
+# SDD-06: Analysis of games using OCR
 
-- **Estado:** propuesto para fase posterior
-- **Objetivo:** convertir una captura de pantalla final en datos revisables sin fingir certeza.
+- **Status:** proposed for later phase
+- **Goal:** convert a final screenshot into reviewable data without feigning certainty.
 
-## Alcance
+## Scope
 
-La primera versión acepta una captura de la pantalla de resultados. No captura la pantalla continuamente, no inspecciona el proceso del juego y no opera como overlay.
+The first version accepts a screenshot of the results screen. It does not capture the screen continuously, it does not inspect the game process and it does not operate as an overlay.
 
-## Flujo
+## Flow
 
 ```text
 Subir imagen
    ↓
-Validar formato y tamaño
+Validate format and size
    ↓
-Preprocesar localmente o en servicio aislado
+Preprocess locally or in an isolated service
    ↓
-Detectar regiones de interés
+Detect regions of interest
    ↓
-OCR de nombres y números
+OCR names and numbers
    ↓
-Reconocimiento de iconos
+Recognize icons
    ↓
-Mapear a IDs canónicos
+Map to canonical IDs
    ↓
-Mostrar confianza y pedir confirmación
+Show confidence and request confirmation
    ↓
-Crear análisis efímero
+Create an ephemeral analysis
 ```
+## Extracted data
 
-## Datos extraídos
+- player champion;
+- allied and enemy champions;
+- items per player;
+- visible order if the capture allows it;
+- game result;
+- visible statistics;
+- capture language;
+- coordinates and confidence of each detection.
 
-- campeón del jugador;
-- campeones aliados y enemigos;
-- objetos por jugador;
-- orden visible si la captura lo permite;
-- resultado de partida;
-- estadísticas visibles;
-- idioma de la captura;
-- coordenadas y confianza de cada detección.
+## Human review
 
-## Revisión humana
+Each field can be in `detected`, `confirmed`, `corrected` or `unresolved` state. An analysis is not used to recommend if it contains unconfirmed critical fields.
 
-Cada campo puede estar en estado `detected`, `confirmed`, `corrected` o `unresolved`. Un análisis no se usa para recomendar si contiene campos críticos sin confirmar.
+The UI should show evidence clippings next to the detected value. The user can replace a detection with a value from the patch catalog.
 
-La UI debe mostrar recortes de evidencia al lado del valor detectado. El usuario puede sustituir una detección por un valor del catálogo del parche.
+## Privacy
 
-## Privacidad
+- Process locally when feasible.
+- Do not use the image to train models without separate consent.
+- Do not keep the image beyond the configured retention.
+- Remove EXIF metadata.
+- Do not record the image or its content in logs.
 
-- Procesar localmente cuando sea viable.
-- No usar la imagen para entrenar modelos sin consentimiento separado.
-- No conservar la imagen más allá de la retención configurada.
-- Eliminar metadatos EXIF.
-- No registrar la imagen ni su contenido en logs.
+## Errors
 
-## Errores
+- illegible image;
+- insufficient resolution;
+- unsupported screen layout;
+- language not supported;
+- unidentifiable patch;
+- non-mappable champion or item;
+- covered elements.
 
-- imagen ilegible;
-- resolución insuficiente;
-- diseño de pantalla no compatible;
-- idioma no soportado;
-- parche no identificable;
-- campeón u objeto no mapeable;
-- elementos tapados.
+In each case you should ask for correction or reject the analysis, not complete it by intuition.
 
-En cada caso se debe pedir corrección o rechazar el análisis, no completar por intuición.
+## Acceptance criteria
 
-## Criterios de aceptación
-
-- Una captura válida produce una lista editable de detecciones.
-- Cada detección tiene confianza y evidencia.
-- El usuario puede corregir todos los campos críticos.
-- La imagen se elimina según retención.
-- Un análisis no confirmado no genera una conclusión definitiva.
-- El sistema funciona con una colección de fixtures anotados sin usar capturas reales en pruebas automatizadas.
+- A valid capture produces an editable list of detections.
+- Each detection has confidence and evidence.
+- User can correct all critical fields.
+- The image is deleted based on retention.
+- An unconfirmed analysis does not generate a definitive conclusion.
+- The system works with a collection of annotated fixtures without using real captures in automated tests.

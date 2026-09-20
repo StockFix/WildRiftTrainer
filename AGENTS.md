@@ -1,40 +1,40 @@
-# Instrucciones del repositorio
+# Repository instructions
 
-## Misión
+## Mission
 
-Wild Rift Trainer es una aplicación web para analizar campeones, objetos y builds de Wild Rift mediante datos versionados por parche, cálculos reproducibles y recomendaciones explicables.
+Wild Rift Trainer is a web application for analyzing Wild Rift champions, items, and builds using patch-versioned data, reproducible calculations, and explainable recommendations.
 
-## Documentos que deben leerse
+## Documents to be read
 
-Antes de cambiar el dominio, leer `CONTEXT.md`.
-Antes de implementar una capacidad, leer el SDD correspondiente en `docs/sdd/` y la especificación funcional en `docs/specs/`.
-Las decisiones difíciles de revertir viven en `docs/adr/`.
+Before changing the domain, read `CONTEXT.md`.
+Before implementing a capability, read the corresponding SDD in `docs/sdd/` and the functional specification in `docs/specs/`.
+Decisions that are difficult to reverse live in `docs/adr/`.
 
-## Reglas de calidad
+## Quality rules
 
-- Todo dato de gameplay debe indicar parche, fuente, fecha de captura y contexto disponible.
-- No mezclar estadísticas de parches, regiones, rangos o roles diferentes.
-- Separar datos observados, datos derivados y recomendaciones.
-- Preferir cálculos deterministas, puros y reproducibles.
-- No presentar correlación estadística como causalidad.
-- No ocultar muestras pequeñas, datos parciales o incertidumbre.
-- Toda importación debe validarse antes de publicarse.
-- Los snapshots históricos son inmutables; una actualización crea una nueva versión.
-- Las pruebas deben cubrir comportamiento observable y casos límite del dominio.
-- Toda tarea termina con pruebas ejecutadas, documentación actualizada y estado del repositorio limpio, salvo cambios intencionados.
+- All gameplay data must indicate patch, source, capture date and available context.
+- Do not mix statistics from different patches, regions, ranks or roles.
+- Separate observed data, derived data and recommendations.
+- Prefer deterministic, pure and reproducible calculations.
+- Do not present statistical correlation as causality.
+- Do not hide small samples, partial data or uncertainty.
+- All imports must be validated before being published.
+- Historical snapshots are immutable; an update creates a new version.
+- Tests should cover observable behavior and domain edge cases.
+- Every task ends with tests executed, documentation updated, and the state of the repository clean, except for intentional changes.
 
-## Seguridad y cumplimiento
+## Security and compliance
 
-- No almacenar credenciales de Riot ni pedir contraseñas del usuario.
-- No implementar automatización de acciones dentro del juego.
-- No implementar overlay en tiempo real sin una decisión específica sobre seguridad, políticas y arquitectura.
-- Revisar condiciones de uso de cualquier fuente externa antes de automatizar su ingesta o redistribuir sus datos.
-- Tratar capturas de partidas como datos potencialmente sensibles y eliminarlas según la política de retención definida.
+- Do not store Riot credentials or ask for user passwords.
+- Do not implement automation of actions within the game.
+- Do not implement overlay in real time without a specific decision on security, policies and architecture.
+- Review conditions of use of any external source before automating their ingestion or redistributing their data.
+- Treat game captures as potentially sensitive data and delete them according to the defined retention policy.
 
-## Alcance inicial
+## Initial scope
 
-El MVP incluye catálogo de objetos y campeones, eficiencia de oro, calculadora de builds, rankings y tier lists con procedencia. OCR de capturas, análisis de partidas y recomendador contextual son fases posteriores, pero sus contratos se documentan desde el inicio para evitar decisiones incompatibles.
+The MVP includes a catalog of items and champions, gold efficiency, build calculator, rankings and tier lists with provenance. OCR of screenshots, game analysis and contextual recommender are later phases, but their contracts are documented from the beginning to avoid incompatible decisions.
 
-## Cambios de documentación
+## Documentation changes
 
-Si una implementación contradice un SDD, actualizar primero el SDD o registrar un ADR. No resolver contradicciones únicamente en código.
+If an implementation contradicts an SDD, update the SDD first or register an ADR. Do not resolve contradictions solely in code.

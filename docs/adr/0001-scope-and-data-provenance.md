@@ -1,54 +1,54 @@
-# ADR 0001: MVP determinista y datos con procedencia
+# ADR 0001: Deterministic MVP and provenance data
 
-- **Estado:** aceptada
-- **Fecha:** 2026-09-19
+- **Status:** accepted
+- **Date:** 2026-09-19
 
-## Contexto
+## Context
 
-Wild Rift no ofrece, según la información disponible para este proyecto, una API pública global que garantice historiales y estadísticas de partidas para todos los mercados. Las fuentes alternativas pueden variar en cobertura, licencia, frecuencia de actualización y precisión. Al mismo tiempo, el producto necesita ser útil antes de resolver una ingesta completamente automatizada.
+Wild Rift does not offer, according to the information available for this project, a global public API that guarantees match histories and statistics for all markets. Alternative sources may vary in coverage, license, update frequency and accuracy. At the same time, the product needs to be useful before solving a fully automated ingestion.
 
-## Decisión
+## Decision
 
-El primer producto será un MVP determinista basado en datasets versionados, fixtures y snapshots con procedencia explícita. La eficiencia de oro y los rankings se calcularán con lógica propia y reproducible. La aplicación mostrará parche, fecha, fuente, cobertura y tamaño de muestra junto a cada resultado.
+The first product will be a deterministic MVP based on versioned datasets, fixtures and snapshots with explicit provenance. Gold efficiency and rankings will be calculated with proprietary and reproducible logic. The app will display patch, date, source, coverage, and sample size next to each result.
 
-Las fuentes externas se integrarán mediante adaptadores aislados. Ninguna fuente se tratará como oficial sin evidencia verificable. Los datos históricos se conservarán como snapshots y no se sobrescribirán silenciosamente.
+External sources will be integrated using isolated adapters. No source will be treated as official without verifiable evidence. Historical data will be preserved as snapshots and will not be silently overwritten.
 
-El MVP no incluirá chat, overlay, lectura continua de pantalla ni automatización dentro de Wild Rift.
+The MVP will not include chat, overlay, continuous screen reading or automation within Wild Rift.
 
-## Alternativas consideradas
+## Alternatives considered
 
-### Esperar a una API oficial global
+### Wait for an official global API
 
-No permite entregar el producto ahora y no ofrece una fecha fiable de disponibilidad.
+It does not allow the product to be delivered now and does not offer a reliable availability date.
 
-### Depender desde el inicio de scraping de terceros
+### Relying on third-party scraping startup
 
-Acelera la apariencia de datos, pero introduce riesgos de condiciones de uso, roturas frecuentes, cobertura desconocida y dificultad para reproducir históricos.
+It speeds up data appearance, but introduces risks of usage conditions, frequent breakages, unknown coverage, and difficulty reproducing historical records.
 
-### Usar un LLM para calcular rankings
+### Use an LLM to calculate rankings
 
-No es adecuado para cálculos deterministas y dificulta explicar o reproducir el resultado.
+It is not suitable for deterministic calculations and makes it difficult to explain or reproduce the result.
 
-### Crear un overlay en tiempo real desde el inicio
+### Create a real-time overlay from scratch
 
-Tiene mayor riesgo técnico, operativo y de cumplimiento, además de requerir una fuente fiable de estado en vivo.
+It has higher technical, operational and compliance risk, in addition to requiring a reliable source of live status.
 
-## Consecuencias
+## Consequences
 
-### Positivas
+### Positive
 
-- El núcleo puede probarse sin red.
-- Los resultados son auditables.
-- Se puede cambiar la fuente sin reescribir el dominio.
-- El MVP puede empezar con una cobertura pequeña y explícita.
+- The kernel can be tested without a network.
+- The results are auditable.
+- You can change the font without rewriting the domain.
+- The MVP can start with small and explicit coverage.
 
-### Negativas
+### Negatives
 
-- La cobertura inicial será limitada.
-- Habrá trabajo periódico de actualización.
-- Las métricas no serán equivalentes a datos oficiales si la fuente no lo es.
-- Algunas recomendaciones deberán mostrar incertidumbre.
+- Initial coverage will be limited.
+- There will be periodic updating work.
+- Metrics will not be equivalent to official data if the source is not.
+- Some recommendations should show uncertainty.
 
-## Revisión
+## Revision
 
-Revisar esta decisión si aparece una fuente oficial o licenciada con cobertura suficiente, estabilidad y condiciones de redistribución compatibles con el producto.
+Review this decision if an official or licensed source appears with sufficient coverage, stability, and redistribution conditions compatible with the product.

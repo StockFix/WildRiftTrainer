@@ -1,81 +1,79 @@
-# SDD-03: Eficiencia de oro
+# SDD-03: Gold Efficiency
 
-- **Estado:** propuesto
-- **Objetivo:** definir un cálculo transparente de valor estadístico explícito.
+- **Status:** proposed
+- **Objective:** define a transparent calculation of explicit statistical value.
 
-## Alcance del cálculo
+## Calculation scope
 
-La eficiencia de oro responde a: "¿Cuánto oro representan las estadísticas explícitas del objeto usando los valores base de este parche?" No responde a: "¿Qué objeto gana más partidas?" ni incluye automáticamente utilidad, pasivas, activas o sinergia.
+Gold efficiency answers: "How much gold do the item's explicit stats represent using this patch's base values?" It doesn't answer: "Which object wins the most games?" nor does it automatically include utility, passives, actives or synergy.
 
-## Valores base
+## Base values
 
-Cada parche tiene una `GoldValueTable`. La tabla puede contener:
+Each patch has a `GoldValueTable`. The table may contain:
 
-- daño de ataque;
-- poder de habilidad;
+- attack damage;
+- ability power;
 - vida;
 - armadura;
-- resistencia mágica;
-- velocidad de ataque;
-- probabilidad de crítico;
-- velocidad de movimiento;
-- penetración u otras estadísticas cuantificables si existe una base defendible.
+- magic resistance;
+- attack speed;
+- critical chance;
+- movement speed;
+- penetration or other quantifiable statistics if a defensible base exists.
 
-Cada valor debe indicar origen, método de derivación y nivel de confianza.
+Each value must indicate origin, derivation method, and confidence level.
 
-## Fórmula
+## Formula
 
-Para un objeto `i`:
+For an `i` object:
 
 ```text
 statValue(i) = Σ cantidad(stat) × goldPerPoint(stat)
 goldEfficiency(i) = statValue(i) / itemCost(i) × 100
 ```
-
-Para una build:
+For a build:
 
 ```text
 buildStatValue = Σ statValue(item)
 buildCost = Σ itemCost(item)
 buildEfficiency = buildStatValue / buildCost × 100
 ```
+The sum must respect the restrictions of the game. Incompatible objects, unauthorized duplicates or components instead of final ones generate a domain error.
 
-La suma debe respetar las restricciones del juego. Objetos incompatibles, duplicados no permitidos o componentes en lugar de finales generan error de dominio.
+## Result states
 
-## Estados del resultado
+- `complete`: all explicit statistics have value.
+- `partial`: A rating is missing, but a clearly labeled range or subtotal can be displayed.
+- `unavailable`: there is not enough basis to calculate.
+- `superseded`: A calculation of a subsequent patch or table exists.
 
-- `complete`: todas las estadísticas explícitas tienen valor.
-- `partial`: falta una valoración, pero se puede mostrar un intervalo o subtotal claramente etiquetado.
-- `unavailable`: no hay base suficiente para calcular.
-- `superseded`: existe un cálculo de un parche o tabla posterior.
+## Passive and active
 
-## Pasivas y activas
+Passives and actives are displayed as text and tags. They only enter the formula when there is an approved, documented and context-specific quantitative function. An arbitrary value will not be assigned to produce a more attractive percentage.
 
-Las pasivas y activas se muestran como texto y tags. Solo entran en la fórmula cuando exista una función cuantitativa aprobada, documentada y específica de contexto. No se asignará un valor arbitrario para producir un porcentaje más atractivo.
+## Rounding
 
-## Redondeo
+Internal calculations retain decimal precision. The API may return full precision limited by contract. The UI displays a rounded number and allows you to open the breakdown.
 
-Los cálculos internos conservan precisión decimal. La API puede devolver precisión completa limitada por contrato. La UI muestra un número redondeado y permite abrir el desglose.
+## Borderline cases
 
-## Casos límite
+- Zero cost: invalid for a purchasable item.
+- Negative statistic: valid only if the model explicitly defines it.
+- Item without stats: zero explicit efficiency, but tactical value not evaluated.
+- Provisional base value: the result inherits the warning.
+- Patch changes: never reuse old table silently.
 
-- Coste cero: inválido para un objeto comprable.
-- Estadística negativa: válida solo si el modelo la define explícitamente.
-- Objeto sin stats: eficiencia explícita cero, pero valor táctico no evaluado.
-- Valor base provisional: el resultado hereda la advertencia.
-- Cambios de parche: nunca reutilizar la tabla anterior silenciosamente.
+## Presentation
 
-## Presentación
+The UI should show cost, estimated value, percentage, status, table used and list of included statistics. The phrase "most efficient" can only be used within the same defined patch and stat set.
 
-La UI debe mostrar coste, valor estimado, porcentaje, estado, tabla usada y lista de estadísticas incluidas. La frase "más eficiente" solo puede usarse dentro del mismo parche y conjunto de estadísticas definido.
+## Testing
 
-## Pruebas
+Covering every stat, sum of multiple stats, items without stats, incomplete table, patch changes, rounding, invalid cost, and builds with incompatible items.
 
-Cubrir cada estadística, suma de varias stats, objetos sin stats, tabla incompleta, cambios de parche, redondeos, coste inválido y build con objetos incompatibles.
+## Exit criteria
 
-## Criterios de salida
-
-- El resultado puede recalcularse desde inputs guardados.
-- Ningún valor de pasiva entra sin justificación.
-- Un usuario puede inspeccionar el desglose.
-- Dos ejecuciones con iguales inputs producen exactamente el mismo resultado.
+- The result can be recalculated from saved inputs.
+- No passive value enters without justification.
+- A user can inspect the breakdown.
+- Two executions with the same inputs produce exactly the same result.

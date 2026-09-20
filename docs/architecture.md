@@ -1,67 +1,66 @@
-# Arquitectura inicial
+# Initial architecture
 
-## Objetivo
+## Objective
 
-Separar el dominio de los datos externos y de la interfaz para que los cálculos sean reproducibles, testeables y sustituibles cuando cambie la fuente.
+Separate the domain from the external data and the interface so that the calculations are reproducible, testable and replaceable when the source changes.
 
-## Capas
+## Layers
 
-### 1. Datos de dominio
+### 1. Domain data
 
-Contiene campeones, objetos, parches, valores base, builds y snapshots estadísticos. No conoce HTTP, scraping ni componentes visuales.
+Contains champions, items, patches, base values, builds and statistical snapshots. Doesn't know HTTP, scraping or visual components.
 
-### 2. Ingesta y validación
+### 2. Ingestion and validation
 
-Convierte datasets externos a un formato canónico, valida identificadores, parche, contexto, tipos y rangos, y conserva la procedencia. Una importación inválida no debe llegar a la vista pública.
+Converts external datasets to a canonical format, validates identifiers, patch, context, types and ranges, and preserves provenance. An invalid import should not reach public view.
 
-### 3. Cálculos
+### 3. Calculations
 
-Expone operaciones puras para:
+Exposes pure operations for:
 
-- eficiencia de oro de un objeto;
-- eficiencia agregada de una build;
-- coste y estadísticas agregadas;
-- rankings con filtros y tamaño mínimo de muestra;
-- reglas tácticas futuras.
+- gold efficiency of an item;
+- added efficiency of a build;
+- cost and aggregate statistics;
+- rankings with filters and minimum sample size;
+- future tactical rules.
 
-### 4. Aplicación
+### 4. Application
 
-Orquesta consultas y comandos: explorar, comparar, calcular y publicar snapshots validados.
+Orchestrate queries and commands: explore, compare, calculate and publish validated snapshots.
 
-### 5. Presentación
+### 5. Presentation
 
-Muestra tablas, tarjetas, filtros, comparadores y explicaciones. No recalcula reglas de negocio de forma independiente.
+Shows tables, cards, filters, comparators and explanations. It does not recalculate business rules independently.
 
-## Flujo de datos
+## Data flow
 
 ```text
-Fuente externa o fixture versionado
+External source or versioned fixture
         ↓
-Adaptador de ingesta
+Ingestion adapter
         ↓
-Validación + normalización + procedencia
+Validation + normalization + provenance
         ↓
-Snapshot de datos del parche
+Patch data snapshot
         ↓
-Cálculos deterministas
+Deterministic calculations
         ↓
-Consultas de la interfaz
+UI queries
 ```
+## Important contracts
 
-## Contratos importantes
+- An `Item` must declare the patch or set of patches to which it applies.
+- A `StatisticSnapshot` must declare source, capture date, region, range, role, sample size and build.
+- An efficiency result must indicate whether it is complete or partial.
+- A ranking must include the applied ordering policy.
+- Imported data should not overwrite previous snapshots.
 
-- Un `Item` debe declarar el parche o conjunto de parches al que aplica.
-- Un `StatisticSnapshot` debe declarar fuente, fecha de captura, región, rango, rol, tamaño de muestra y build.
-- Un resultado de eficiencia debe indicar si es completo o parcial.
-- Un ranking debe incluir la política de ordenación aplicada.
-- Los datos importados no deben sobrescribir snapshots anteriores.
+## Expected evolution
 
-## Evolución prevista
+1. MVP with fixtures and versioned files.
+2. Structured persistence and import panel.
+3. Adapters from verified external sources.
+4. Assisted OCR with human confirmation.
+5. Rule-based contextual recommender.
 
-1. MVP con fixtures y archivos versionados.
-2. Persistencia estructurada y panel de importación.
-3. Adaptadores de fuentes externas verificadas.
-4. OCR asistido con confirmación humana.
-5. Recomendador contextual basado en reglas.
-
-La arquitectura no presupone que exista una API pública global de Wild Rift. Los adaptadores de datos son intercambiables y no forman parte del dominio.
+The architecture does not assume that a global Wild Rift public API exists. Data adapters are interchangeable and are not part of the domain.

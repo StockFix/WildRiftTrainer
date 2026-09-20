@@ -1,53 +1,53 @@
-# SDD-02: Pipeline de datos e importación
+# SDD-02: Data Pipeline and Import
 
-- **Estado:** propuesto
-- **Objetivo:** convertir fuentes heterogéneas en snapshots confiables sin perder procedencia.
+- **Status:** proposed
+- **Goal:** convert heterogeneous sources into reliable snapshots without losing provenance.
 
-## Principios
+## Principles
 
-1. Extraer no equivale a publicar.
-2. Normalizar no equivale a verificar.
-3. Verificar no equivale a aprobar.
-4. Los datos históricos se conservan.
-5. Una fuente no oficial se etiqueta como no oficial.
+1. Pulling is not the same as publishing.
+2. Normalizing is not equivalent to verifying.
+3. Verifying is not equivalent to approving.
+4. Historical data is preserved.
+5. An unofficial source is labeled as unofficial.
 
-## Etapas
+## Stages
 
-### Descubrimiento
+### Discovery
 
-Registrar fuente, URL, método, versión, fecha, cobertura, idioma, región, licencia o condiciones conocidas y responsable de la importación.
+Register source, URL, method, version, date, coverage, language, region, license or known conditions and responsible for the import.
 
-### Extracción
+### Extraction
 
-Obtener el material en un artefacto bruto inmutable. Guardar hash, tamaño, fecha y respuesta suficiente para reproducir o explicar el proceso.
+Obtain the material into an immutable raw artifact. Save hash, size, date and response sufficient to reproduce or explain the process.
 
-### Normalización
+### Normalization
 
-Convertir IDs, nombres, roles, objetos, campeones, números y porcentajes al esquema canónico. Los mapeos ambiguos deben producir error o revisión manual.
+Convert IDs, names, roles, items, champions, numbers and percentages to the canonical schema. Ambiguous mappings must produce error or manual review.
 
-### Validación estructural
+### Structural validation
 
-Comprobar campos obligatorios, tipos, rangos, compatibilidad con parche, IDs conocidos, valores no negativos y relaciones de build.
+Check required fields, types, ranges, patch compatibility, known IDs, non-negative values, and build relationships.
 
-### Validación semántica
+### Semantic validation
 
-Comprobar que el objeto existe en el parche, que wins no supera games, que el coste es plausible y que no se mezclan contextos.
+Check that the object exists in the patch, that wins does not exceed games, that the cost is plausible and that contexts are not mixed.
 
-### Validación estadística
+### Statistical validation
 
-Detectar muestras pequeñas, duplicados, cambios anómalos, win rates fuera de rango y saltos que requieran revisión. Esto no decide por sí solo si un dato es falso.
+Detect small samples, duplicates, anomalous changes, win rates out of range, and jumps that require review. This alone does not decide whether a piece of information is false.
 
-### Revisión y aprobación
+### Review and approval
 
-Un operador ve un informe de errores y advertencias, compara cambios con el snapshot anterior y aprueba o rechaza. Toda aprobación queda auditada.
+An operator views a report of errors and warnings, compares changes with the previous snapshot, and approves or rejects. All approval is audited.
 
-### Publicación
+### Publication
 
-Solo snapshots aprobados pasan a las consultas públicas. La publicación es transaccional: o aparece el conjunto completo validado o no aparece.
+Only approved snapshots go to public queries. The publication is transactional: either the entire validated set appears or it does not appear.
 
-## Contrato de importación
+## Import contract
 
-El formato canónico debe aceptar:
+The canonical format must accept:
 
 - `datasetId`;
 - `patchId`;
@@ -56,39 +56,39 @@ El formato canónico debe aceptar:
 - `region`;
 - `rank`;
 - `role`;
-- registros de campeón, build, objeto o estadística;
-- versión del adaptador;
-- hash del contenido original.
+- champion, build, item or stat records;
+- adapter version;
+- hash of the original content.
 
-## Idempotencia
+## Idempotence
 
-Una importación con el mismo hash, fuente, parche y contexto no crea duplicados. Si coincide parcialmente pero cambia metadata, entra como revisión.
+An import with the same hash, source, patch, and context does not create duplicates. If it partially matches but changes metadata, it enters as a revision.
 
-## Rechazos
+## Rejections
 
-Una importación se rechaza si:
+An import is rejected if:
 
-- contiene IDs desconocidos sin mapping aprobado;
-- mezcla parches;
-- no puede demostrar el contexto estadístico;
-- contiene números imposibles;
-- no identifica fuente o fecha;
-- intenta sobrescribir un snapshot publicado.
+- contains unknown IDs without approved mapping;
+- mix patches;
+- cannot demonstrate the statistical context;
+- contains impossible numbers;
+- does not identify source or date;
+- attempts to overwrite a published snapshot.
 
-## Observabilidad
+## Observability
 
-Cada ejecución produce:
+Each run produces:
 
-- inicio y fin;
-- filas leídas, aceptadas, advertidas y rechazadas;
-- errores agrupados por tipo;
-- hash de input;
-- versión de adaptador y reglas;
-- usuario o proceso que aprobó.
+- start and end;
+- rows read, accepted, warned and rejected;
+- errors grouped by type;
+- input hash;
+- adapter version and rules;
+- user or process that approved.
 
-## Criterios de salida
+## Exit criteria
 
-- Una importación inválida no puede llegar a la interfaz pública.
-- Es posible explicar por qué se publicó cada métrica.
-- Repetir una importación válida no duplica datos.
-- El sistema conserva el artefacto bruto o una referencia suficiente según la política de retención.
+- An invalid import cannot reach the public interface.
+- It is possible to explain why each metric was published.
+- Repeating a valid import does not duplicate data.
+- The system retains the raw artifact or a sufficient reference according to the retention policy.

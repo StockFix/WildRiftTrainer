@@ -1,66 +1,66 @@
-# Roadmap inicial
+# Initial roadmap
 
-## Fase 0: base documental
+## Phase 0: Documentation foundation
 
-- Especificación funcional del MVP.
-- Vocabulario del dominio.
-- Arquitectura y modelo de datos.
-- ADR de alcance y procedencia.
+- MVP functional specification.
+- Domain vocabulary.
+- Architecture and data model.
+- ADR of scope and origin.
 
-**Salida:** el equipo puede discutir el producto usando términos comunes y detectar decisiones abiertas.
+**Output:** The team can discuss the product using common terms and detect open decisions.
 
-## Fase 1: núcleo determinista
+## Phase 1: deterministic core
 
-- Configurar aplicación web y calidad automatizada.
-- Crear fixtures de un parche pequeño.
-- Implementar entidades de campeones, objetos y builds.
-- Implementar eficiencia de oro con pruebas.
-- Implementar calculadora de build.
+- Configure web application and automated quality.
+- Create fixtures from a small patch.
+- Implement champion entities, objects and builds.
+- Implement gold efficiency with testing.
+- Implement build calculator.
 
-**Salida:** una build introducida manualmente produce resultados reproducibles y explicables.
+**Output:** A manually entered build produces reproducible and explainable results.
 
-## Fase 2: explorador y rankings
+## Phase 2: explorer and rankings
 
-- Filtros de parche, rol, rango, región y mínimo de partidas.
-- Tabla de builds observadas.
-- Tier list de objetos.
-- Comparador de builds.
-- Indicadores de muestra, fecha y fuente.
+- Filters for patch, role, rank, region and minimum number of games.
+- Table of observed builds.
+- Tier list of objects.
+- Build comparator.
+- Sample, date and source indicators.
 
-**Salida:** un jugador puede explorar y comparar datos sin mezclar contextos.
+**Output:** a player can explore and compare data without mixing contexts.
 
-## Fase 3: pipeline de datos
+## Phase 3: data pipeline
 
-- Formato canónico de importación.
-- Validación y reporte de errores.
-- Snapshots inmutables.
-- Herramienta para actualizar un parche.
-- Adaptadores únicamente para fuentes cuya legalidad y condiciones permitan su uso.
+- Canonical import format.
+- Validation and error reporting.
+- Immutable Snapshots.
+- Tool to update a patch.
+- Adapters only for sources whose legality and conditions allow their use.
 
-**Salida:** una actualización de datos es auditable y reproducible.
+**Output:** a data update is auditable and reproducible.
 
-## Fase 4: análisis de partida
+## Phase 4: Match analysis
 
-- Carga de captura de pantalla.
-- OCR asistido.
-- Confirmación manual de campeones y objetos inciertos.
-- Detección de amenazas.
-- Informe de aciertos y oportunidades de itemización.
+- Screenshot upload.
+- Assisted OCR.
+- Manual confirmation of uncertain champions and items.
+- Threat detection.
+- Report on successes and itemization opportunities.
 
-**Salida:** el usuario obtiene un análisis de una partida y puede corregir el input del OCR.
+**Output:** the user obtains an analysis of a game and can correct the OCR input.
 
-## Fase 5: recomendador contextual
+## Phase 5: Contextual recommender
 
-- Reglas versionadas por parche.
-- Priorización por amenaza, momento de partida y oro disponible.
-- Explicación de cada recomendación.
-- Evaluación offline sobre casos anotados.
+- Rules versioned per patch.
+- Prioritization by threat, time of departure and available gold.
+- Explanation of each recommendation.
+- Offline evaluation on annotated cases.
 
-**Salida:** cada recomendación tiene condición, alternativa y motivo verificable.
+**Output:** each recommendation has a condition, alternative and verifiable reason.
 
-## Fuera del roadmap comprometido
+## Outside the committed roadmap
 
-- Overlay en tiempo real.
-- Lectura continua de pantalla.
-- Automatización dentro del cliente.
-- Integración no autorizada con servicios privados.
+- Overlay in real time.
+- Continuous screen reading.
+- Automation within the client.
+- Unauthorized integration with private services.

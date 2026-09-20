@@ -1,85 +1,84 @@
-# SDD-00: Contexto y límites del sistema
+# SDD-00: System Context and Boundaries
 
-- **Estado:** propuesto
-- **Objetivo:** definir qué problema resuelve el sistema y dónde termina su responsabilidad.
+- **Status:** proposed
+- **Objective:** define what problem the system solves and where its responsibility ends.
 
-## Actores
+## Actors
 
-### Jugador anónimo
+### Anonymous player
 
-Consulta datos, filtra builds, calcula una build manual y compara alternativas sin crear una cuenta.
+View data, filter builds, calculate a manual build and compare alternatives without creating an account.
 
-### Operador de datos
+### Data Operator
 
-Carga datasets, revisa errores, aprueba snapshots y marca fuentes o datos como obsoletos.
+Load datasets, check for errors, approve snapshots, and mark sources or data as obsolete.
 
-### Mantenedor
+### Maintainer
 
-Actualiza reglas, valores base, adaptadores y documentación. No debe editar datos publicados directamente.
+Update rules, base values, adapters and documentation. You should not edit published data directly.
 
-### Fuente externa
+### External source
 
-Proveedor de datos estáticos o estadísticos. Puede ser oficial, licenciada, comunitaria, manual o no disponible para automatización. El sistema debe distinguir el tipo.
+Provider of static or statistical data. It can be official, licensed, community, manual or not available for automation. The system must distinguish the type.
 
-## Límites
+## Boundaries
 
-Dentro del sistema:
+Inside the system:
 
-- datos estáticos de campeones y objetos;
-- snapshots estadísticos por parche y contexto;
-- cálculos de eficiencia;
-- exploración y comparación de builds;
-- importación validada;
-- análisis de capturas en fases posteriores;
-- recomendaciones explicables.
+- static champion and item data;
+- statistical snapshots per patch and context;
+- efficiency calculations;
+- explore and compare builds;
+- validated import;
+- analysis of catches in subsequent phases;
+- explainable recommendations.
 
-Fuera del sistema:
+Outside the system:
 
-- autenticación en cuentas de Riot;
-- lectura de tráfico privado o ingeniería inversa de servicios;
-- automatización de acciones dentro de Wild Rift;
-- overlay en tiempo real en el MVP;
-- promesas de exactitud o predicción de victorias;
-- resolución automática de controversias de una fuente.
+- authentication on Riot accounts;
+- reading private traffic or reverse engineering of services;
+- automation of actions within Wild Rift;
+- real-time overlay in the MVP;
+- promises of accuracy or prediction of victories;
+- automatic resolution of disputes from one source.
 
-## Contextos separados
+## Separate contexts
 
-1. **Catálogo**: campeones, objetos, parches y etiquetas.
-2. **Estadística**: builds observadas y métricas de partidas.
-3. **Economía**: valores base y eficiencia de oro.
-4. **Análisis**: capturas, extracción y amenazas.
-5. **Recomendación**: reglas, alternativas y explicaciones.
-6. **Publicación**: snapshots aprobados visibles para el jugador.
+1. **Catalog**: champions, items, patches and tags.
+2. **Statistics**: observed builds and game metrics.
+3. **Economy**: base values and gold efficiency.
+4. **Analysis**: captures, extraction and threats.
+5. **Recommendation**: rules, alternatives and explanations.
+6. **Publishing**: Approved snapshots visible to the player.
 
-Ningún contexto debe asumir que la métrica de otro contexto es oficial o completa.
+No context should assume that another context's metric is official or complete.
 
-## Flujo principal del MVP
+## MVP main flow
 
 ```text
-Seleccionar parche y contexto
+Select patch and context
         ↓
-Consultar builds y objetos publicados
+Browse published builds and items
         ↓
-Filtrar por muestra y fecha
+Filter by sample and date
         ↓
-Ordenar por una métrica explícita
+Sort by an explicit metric
         ↓
-Inspeccionar procedencia y limitaciones
+Inspect provenance and limitations
         ↓
-Comparar o calcular una build
+Compare or calculate a build
 ```
+## Failure flows
 
-## Flujos de fallo
+- If there is no data for a filter, show empty status with context applied.
+- If there is data but the sample is insufficient, show the data with a warning, do not hide it or use it in the recommended ranking.
+- If a source becomes unavailable, retain already published snapshots and block new imports.
+- If a patch is not validated, allow draft view only to operators.
+- If a metric is partial, show which component is missing.
 
-- Si no hay datos para un filtro, mostrar estado vacío con el contexto aplicado.
-- Si hay datos pero la muestra es insuficiente, mostrar el dato con advertencia, no esconderlo ni usarlo en el ranking recomendado.
-- Si una fuente deja de estar disponible, conservar snapshots ya publicados y bloquear nuevas importaciones.
-- Si un parche no está validado, permitir vista de borrador solo a operadores.
-- Si una métrica es parcial, mostrar qué componente falta.
+## Exit criteria
 
-## Criterios de salida
-
-- Todos los actores y límites tienen una definición única.
-- El sistema puede funcionar con fixtures locales.
-- Un dato publicado nunca carece de parche y fuente.
-- El MVP no depende de una API cuya existencia no esté confirmada.
+- All actors and boundaries have a unique definition.
+- The system can work with local fixtures.
+- A published data never lacks a patch and source.
+- The MVP does not depend on an API whose existence is not confirmed.

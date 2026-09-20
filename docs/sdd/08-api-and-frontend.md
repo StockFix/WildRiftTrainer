@@ -1,33 +1,33 @@
-# SDD-08: API, frontend y experiencia de usuario
+# SDD-08: API, frontend and user experience
 
-- **Estado:** propuesto
-- **Objetivo:** definir contratos entre interfaz y dominio sin acoplar la UI a la fuente de datos.
+- **Status:** proposed
+- **Objective:** define contracts between interface and domain without coupling the UI to the data source.
 
-## Principios API
+## API Principles
 
-- Respuestas versionadas.
-- IDs estables, nombres localizados y metadata separada.
-- Fechas en ISO 8601 UTC.
-- Errores estructurados con código, mensaje para usuario y detalles para diagnóstico.
-- Paginación explícita para listas.
-- Filtros devueltos junto al resultado normalizado.
-- Procedencia incluida en cada recurso estadístico.
+- Versioned answers.
+- Stable IDs, localized names and separate metadata.
+- Dates in ISO 8601 UTC.
+- Errors structured with code, message for user and details for diagnosis.
+- Explicit pagination for lists.
+- Filters returned next to the normalized result.
+- Origin included in each statistical resource.
 
-## Recursos principales
+## Top Resources
 
 - `GET /api/v1/patches`
 - `GET /api/v1/patches/{patchId}`
-- `GET /api/v1/champions?patchId=...`
+-`GET /api/v1/champions?patchId=...`
 - `GET /api/v1/items?patchId=...&query=...`
-- `GET /api/v1/champions/{championId}/builds?...`
-- `POST /api/v1/build-calculations`
+-`GET /api/v1/champions/{championId}/builds?...`
+-`POST /api/v1/build-calculations`
 - `POST /api/v1/build-comparisons`
-- `GET /api/v1/tier-lists?...`
+-`GET /api/v1/tier-lists?...`
 - `GET /api/v1/sources/{sourceId}`
 
-Las rutas administrativas de importación no deben estar expuestas al cliente anónimo.
+Import administrative routes should not be exposed to the anonymous client.
 
-## Respuesta de cálculo
+## Calculation response
 
 ```json
 {
@@ -44,49 +44,48 @@ Las rutas administrativas de importación no deben estar expuestas al cliente an
   "warnings": []
 }
 ```
+The example is contractual in meaning, it does not yet bind a language or framework.
 
-El ejemplo es contractual en significado, no obliga aún a un lenguaje o framework.
+## Screens
 
-## Pantallas
+1. **Home**: access to patch, search engine and product explanations.
+2. **Champion**: builds, filters, performance and context.
+3. **Object**: statistics, efficiency, components, passives and limitations.
+4. **Calculator**: ordered selection, results and breakdown.
+5. **Comparator**: side by side differences.
+6. **Tier lists**: visible criteria, filters and date.
+7. **Analysis**: reserved for OCR phase.
+8. **Operator**: reserved for import and approval.
 
-1. **Inicio**: acceso a parche, buscador y explicaciones del producto.
-2. **Campeón**: builds, filtros, rendimiento y contexto.
-3. **Objeto**: estadísticas, eficiencia, componentes, pasivas y limitaciones.
-4. **Calculadora**: selección ordenada, resultados y desglose.
-5. **Comparador**: diferencias lado a lado.
-6. **Tier lists**: criterio visible, filtros y fecha.
-7. **Análisis**: reservado a fase OCR.
-8. **Operador**: reservado a importación y aprobación.
+## Mandatory UI States
 
-## Estados UI obligatorios
+- burden;
+- available data;
+- empty;
+- recoverable error;
+- validation error;
+- insufficient data;
+- obsolete data;
+- partial calculation;
+- patch conflict;
+- source not available.
 
-- carga;
-- datos disponibles;
-- vacío;
-- error recuperable;
-- error de validación;
-- datos insuficientes;
-- datos obsoletos;
-- cálculo parcial;
-- conflicto de parche;
-- fuente no disponible.
+## SEO and links
 
-## SEO y enlaces
+Champion and item pages must have stable URLs by ID and patch. SEO metadata cannot hide that a figure belongs to a specific source and context.
 
-Las páginas de campeón y objeto deben tener URLs estables por ID y parche. Metadata de SEO no puede ocultar que una cifra pertenece a una fuente y contexto concretos.
+## Performance
 
-## Rendimiento
+- Static catalogs cacheable by patch.
+- Paginated queries.
+- Instant build calculations on client or server, but with a single tested domain implementation.
+- Optimized images and lazy loading.
+- Do not send operator data to the public client.
 
-- Catálogos estáticos cacheables por parche.
-- Consultas paginadas.
-- Cálculos de build instantáneos en cliente o servidor, pero con una única implementación de dominio testeada.
-- Imágenes optimizadas y carga diferida.
-- No enviar datos de operador al cliente público.
+## Acceptance criteria
 
-## Criterios de aceptación
-
-- Un cliente puede reconstruir el contexto de una cifra desde la respuesta.
-- Los errores son accionables.
-- Las páginas móviles mantienen las acciones principales.
-- La UI no inventa texto cuando falta una métrica.
-- La API rechaza filtros incompatibles y devuelve los parámetros aplicados.
+- A client can reconstruct the context of a figure from the response.
+- Errors are actionable.
+- Mobile pages maintain the main actions.
+- The UI does not invent text when a metric is missing.
+- The API rejects incompatible filters and returns the applied parameters.

@@ -1,83 +1,83 @@
-# Modelo de datos inicial
+# Initial data model
 
 ## Patch
 
-Representa una versión del juego.
+Represents a version of the game.
 
-- `id`: identificador canónico, por ejemplo `7.1`.
-- `displayName`: nombre visible.
-- `releasedAt`: fecha de lanzamiento si se conoce.
-- `status`: `draft`, `active` o `archived`.
+- `id`: canonical identifier, for example `7.1`.
+- `displayName`: display name.
+- `releasedAt`: release date if known.
+- `status`: `draft`, `active` or `archived`.
 
 ## Champion
 
-- `id`: identificador estable interno.
-- `name`: nombre visible.
-- `roles`: roles admitidos.
-- `tags`: etiquetas de daño, utilidad y condición.
-- `patchId`: parche de los datos estáticos.
+- `id`: internal stable identifier.
+- `name`: visible name.
+- `roles`: supported roles.
+- `tags`: damage, usefulness and condition tags.
+- `patchId`: patch the static data.
 
 ## Item
 
-- `id`: identificador estable interno.
-- `name`: nombre visible.
-- `cost`: coste total.
-- `stats`: estadísticas explícitas.
-- `passives`: pasivas declaradas.
-- `actives`: activas declaradas.
-- `buildsFrom`: componentes.
-- `buildsInto`: objetos finales.
-- `tags`: penetración, curación, resistencia, crítico, etc.
-- `patchId`: parche de los datos estáticos.
+- `id`: internal stable identifier.
+- `name`: visible name.
+- `cost`: total cost.
+- `stats`: explicit statistics.
+- `passives`: declared passives.
+- `actives`: declared actives.
+- `buildsFrom`: components.
+- `buildsInto`: final items.
+- `tags`: penetration, healing, resistance, critical, etc.
+- `patchId`: patch the static data.
 
 ## GoldValueTable
 
-- `id`: identificador de la tabla.
-- `patchId`: parche.
-- `stat`: estadística valorada.
-- `goldPerPoint`: valor base.
-- `source`: origen o justificación.
-- `complete`: indica si todas las estadísticas relevantes tienen valor.
+- `id`: table identifier.
+- `patchId`: patch.
+- `stat`: valued statistics.
+- `goldPerPoint`: base value.
+- `source`: origin or justification.
+- `complete`: indicates whether all relevant statistics have value.
 
 ## Build
 
-- `id`: identificador de la build.
-- `championId`: campeón.
-- `role`: rol.
-- `items`: lista ordenada de objetos.
-- `patchId`: parche.
-- `sourceId`: fuente de la observación.
+- `id`: build identifier.
+- `championId`: champion.
+- `role`: role.
+- `items`: ordered list of objects.
+- `patchId`: patch.
+- `sourceId`: source of the observation.
 
 ## StatisticSnapshot
 
-- `id`: identificador de la captura.
-- `buildId`: build observada.
-- `patchId`: parche.
-- `region`: región.
-- `rank`: rango o agrupación.
-- `role`: rol.
-- `games`: partidas.
-- `wins`: victorias.
-- `winRate`: valor derivado, no entrada manual independiente.
-- `capturedAt`: fecha de captura.
-- `sourceId`: fuente.
-- `validationStatus`: `pending`, `valid`, `rejected` o `stale`.
+- `id`: capture identifier.
+- `buildId`: observed build.
+- `patchId`: patch.
+- `region`: region.
+- `rank`: rank or grouping.
+- `role`: role.
+- `games`: games.
+- `wins`: wins.
+- `winRate`: derived value, not independent manual input.
+- `capturedAt`: capture date.
+- `sourceId`: source.
+- `validationStatus`: `pending`, `valid`, `rejected` or `stale`.
 
 ## Source
 
-- `id`: identificador.
-- `name`: nombre de la fuente.
-- `url`: referencia pública cuando exista.
-- `method`: manual, dataset, API, scraping u OCR.
-- `termsReviewedAt`: fecha de revisión de condiciones de uso.
-- `notes`: limitaciones y cobertura.
+- `id`: identifier.
+- `name`: name of the source.
+- `url`: public reference when it exists.
+- `method`: manual, dataset, API, scraping or OCR.
+- `termsReviewedAt`: terms of use review date.
+- `notes`: limitations and coverage.
 
-## Invariantes
+## Invariants
 
-- `wins` no puede ser mayor que `games`.
-- `games` debe ser mayor que cero para publicar un win rate.
-- `winRate` se calcula como `wins / games * 100`.
-- Un snapshot debe referir a un parche y una fuente.
-- Una build publicada no puede contener un objeto que no exista en el mismo parche.
-- La eficiencia no se publica como completa si falta el valor de alguna estadística explícita incluida.
-- Las fuentes y snapshots históricos no se eliminan cuando se importa un parche nuevo.
+- `wins` cannot be greater than `games`.
+- `games` must be greater than zero to publish a win rate.
+- `winRate` is calculated as `wins / games * 100`.
+- A snapshot must refer to a patch and a source.
+- A published build cannot contain an object that does not exist in the same patch.
+- Efficiency is not published as complete if the value of any included explicit statistic is missing.
+- Historical sources and snapshots are not deleted when a new patch is imported.

@@ -1,120 +1,120 @@
-# Especificación 001: MVP de análisis de builds
+# Spec 001: Build Analysis MVP
 
-## Problema
+## Problem
 
-Los jugadores de Wild Rift necesitan comparar builds y objetos con información de parche, win rate, tamaño de muestra y eficiencia de oro en un único lugar. Las métricas suelen estar separadas entre webs y no siempre dejan claro a qué parche, región, rango o fuente pertenecen.
+Wild Rift players need to compare builds and items with patch information, win rate, sample size and gold efficiency in one place. Metrics are usually separated between websites and do not always make it clear which patch, region, range or source they belong to.
 
-## Solución
+## Solution
 
-Construir una aplicación web que permita:
+Build a web application that allows:
 
-1. Consultar campeones, objetos y parches.
-2. Comparar builds observadas para un campeón y contexto.
-3. Calcular y explicar la eficiencia de oro de los objetos.
-4. Crear una build manual y ver sus métricas agregadas.
-5. Ordenar builds por popularidad, win rate, eficiencia y una combinación configurable.
-6. Mostrar la procedencia, fecha, parche y tamaño de muestra de cada resultado.
+1. Check champions, items and patches.
+2. Compare observed builds for a champion and context.
+3. Calculate and explain the gold efficiency of objects.
+4. Create a manual build and view its aggregated metrics.
+5. Sort builds by popularity, win rate, efficiency and a configurable combination.
+6. Show the origin, date, patch and sample size of each result.
 
-El MVP no será conversacional ni dependerá de un LLM.
+The MVP will not be conversational nor will it depend on an LLM.
 
-## Historias de usuario
+## User Stories
 
-1. Como jugador, quiero seleccionar un parche para no mezclar estadísticas de versiones distintas.
-2. Como jugador, quiero buscar un campeón por nombre para consultar sus builds.
-3. Como jugador, quiero filtrar por rol, rango, región y tamaño mínimo de muestra.
-4. Como jugador, quiero ver el win rate de una build junto con el número de partidas.
-5. Como jugador, quiero conocer la fecha y fuente de cada estadística.
-6. Como jugador, quiero ordenar builds por win rate para encontrar las de mejor rendimiento observado.
-7. Como jugador, quiero ordenar builds por número de partidas para encontrar las más populares.
-8. Como jugador, quiero consultar la eficiencia de oro de cada objeto.
-9. Como jugador, quiero ver qué estadísticas base contribuyen al cálculo de eficiencia.
-10. Como jugador, quiero distinguir entre eficiencia explícita y valor de pasivas o activas no cuantificadas.
-11. Como jugador, quiero seleccionar objetos para construir una build manual.
-12. Como jugador, quiero ver el coste total de mi build.
-13. Como jugador, quiero ver las estadísticas explícitas agregadas de mi build.
-14. Como jugador, quiero ver la eficiencia agregada de mi build y entender cómo se calcula.
-15. Como jugador, quiero comparar dos builds bajo el mismo parche y contexto.
-16. Como jugador, quiero conocer las limitaciones de la comparación cuando las muestras sean pequeñas.
-17. Como jugador, quiero ver una tier list de objetos para el parche seleccionado.
-18. Como jugador, quiero ver una tier list de builds separando popularidad y rendimiento.
-19. Como operador, quiero importar datos de una fuente versionada sin modificar silenciosamente datos históricos.
-20. Como operador, quiero validar los datos importados antes de publicarlos.
-21. Como operador, quiero marcar un dato como obsoleto cuando cambie el parche o la fuente.
-22. Como mantenedor, quiero recalcular métricas derivadas sin editar manualmente cada registro.
-23. Como mantenedor, quiero reproducir el cálculo de eficiencia con los mismos valores base.
-24. Como usuario, quiero que la aplicación comunique cuándo un dato es estimado, incompleto o no oficial.
+1. As a player, I want to select a patch so as not to mix stats from different versions.
+2. As a player, I want to search for a champion by name to check their builds.
+3. As a player, I want to filter by role, rank, region, and minimum sample size.
+4. As a player, I want to see the win rate of a build along with the number of games.
+5. As a player, I want to know the date and source of each statistic.
+6. As a player, I want to sort builds by win rate to find the ones with the best observed performance.
+7. As a player, I want to sort builds by number of games to find the most popular ones.
+8. As a player, I want to check the gold efficiency of each item.
+9. As a player, I want to see what base stats contribute to the efficiency calculation.
+10. As a player, I want to distinguish between explicit efficiency and the value of unquantified passives or actives.
+11. As a player, I want to select objects to build a manual build.
+12. As a player, I want to see the total cost of my build.
+13. As a player, I want to see the explicit statistics added from my build.
+14. As a player, I want to see the aggregate efficiency of my build and understand how it is calculated.
+15. As a player, I want to compare two builds under the same patch and context.
+16. As a player, I want to know the limitations of the comparison when the samples are small.
+17. As a player, I want to see a tier list of items for the selected patch.
+18. As a player, I want to see a tier list of builds separating popularity and performance.
+19. As an operator, I want to import data from a versioned source without silently modifying historical data.
+20. As an operator, I want to validate the imported data before publishing it.
+21. As an operator, I want to mark a data as obsolete when the patch or source changes.
+22. As a maintainer, I want to recalculate derived metrics without manually editing each record.
+23. As a maintainer, I want to reproduce the efficiency calculation with the same base values.
+24. As a user, I want the application to communicate when a data is estimated, incomplete or unofficial.
 
-## Decisiones de implementación
+## Implementation decisions
 
-### Alcance funcional
+### Functional scope
 
-- El MVP será una aplicación web responsive.
-- El dominio se modelará alrededor de `Patch`, `Champion`, `Item`, `Build`, `StatisticSnapshot` y `GoldValueTable`.
-- Todos los datos estadísticos estarán ligados a un parche y a una fuente.
-- La interfaz separará tres vistas principales: explorador de builds, calculadora de builds y catálogo de objetos.
-- Las recomendaciones del MVP serán rankings y reglas explicables, no texto generado por IA.
+- The MVP will be a responsive web application.
+- The domain will be modeled around `Patch`, `Champion`, `Item`, `Build`, `StatisticSnapshot` and `GoldValueTable`.
+- All statistical data will be tied to a patch and a source.
+- The interface will separate three main views: build explorer, build calculator and item catalog.
+- MVP recommendations will be explainable rankings and rules, not AI-generated text.
 
-### Datos
+### Data
 
-- Los datos estáticos de campeones y objetos podrán mantenerse como archivos versionados durante el MVP.
-- Las estadísticas de partidas se tratarán como snapshots importados, no como verdades atemporales.
-- Cada importación conservará fecha de captura, fuente, contexto, tamaño de muestra y estado de validación.
-- La aplicación debe poder mostrar `sin datos`, `datos insuficientes` y `dato no verificable` como estados distintos.
+- Static champion and item data may be maintained as versioned files during the MVP.
+- Match statistics will be treated as imported snapshots, not timeless truths.
+- Each import will retain capture date, source, context, sample size and validation status.
+- The application must be able to display `no data`, `insufficient data` and `unverifiable data` as distinct states.
 
-### Eficiencia de oro
+### Gold efficiency
 
-- El cálculo usará valores base por estadística obtenidos de componentes básicos definidos para el mismo parche.
-- La eficiencia explícita será: valor monetario de las estadísticas explícitas dividido por el coste del objeto, multiplicado por 100.
-- Pasivas, activas, efectos condicionales y utilidad no cuantificable se mostrarán por separado y no se mezclarán silenciosamente en el porcentaje.
-- Si falta el valor base de una estadística, el sistema no inventará un precio: marcará el cálculo como parcial.
+- The calculation will use base values per statistic obtained from basic components defined for the same patch.
+- Explicit efficiency will be: monetary value of explicit statistics divided by the cost of the item, multiplied by 100.
+- Passives, actives, conditional effects and non-quantifiable utility will be displayed separately and will not be silently mixed in the percentage.
+- If the base value of a statistic is missing, the system will not invent a price: it will mark the calculation as partial.
 
 ### Ranking
 
-- El win rate no se mostrará sin tamaño de muestra.
-- El ranking por defecto priorizará transparencia: win rate, partidas, intervalo o nivel de confianza cuando esté disponible, y fecha.
-- La eficiencia de oro y el win rate serán rankings independientes antes de ofrecer una puntuación compuesta.
-- Cualquier puntuación compuesta deberá mostrar sus pesos y permitir inspeccionar sus componentes.
+- Win rate will not be displayed without sample size.
+- The default ranking will prioritize transparency: win rate, games, interval or confidence level when available, and date.
+- Gold efficiency and win rate will be independent rankings before providing a composite score.
+- Any composite score must show its weights and allow its components to be inspected.
 
-### Datos de jugador y OCR
+### Player Data and OCR
 
-- Queda fuera del MVP la ingesta automática de perfiles o partidas.
-- La siguiente fase podrá aceptar una captura final de partida, detectar incertidumbres y pedir confirmación manual.
-- No se construirá un overlay en tiempo real ni una función que automatice acciones dentro del juego sin revisar expresamente políticas, seguridad y viabilidad técnica.
+- The automatic ingestion of profiles or games is left out of the MVP.
+- The next phase may accept a final game capture, detect uncertainties and request manual confirmation.
+- A real-time overlay or a function that automates actions within the game will not be built without expressly reviewing policies, security and technical feasibility.
 
-## Decisiones de testing
+## Testing decisions
 
-- Las pruebas validarán comportamiento observable y resultados de dominio, no detalles privados de implementación.
-- Se probará la fórmula de eficiencia con casos normales, objetos sin estadísticas explícitas, estadísticas faltantes y redondeos.
-- Se probará que no se mezclen snapshots de parches o contextos diferentes.
-- Se probará el ranking con muestras pequeñas, empates, datos obsoletos y builds incompletas.
-- Se probará la validación de importaciones inválidas y la trazabilidad de la fuente.
-- Se probará la calculadora con coste, estadísticas y objetos repetidos o incompatibles.
-- Se probarán las vistas principales con estados de carga, error, vacío y datos insuficientes.
-- Los datos de prueba incluirán fixtures pequeños y versionados, no scraping en vivo.
+- Tests will validate observable behavior and domain results, not private implementation details.
+- The efficiency formula will be tested with normal cases, objects without explicit statistics, missing statistics and rounding.
+- It will be tested that snapshots from different patches or contexts are not mixed.
+- The ranking will be tested with small samples, ties, obsolete data and incomplete builds.
+- Validation of invalid imports and source traceability will be tested.
+- The calculator will be tested with repeated or incompatible costs, statistics and items.
+- Main views will be tested with loading, error, empty and insufficient data states.
+- Test data will include small, versioned fixtures, not live scraping.
 
-## Criterios de aceptación del MVP
+## MVP acceptance criteria
 
-- El usuario puede seleccionar un parche y consultar sus objetos.
-- El usuario puede construir una build manual y obtener coste y métricas calculadas.
-- Cada porcentaje estadístico visible tiene fuente, parche y tamaño de muestra.
-- El cálculo de eficiencia es reproducible con la tabla de valores base visible.
-- Las estadísticas de distintos parches no se mezclan.
-- El sistema diferencia datos insuficientes de ausencia total de datos.
-- Existe una validación automatizada de los fixtures publicados.
-- La aplicación tiene una ruta documentada para actualizar un parche.
-- No se afirma que los datos sean oficiales si no existe confirmación de la fuente.
+- The user can select a patch and consult its objects.
+- The user can build a manual build and obtain cost and calculated metrics.
+- Each visible statistical percentage has source, patch and sample size.
+- The efficiency calculation is reproducible with the base value table visible.
+- Statistics from different patches are not mixed.
+- The system differentiates insufficient data from total absence of data.
+- There is an automated validation of the published fixtures.
+- The application has a documented path to update a patch.
+- It is not stated that the data is official if there is no confirmation from the source.
 
-## Fuera de alcance
+## Out of scope
 
-- Chat con IA o RAG.
-- Acceso autenticado a cuentas de Riot.
-- API privada o ingeniería inversa de servicios de Riot.
-- Overlay en tiempo real.
-- Automatización de compras o acciones dentro del juego.
-- Predicción garantizada de victorias.
-- Soporte inicial para todas las regiones y rangos si las fuentes no ofrecen esos cortes.
-- Monetización, cuentas de usuario y panel multioperador.
+- Chat with AI or RAG.
+- Authenticated access to Riot accounts.
+- Private API or reverse engineering of Riot services.
+- Overlay in real time.
+- Automation of purchases or actions within the game.
+- Guaranteed win prediction.
+- Initial support for all regions and ranges if sources do not offer those cuts.
+- Monetization, user accounts and multi-operator panel.
 
-## Notas
+## Notes
 
-La disponibilidad, legalidad y condiciones de uso de cualquier fuente externa deben verificarse antes de automatizar scraping o redistribución. La aplicación debe poder funcionar con datasets versionados y cargados manualmente mientras se resuelve la estrategia de datos.
+The availability, legality and terms of use of any external sources should be verified before automating scraping or redistribution. The application must be able to work with manually loaded and versioned datasets while the data strategy is resolved.

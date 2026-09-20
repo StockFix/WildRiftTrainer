@@ -1,87 +1,87 @@
-# SDD-04: Explorador, calculadora y comparador de builds
+# SDD-04: Build Explorer, Calculator and Comparison
 
-- **Estado:** propuesto
-- **Objetivo:** especificar las experiencias principales del jugador.
+- **Status:** proposed
+- **Objective:** specify the player's main experiences.
 
-## Explorador de builds
+## Build Explorer
 
-### Entrada
+### Input
 
-- parche obligatorio;
-- campeón;
-- rol opcional según cobertura;
-- región y rango opcionales;
-- mínimo de partidas;
-- ordenación: win rate, popularidad, eficiencia o fecha;
-- filtro de datos publicados y no obsoletos.
+- mandatory patch;
+- champion;
+- optional role depending on coverage;
+- optional region and range;
+- minimum number of games;
+- sorting: win rate, popularity, efficiency or date;
+- filter published and not obsolete data.
 
-### Salida
+### Output
 
-Cada fila muestra objetos en orden, partidas, victorias, win rate, pick rate si existe, fecha, fuente, eficiencia explícita agregada y nivel de confianza o advertencia.
+Each row shows objects in order, games, wins, win rate, pick rate if any, date, source, explicit efficiency added, and confidence or warning level.
 
-### Reglas
+### Rules
 
-- El orden de objetos se conserva.
-- El usuario puede cambiar el criterio sin cambiar el conjunto filtrado.
-- Los filtros activos siempre aparecen visibles.
-- El sistema no rellena regiones o rangos ausentes con datos de otro contexto.
-- Una muestra inferior al mínimo no entra en la vista recomendada, pero puede verse en modo exploración con advertencia.
+- The order of objects is preserved.
+- The user can change the criteria without changing the filtered set.
+- Active filters always appear visible.
+- The system does not fill absent regions or ranges with data from another context.
+- A sample less than the minimum does not enter the recommended view, but can be viewed in scan mode with warning.
 
-## Calculadora
+## Calculator
 
-### Flujo
+### Flow
 
-1. Seleccionar parche.
-2. Seleccionar campeón y rol opcional.
-3. Añadir objetos en orden.
-4. Validar compatibilidad y restricciones.
-5. Calcular coste, stats explícitas, eficiencia y tags.
-6. Mostrar desglose y comparar con builds observadas.
+1. Select patch.
+2. Select champion and optional role.
+3. Add objects in order.
+4. Validate compatibility and restrictions.
+5. Calculate cost, explicit stats, efficiency and tags.
+6. Show breakdown and compare with observed builds.
 
-### Estados
+### States
 
-- inicial;
-- selección incompleta;
-- build válida;
-- build con advertencias;
-- build inválida;
-- objeto no disponible en el parche.
+- initial;
+- incomplete selection;
+- valid build;
+- build with warnings;
+- invalid build;
+- item not available in patch.
 
-### Interacciones
+### Interactions
 
-- búsqueda por nombre e ID;
-- navegación por componentes y objetos finales;
-- eliminar o reordenar objetos;
-- guardar una build localmente sin cuenta;
-- copiar una URL serializada solo con IDs y parche, sin datos sensibles.
+- search by name and ID;
+- navigation by components and final objects;
+- delete or reorder objects;
+- save a build locally without an account;
+- copy a serialized URL with only IDs and patch, without sensitive data.
 
-## Comparador
+## Comparator
 
-Permite comparar dos o más builds con el mismo campeón, parche y contexto. Si el contexto difiere, muestra una comparación descriptiva, no un ranking directo.
+Allows you to compare two or more builds with the same champion, patch and context. If the context differs, show a descriptive comparison, not a direct ranking.
 
-Columnas:
+Columns:
 
-- coste;
-- stats explícitas;
-- eficiencia;
-- orden;
-- partidas y win rate;
-- diferencia absoluta;
-- advertencias de muestra;
-- fuente y fecha.
+- cost;
+- explicit stats;
+- efficiency;
+- order;
+- games and win rate;
+- absolute difference;
+- sample warnings;
+- source and date.
 
-## Accesibilidad y responsive
+## Accessibility and responsive
 
-- Todas las acciones deben estar disponibles con teclado.
-- Los iconos tienen nombre accesible.
-- La tabla tiene alternativa de tarjetas en móvil.
-- El color no es la única señal de una tier o advertencia.
-- Las cifras se acompañan de texto y unidad.
+- All actions must be available with keyboard.
+- The icons have an accessible name.
+- The table has alternative cards on mobile.
+- Color is not the only sign of a tier or warning.
+- The figures are accompanied by text and unit.
 
-## Criterios de aceptación
+## Acceptance criteria
 
-- Un usuario puede calcular una build sin autenticarse.
-- El coste y las stats se actualizan sin recargar la página.
-- Las builds incompatibles no se presentan como válidas.
-- El comparador impide conclusiones directas entre parches distintos.
-- La procedencia es accesible desde cada fila o tarjeta.
+- A user can calculate a build without authenticating.
+- Cost and stats are updated without reloading the page.
+- Incompatible builds are not presented as valid.
+- The comparator prevents direct conclusions between different patches.
+- The provenance is accessible from each row or card.

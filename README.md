@@ -1,27 +1,27 @@
 # Wild Rift Trainer
 
-Wild Rift Trainer es una aplicación web para analizar campeones, objetos y builds de *League of Legends: Wild Rift*.
+Wild Rift Trainer is a web application to analyze *League of Legends: Wild Rift* champions, items and builds.
 
-El producto empieza con un MVP de datos: eficiencia de oro, tier lists y comparación de builds por parche. Las recomendaciones personalizadas a partir de capturas de partidas quedan previstas para una fase posterior.
+The product starts with a data MVP: gold efficiency, tier lists and build comparison per patch. Personalized recommendations based on game screenshots are planned for a later phase.
 
-## Estado
+## State
 
-El repositorio contiene la especificación inicial y la documentación de arquitectura. Todavía no hay implementación.
+The repository contains the initial specification and architectural documentation. There is no implementation yet.
 
-## Documentación
+## Documentation
 
-- [`CONTEXT.md`](./CONTEXT.md): vocabulario del dominio.
-- [`docs/specs/001-mvp-plataforma.md`](./docs/specs/001-mvp-plataforma.md): especificación funcional del MVP.
-- [`docs/architecture.md`](./docs/architecture.md): arquitectura propuesta y límites del sistema.
-- [`docs/data-model.md`](./docs/data-model.md): modelo de datos y procedencia de las estadísticas.
-- [`docs/roadmap.md`](./docs/roadmap.md): fases de entrega y criterios de salida.
-- [`docs/sdd/README.md`](./docs/sdd/README.md): índice de los documentos de diseño detallado (SDD).
-- [`docs/adr/0001-scope-and-data-provenance.md`](./docs/adr/0001-scope-and-data-provenance.md): decisiones sobre alcance y procedencia.
+- [`CONTEXT.md`](./CONTEXT.md): domain vocabulary.
+- [`docs/specs/001-mvp-plataforma.md`](./docs/specs/001-mvp-plataforma.md): MVP functional specification.
+- [`docs/architecture.md`](./docs/architecture.md): proposed architecture and system limits.
+- [`docs/data-model.md`](./docs/data-model.md): data model and origin of statistics.
+- [`docs/roadmap.md`](./docs/roadmap.md): delivery phases and exit criteria.
+- [`docs/sdd/README.md`](./docs/sdd/README.md): index of detailed design documents (SDD).
+- [`docs/adr/0001-scope-and-data-provenance.md`](./docs/adr/0001-scope-and-data-provenance.md): decisions on scope and provenance.
 
-## Principios iniciales
+## Initial principles
 
-1. Mostrar siempre el parche y la fecha de actualización de cada dato.
-2. Separar datos observados, datos derivados y recomendaciones.
-3. No presentar una build como universalmente óptima: el resultado depende del parche, la muestra y el contexto.
-4. Mantener el MVP determinista y auditable antes de añadir IA.
-5. No construir funciones de overlay o automatización dentro de la partida sin revisar las políticas aplicables y obtener una base técnica y legal clara.
+1. Always show the patch and update date of each data.
+2. Separate observed data, derived data and recommendations.
+3. Do not present a build as universally optimal: the result depends on the patch, the sample and the context.
+4. Keep the MVP deterministic and auditable before adding AI.
+5. Do not build overlay or automation functions within the game without reviewing the applicable policies and obtaining a clear technical and legal basis.
