@@ -15,7 +15,8 @@ El repositorio contiene la especificación inicial y la documentación de arquit
 - [`docs/architecture.md`](./docs/architecture.md): arquitectura propuesta y límites del sistema.
 - [`docs/data-model.md`](./docs/data-model.md): modelo de datos y procedencia de las estadísticas.
 - [`docs/roadmap.md`](./docs/roadmap.md): fases de entrega y criterios de salida.
-- [`docs/adr/0001-scope-and-data-provenance.md`](./docs/adr/0001-scope-and-data-provenance.md): decisiones sobre alcance y fuentes de datos.
+- [`docs/sdd/README.md`](./docs/sdd/README.md): índice de los documentos de diseño detallado (SDD).
+- [`docs/adr/0001-scope-and-data-provenance.md`](./docs/adr/0001-scope-and-data-provenance.md): decisiones sobre alcance y procedencia.
 
 ## Principios iniciales
 
