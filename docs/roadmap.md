@@ -8,7 +8,7 @@
 - Scope and data-provenance ADR.
 - Detailed SDDs for data, calculations, UX, sources, contextual effectiveness and future analysis.
 
-**Output:** The team can discuss the product using common terms and identify open decisions.
+**Output:** The team can discuss the product using common terms and identify open decisions. Application service, persistence/publication and operator import contracts are also defined in SDD-12 through SDD-14.
 
 ## Phase 1: deterministic patch-data core
 

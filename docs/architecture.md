@@ -28,7 +28,11 @@ Exposes pure operations for:
 
 Orchestrate queries and commands: explore, compare, calculate and publish validated snapshots.
 
-### 5. Presentation
+### 5. Application and composition
+
+Use cases orchestrate domain ports and return normalized results, warnings and provenance. The composition root wires repositories, calculators and adapters once; public queries and operator commands use separate boundaries.
+
+### 6. Presentation
 
 Shows tables, cards, filters, comparators and explanations. It does not recalculate business rules independently.
 

@@ -18,6 +18,9 @@ These documents describe how Wild Rift Trainer should work before writing the im
 10. `09-testing-security-operations.md`: quality, security, observability and deployment.
 11. `10-contextual-item-effectiveness.md`: the core item and build effectiveness model.
 12. `11-source-adapters-and-patch-data.md`: statsWR and Gold Efficiency ingestion contracts.
+13. `12-application-services-and-composition.md`: use cases, ports and composition boundaries.
+14. `13-persistence-and-publication.md`: immutable storage and atomic publication.
+15. `14-operator-import-workflow.md`: human approval and data-quality workflow.
 
 ## State
 
