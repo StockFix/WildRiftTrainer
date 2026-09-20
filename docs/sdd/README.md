@@ -21,6 +21,7 @@ These documents describe how Wild Rift Trainer should work before writing the im
 13. `12-application-services-and-composition.md`: use cases, ports and composition boundaries.
 14. `13-persistence-and-publication.md`: immutable storage and atomic publication.
 15. `14-operator-import-workflow.md`: human approval and data-quality workflow.
+16. `15-catalog-assets-and-interface.md`: complete catalog snapshot, visual assets and interface direction.
 
 ## State
 

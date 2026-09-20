@@ -6,7 +6,7 @@ The product starts with a data MVP: gold efficiency, tier lists and build compar
 
 ## State
 
-The repository contains the initial specification, architectural documentation and a working static MVP. The MVP uses versioned fixtures and deterministic client-side calculations; external ingestion and persistence remain future phases.
+The repository contains a working static catalog MVP with 241 champions and 238 patch-versioned item records, including visual assets, search, role filters and a theorycrafting-oriented interface. External statistical ingestion and persistence remain future phases.
 
 ## Documentation
 
