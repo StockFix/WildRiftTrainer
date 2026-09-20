@@ -1,7 +1,7 @@
 # SDD-07: Contextual recommendation engine
 
-- **Status:** proposed for later phase
-- **Objective:** recommend explainable itemization responses regarding a composition and a starting moment.
+- **Status:** proposed for a later recommendation phase
+- **Objective:** define future recommendations that build on the contextual effectiveness model without making OCR or Jev a current dependency.
 
 ## Principle
 

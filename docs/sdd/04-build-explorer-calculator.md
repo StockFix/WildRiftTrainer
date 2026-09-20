@@ -3,6 +3,12 @@
 - **Status:** proposed
 - **Objective:** specify the player's main experiences.
 
+## Contextual effectiveness view
+
+The calculator must expose raw efficiency and contextual effectiveness as separate panels. Contextual effectiveness uses `10-contextual-item-effectiveness.md` and may include champion fit, build synergy, counter coverage, redundancy and observed performance.
+
+When enemy composition is manually supplied, the user can evaluate the next purchase and the current build prefix. When it is absent, counter value is unknown and the UI must not convert unknown into zero.
+
 ## Build Explorer
 
 ### Input

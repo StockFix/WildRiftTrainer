@@ -11,6 +11,15 @@
 4. Historical data is preserved.
 5. An unofficial source is labeled as unofficial.
 
+## Source-specific adapters
+
+The initial adapters are defined in `11-source-adapters-and-patch-data.md`:
+
+- statsWR-style role-specific champion statistics from the Tencent Wild Rift statistics page;
+- versioned item, stat-price and precomputed reference data from Wild Rift Gold Efficiency.
+
+Both adapters produce the same canonical import envelope and preserve raw artifacts, source metadata, mapping decisions and adapter versions.
+
 ## Stages
 
 ### Discovery

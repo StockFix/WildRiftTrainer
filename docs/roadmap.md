@@ -1,66 +1,75 @@
 # Initial roadmap
 
-## Phase 0: Documentation foundation
+## Phase 0: documentation foundation
 
 - MVP functional specification.
 - Domain vocabulary.
 - Architecture and data model.
-- ADR of scope and origin.
+- Scope and data-provenance ADR.
+- Detailed SDDs for data, calculations, UX, sources, contextual effectiveness and future analysis.
 
-**Output:** The team can discuss the product using common terms and detect open decisions.
+**Output:** The team can discuss the product using common terms and identify open decisions.
 
-## Phase 1: deterministic core
+## Phase 1: deterministic patch-data core
 
-- Configure web application and automated quality.
-- Create fixtures from a small patch.
-- Implement champion entities, objects and builds.
-- Implement gold efficiency with testing.
-- Implement build calculator.
+- Configure the web application and automated quality checks.
+- Create fixtures from one supported patch.
+- Implement champion, item, patch and build entities.
+- Import and validate item and base-stat data from a versioned Gold Efficiency dataset.
+- Implement raw gold efficiency with independent recomputation.
+- Implement the build calculator.
 
-**Output:** A manually entered build produces reproducible and explainable results.
+**Output:** A manually entered build produces reproducible raw-stat results for a selected patch.
 
-## Phase 2: explorer and rankings
+## Phase 2: source adapters and statistical context
 
-- Filters for patch, role, rank, region and minimum number of games.
-- Table of observed builds.
-- Tier list of objects.
+- Implement the statsWR-style champion-stat adapter behind a canonical import contract.
+- Store role-specific win rate, pick rate and ban rate snapshots with source metadata.
+- Add explicit champion-name and patch mappings.
+- Add source layout-change detection and offline fixtures.
+- Add filters for patch, role, rank, region and minimum games.
+
+**Output:** A source failure cannot remove the last approved snapshot, and imported statistics can be audited.
+
+## Phase 3: contextual item effectiveness
+
+- Model champion fit and champion stats by patch.
+- Model item effects, passive variants and activation conditions.
+- Evaluate build prefixes and purchase order.
+- Add synergy deltas, stat redundancy and opportunity cost.
+- Add enemy composition tags and counter coverage when composition data is manually supplied.
+- Keep raw efficiency, contextual effectiveness and observed performance as separate signals.
+- Provide explainable alternatives under the same budget.
+
+**Output:** The user can see how effective purchased items are for a champion, build state and known enemy composition, with every contribution explained.
+
+## Phase 4: explorer and rankings
+
+- Champion pages with context filters.
+- Item catalog and raw gold-efficiency tier list.
+- Build rankings by win rate, popularity and contextual score.
 - Build comparator.
-- Sample, date and source indicators.
+- Sample, date, patch and source indicators.
 
-**Output:** a player can explore and compare data without mixing contexts.
+**Output:** A player can compare data without mixing patches or contexts.
 
-## Phase 3: data pipeline
+## Phase 5: post-game analysis, future only
 
-- Canonical import format.
-- Validation and error reporting.
-- Immutable Snapshots.
-- Tool to update a patch.
-- Adapters only for sources whose legality and conditions allow their use.
+- Permitted screenshot upload.
+- Assisted OCR and manual confirmation.
+- Player-row identification with explicit confirmation.
+- Threat detection from confirmed composition.
+- Post-game report on itemization opportunities.
 
-**Output:** a data update is auditable and reproducible.
+This phase is deliberately outside the current MVP.
 
-## Phase 4: Match analysis
+## Explicitly out of scope for now
 
-- Screenshot upload.
-- Assisted OCR.
-- Manual confirmation of uncertain champions and items.
-- Threat detection.
-- Report on successes and itemization opportunities.
-
-**Output:** the user obtains an analysis of a game and can correct the OCR input.
-
-## Phase 5: Contextual recommender
-
-- Rules versioned per patch.
-- Prioritization by threat, time of departure and available gold.
-- Explanation of each recommendation.
-- Offline evaluation on annotated cases.
-
-**Output:** each recommendation has a condition, alternative and verifiable reason.
-
-## Outside the committed roadmap
-
-- Overlay in real time.
+- TypeSafe System One Models or Jev.
+- Taking decisions from user screenshots.
 - Continuous screen reading.
-- Automation within the client.
+- Real-time overlay.
+- Automation inside the game client.
 - Unauthorized integration with private services.
+
+Any future OCR or Jev work requires a separate security, privacy, policy and architecture review.

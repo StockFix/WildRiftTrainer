@@ -39,7 +39,15 @@ Maps an explicit stat to a base gold value in a patch. The table also documents 
 
 ### DerivedMetric
 
-Calculated result from versioned entities. It is never edited manually; It is recalculated when the inputs change.
+Result calculated from versioned entities. It is never edited manually and is recalculated when inputs change.
+
+### SynergyRule
+
+A versioned rule that describes champion fit, item interaction, stat conversion, counter coverage or redundancy. It contains conditions, inputs, contribution, confidence, source, exclusions and tests.
+
+### ThreatTag
+
+A confirmed or manually supplied property of a team composition, such as heavy healing, magic burst, frontline tanks or crowd control. A missing threat tag is unknown, not absent.
 
 ## Invariants
 

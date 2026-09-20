@@ -12,10 +12,12 @@ These documents describe how Wild Rift Trainer should work before writing the im
 4. `03-gold-efficiency.md`: formulas and treatment of uncertainty.
 5. `04-build-explorer-calculator.md`: catalog, calculator and comparison.
 6. `05-rankings-and-tier-lists.md`: statistics, filters and sorting.
-7. `06-match-analysis-ocr.md`: Capture, OCR and human review.
-8. `07-recommender.md`: Threat and recommendation engine.
-9. `08-api-and-frontend.md`: Application contracts and UX.
+7. `06-match-analysis-ocr.md`: deferred screenshot extraction and human review.
+8. `07-recommender.md`: deferred threat rules and contextual suggestions.
+9. `08-api-and-frontend.md`: application contracts and UX.
 10. `09-testing-security-operations.md`: quality, security, observability and deployment.
+11. `10-contextual-item-effectiveness.md`: the core item and build effectiveness model.
+12. `11-source-adapters-and-patch-data.md`: statsWR and Gold Efficiency ingestion contracts.
 
 ## State
 

@@ -11,6 +11,7 @@
 - `pickRate`: build picks divided by context games if the denominator exists.
 - `banRate`: only if the source provides it with a compatible definition.
 - `goldEfficiency`: independent derived metric.
+- `contextualScore`: versioned combination of champion fit, synergy, counter coverage and redundancy; never a replacement for raw win rate.
 - `recency`: age since capture, never silently mixed with win rate.
 
 ## Required context
