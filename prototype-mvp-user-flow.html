@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PROTOTIPO — Constructor MVP</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #071018;
+        --panel: #101c27;
+        --panel-2: #162533;
+        --line: #29404f;
+        --text: #edf5f5;
+        --muted: #94a9b2;
+        --gold: #e9c46a;
+        --cyan: #58d5d0;
+        --green: #70d6a3;
+        --orange: #ff9f68;
+        --danger: #ff6b6b;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 80% 0%, #123042 0%, var(--bg) 34%);
+        color: var(--text);
+        font: 14px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+      button, select { font: inherit; }
+      button { cursor: pointer; }
+      .prototype-note {
+        padding: 8px 20px;
+        background: #5b3218;
+        color: #ffd9ad;
+        text-align: center;
+        font-size: 12px;
+      }
+      .topbar {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 12px 24px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(7, 16, 24, .88);
+        backdrop-filter: blur(16px);
+      }
+      .brand { font-weight: 800; letter-spacing: .04em; }
+      .brand b { color: var(--cyan); }
+      .context-pills { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+      .pill, .tag {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 10px;
+        color: var(--muted);
+        background: #0c1720;
+      }
+      .pill strong { color: var(--text); margin-left: 5px; }
+      .source { color: var(--muted); font-size: 12px; }
+      .variant { display: none; min-height: calc(100vh - 100px); }
+      .variant.active { display: block; }
+      .panel {
+        background: rgba(16, 28, 39, .95);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .panel-head { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+      .panel-head h2, .panel-head h3, h1, h2, h3, p { margin: 0; }
+      .eyebrow {
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: .14em;
+        font-size: 10px;
+        font-weight: 800;
+        margin-bottom: 5px;
+      }
+      .muted { color: var(--muted); }
+      .metric { padding: 14px; border-radius: 10px; background: var(--panel-2); }
+      .metric small { display: block; color: var(--muted); }
+      .metric strong { display: block; margin: 4px 0; font-size: 20px; }
+      .metric em { color: var(--green); font-style: normal; font-size: 12px; }
+      .warning { color: var(--orange); }
+      .unknown { color: var(--muted); }
+      .button {
+        border: 1px solid #3d6f79;
+        border-radius: 9px;
+        padding: 9px 12px;
+        color: var(--text);
+        background: #173640;
+      }
+      .button.primary { background: var(--cyan); color: #062226; font-weight: 800; }
+      .icon {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #a27734, #342616);
+        color: #fff3c4;
+        font-weight: 900;
+      }
+
+      /* A: timeline-first workspace */
+      .workspace-a {
+        display: grid;
+        grid-template-columns: 240px minmax(420px, 1fr) 340px;
+        gap: 14px;
+        padding: 14px 18px 92px;
+      }
+      .champion-summary { padding: 18px; }
+      .champion {
+        width: 82px;
+        height: 82px;
+        display: grid;
+        place-items: center;
+        border: 2px solid #49808b;
+        border-radius: 18px;
+        margin-bottom: 14px;
+        background: linear-gradient(145deg, #344f73, #172334);
+        font-size: 32px;
+      }
+      .profile-row { margin-top: 14px; }
+      .profile-label { display: flex; justify-content: space-between; margin-bottom: 4px; }
+      .bar { height: 6px; overflow: hidden; border-radius: 4px; background: #263b48; }
+      .bar i { display: block; height: 100%; background: var(--cyan); }
+      .timeline { padding: 12px; }
+      .timeline-step {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 28px 40px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        color: var(--text);
+        background: transparent;
+        text-align: left;
+      }
+      .timeline-step:hover, .timeline-step.selected { border-color: #467b86; background: #132a34; }
+      .step-number { color: var(--muted); }
+      .timeline-step strong, .timeline-step small { display: block; }
+      .timeline-step small { color: var(--muted); }
+      .step-eff { color: var(--green); font-weight: 800; }
+      .checkpoint { border-left: 3px solid var(--gold); margin: 8px 12px; padding: 9px 12px; color: #e9d697; background: #282414; }
+      .add-row { display: flex; gap: 8px; padding: 14px 12px 4px; border-top: 1px solid var(--line); }
+      .inspector-body { padding: 14px; }
+      .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .breakdown { margin-top: 14px; }
+      .breakdown-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); }
+      .fit { margin-top: 12px; padding: 10px; border-left: 3px solid var(--green); background: #122b23; }
+
+      /* B: guided flow */
+      .guided {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 30px 20px 100px;
+      }
+      .guided h1 { font-size: clamp(30px, 5vw, 56px); max-width: 750px; }
+      .guided-intro { margin: 12px 0 26px; max-width: 650px; color: var(--muted); }
+      .progress { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; }
+      .progress span { padding: 10px; border-bottom: 3px solid var(--line); color: var(--muted); }
+      .progress span.active { border-color: var(--cyan); color: var(--text); }
+      .guided-card { padding: 24px; }
+      .current-build { display: flex; gap: 10px; margin: 18px 0 26px; overflow-x: auto; }
+      .slot { min-width: 110px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
+      .slot.filled { border-style: solid; background: var(--panel-2); }
+      .slot .icon { margin-bottom: 8px; }
+      .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .choice {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text);
+        background: #101d27;
+        text-align: left;
+      }
+      .choice:hover { border-color: var(--cyan); }
+      .why { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; margin-top: 16px; }
+      .why > div { padding: 16px; background: #0c171f; border-radius: 10px; }
+
+      /* C: comparison ledger */
+      .ledger { padding: 20px 20px 100px; overflow-x: auto; }
+      .ledger h1 { margin-bottom: 6px; }
+      .ledger-grid {
+        min-width: 1040px;
+        display: grid;
+        grid-template-columns: 180px repeat(5, minmax(170px, 1fr));
+        margin-top: 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .cell { min-height: 72px; padding: 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(16, 28, 39, .96); }
+      .cell.label { color: var(--muted); background: #0a151d; font-weight: 700; }
+      .cell.head { min-height: 118px; background: #142633; }
+      .cell.head .icon { margin-bottom: 8px; }
+      .positive { color: var(--green); }
+      .negative { color: var(--danger); }
+      .ledger-summary { display: flex; gap: 10px; margin-top: 14px; min-width: 800px; }
+      .ledger-summary .metric { flex: 1; }
+
+      .switcher {
+        position: fixed;
+        z-index: 20;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border: 1px solid #4c6773;
+        border-radius: 999px;
+        background: #eef6f4;
+        color: #102029;
+        box-shadow: 0 12px 30px #0009;
+      }
+      .switcher button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #dbe8e5; color: #102029; font-weight: 900; }
+      #variant-label { min-width: 205px; text-align: center; font-weight: 800; }
+
+      @media (max-width: 900px) {
+        .topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+        .context-pills { width: 100%; }
+        .workspace-a { grid-template-columns: 1fr; }
+        .workspace-a .champion-panel { order: 1; }
+        .workspace-a .timeline-panel { order: 2; }
+        .workspace-a .inspector-panel { order: 3; }
+        .choice-grid { grid-template-columns: 1fr; }
+        .why { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PROTOTYPE: three variants of the MVP build-constructor flow, switchable via ?variant=. -->
+    <div class="prototype-note">PROTOTIPO DESECHABLE · datos ficticios · sirve para elegir jerarquía, no diseño visual final</div>
+    <header class="topbar">
+      <div class="brand">WILD RIFT <b>TRAINER</b></div>
+      <div class="context-pills">
+        <span class="pill">Parche <strong>7.2e</strong></span>
+        <span class="pill">Campeón <strong>Ezreal</strong></span>
+        <span class="pill">Rol <strong>Duo</strong></span>
+        <span class="pill">Nivel <strong>9</strong></span>
+      </div>
+      <div class="source">Snapshot validado · 20/09/2026</div>
+    </header>
+
+    <main id="variant-a" class="variant">
+      <div class="workspace-a">
+        <aside class="panel champion-panel">
+          <div class="champion-summary">
+            <div class="champion">E</div>
+            <p class="eyebrow">Perfil innato</p>
+            <h2>Ezreal · Nivel 9</h2>
+            <p class="muted">Comparado con 24 campeones Duo</p>
+            <div class="profile-row">
+              <div class="profile-label"><span>Daño de ataque</span><strong>P62</strong></div>
+              <div class="bar"><i style="width:62%"></i></div>
+            </div>
+            <div class="profile-row">
+              <div class="profile-label"><span>Armadura</span><strong>P41</strong></div>
+              <div class="bar"><i style="width:41%"></i></div>
+            </div>
+            <div class="profile-row">
+              <div class="profile-label"><span>Maná</span><strong>P78</strong></div>
+              <div class="bar"><i style="width:78%"></i></div>
+            </div>
+            <p class="muted" style="margin-top:16px">Perfil descriptivo. Un percentil alto no significa que la stat sea mejor para la partida.</p>
+          </div>
+        </aside>
+
+        <section class="panel timeline-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Variante A · Mesa de trabajo</p>
+            <h2>Recorrido de compra</h2>
+            <p class="muted">Elige un paso para inspeccionar qué cambió.</p>
+          </div>
+          <div class="timeline">
+            <button class="timeline-step" data-item="Espada larga" data-cost="500" data-eff="100,00%" data-marginal="100,00%" data-build="100,00%" data-ad="+12" data-mana="—">
+              <span class="step-number">1</span><span class="icon">EL</span><span><strong>Espada larga</strong><small>Compra · 500 oro</small></span><span class="step-eff">100%</span>
+            </button>
+            <button class="timeline-step" data-item="Cristal de zafiro" data-cost="500" data-eff="100,00%" data-marginal="100,00%" data-build="100,00%" data-ad="—" data-mana="+300">
+              <span class="step-number">2</span><span class="icon">CZ</span><span><strong>Cristal de zafiro</strong><small>Compra · 500 oro</small></span><span class="step-eff">100%</span>
+            </button>
+            <button class="timeline-step selected" data-item="Manamune" data-cost="1.700" data-eff="82,40%" data-marginal="71,10%" data-build="88,70%" data-ad="+25" data-mana="+500">
+              <span class="step-number">3</span><span class="icon">MM</span><span><strong>Manamune</strong><small>Mejora · consume 2 componentes · +1.700 oro</small></span><span class="step-eff">82,4%</span>
+            </button>
+            <div class="checkpoint"><strong>Hito de estado · minuto 9:40</strong><br><span>180/700 acumulaciones · Nivel 9</span></div>
+            <button class="timeline-step" data-item="Botas de dinamismo" data-cost="1.000" data-eff="63,20%" data-marginal="63,20%" data-build="81,40%" data-ad="—" data-mana="—">
+              <span class="step-number">4</span><span class="icon">BD</span><span><strong>Botas de dinamismo</strong><small>Compra · 1.000 oro</small></span><span class="step-eff warning">63,2%</span>
+            </button>
+            <div class="add-row">
+              <button class="button primary">+ Añadir compra</button>
+              <button class="button">+ Hito de estado</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel inspector-panel">
+          <div class="panel-head"><p class="eyebrow">Paso seleccionado</p><h3 id="a-item">Manamune</h3></div>
+          <div class="inspector-body">
+            <div class="metric-grid">
+              <div class="metric"><small>Coste del paso</small><strong id="a-cost">1.700</strong><em>4.700 acumulado</em></div>
+              <div class="metric"><small>Objeto completo</small><strong id="a-eff">82,40%</strong><em>stats explícitas</em></div>
+              <div class="metric"><small>Delta marginal</small><strong id="a-marginal">71,10%</strong><em>desde el paso anterior</em></div>
+              <div class="metric"><small>Build acumulada</small><strong id="a-build">88,70%</strong><em>valor / gasto</em></div>
+            </div>
+            <div class="breakdown">
+              <p class="eyebrow">Impacto en Ezreal</p>
+              <div class="breakdown-row"><span>Daño de ataque nominal</span><strong id="a-ad">+25</strong></div>
+              <div class="breakdown-row"><span>Maná nominal</span><strong id="a-mana">+500</strong></div>
+              <div class="breakdown-row"><span>AD efectivo por pasiva</span><strong class="warning">Parcial</strong></div>
+            </div>
+            <div class="fit"><strong>Compatible · escala con maná</strong><p>Ezreal usa maná y la regla documentada convierte maná máximo en AD.</p></div>
+            <p class="muted" style="margin-top:12px">Falta confirmar una fórmula de la pasiva. No se incluye en el 82,40%.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <main id="variant-b" class="variant">
+      <div class="guided">
+        <p class="eyebrow">Variante B · Flujo guiado</p>
+        <h1>Construye una compra cada vez y entiende por qué cambia tu campeón.</h1>
+        <p class="guided-intro">La interfaz esconde el detalle hasta que lo necesitas y prioriza completar una ruta legal.</p>
+        <div class="progress"><span>1 · Contexto</span><span class="active">2 · Compras</span><span>3 · Estados</span><span>4 · Resumen</span></div>
+        <section class="panel guided-card">
+          <p class="eyebrow">Compra 4</p>
+          <h2>¿Qué quieres añadir después de Manamune?</h2>
+          <div class="current-build">
+            <div class="slot filled"><span class="icon">MM</span><strong>Manamune</strong><small class="muted">3.200 oro</small></div>
+            <div class="slot"><strong>+ Objeto 2</strong><small class="muted">Vacío</small></div>
+            <div class="slot"><strong>+ Objeto 3</strong><small class="muted">Vacío</small></div>
+            <div class="slot"><strong>+ Objeto 4</strong><small class="muted">Vacío</small></div>
+            <div class="slot"><strong>+ Objeto 5</strong><small class="muted">Vacío</small></div>
+            <div class="slot"><strong>+ Botas</strong><small class="muted">Vacío</small></div>
+          </div>
+          <div class="choice-grid">
+            <button class="choice"><strong>Comprar componente</strong><p class="muted">Explora recetas y reserva huecos.</p></button>
+            <button class="choice"><strong>Comprar objeto completo</strong><p class="muted">Paga su coste total directamente.</p></button>
+            <button class="choice"><strong>Añadir hito</strong><p class="muted">Actualiza minuto, nivel o cargas.</p></button>
+          </div>
+          <div class="why">
+            <div><p class="eyebrow">Tu estado ahora</p><h3>88,70% eficiencia acumulada</h3><p class="muted">+25 AD nominal · +500 maná · pasiva parcial</p></div>
+            <div><p class="eyebrow">Antes de continuar</p><h3 class="warning">180/700 cargas</h3><p class="muted">Puedes registrar el estado real o comparar recién comprado frente a carga completa.</p></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="variant-c" class="variant">
+      <div class="ledger">
+        <p class="eyebrow">Variante C · Libro comparativo</p>
+        <h1>Compara cada salto de la build de izquierda a derecha.</h1>
+        <p class="muted">Diseñada para analizar diferencias y detectar exactamente dónde cambia la eficiencia.</p>
+        <div class="ledger-grid">
+          <div class="cell label">Paso</div>
+          <div class="cell head"><span class="icon">EL</span><strong>1 · Espada larga</strong><p class="muted">500 oro</p></div>
+          <div class="cell head"><span class="icon">CZ</span><strong>2 · Cristal</strong><p class="muted">+500 oro</p></div>
+          <div class="cell head"><span class="icon">MM</span><strong>3 · Manamune</strong><p class="muted">+1.700 oro</p></div>
+          <div class="cell head"><span class="icon">⏱</span><strong>Hito · 9:40</strong><p class="muted">180 cargas</p></div>
+          <div class="cell head"><span class="icon">BD</span><strong>4 · Botas</strong><p class="muted">+1.000 oro</p></div>
+
+          <div class="cell label">Eficiencia marginal</div>
+          <div class="cell positive">100,00%</div><div class="cell positive">100,00%</div><div class="cell">71,10%</div><div class="cell muted">Sin compra</div><div class="cell warning">63,20%</div>
+
+          <div class="cell label">Build acumulada</div>
+          <div class="cell">100,00%</div><div class="cell">100,00%</div><div class="cell">88,70%</div><div class="cell">88,70%</div><div class="cell">81,40%</div>
+
+          <div class="cell label">AD total</div>
+          <div class="cell">74 <span class="positive">+12</span></div><div class="cell">74</div><div class="cell">99 <span class="positive">+25</span></div><div class="cell">99</div><div class="cell">99</div>
+
+          <div class="cell label">Maná total</div>
+          <div class="cell">735</div><div class="cell">1.035 <span class="positive">+300</span></div><div class="cell">1.235 <span class="positive">+200</span></div><div class="cell">1.235</div><div class="cell">1.235</div>
+
+          <div class="cell label">Estado / afinidad</div>
+          <div class="cell">Completo</div><div class="cell">Completo</div><div class="cell warning">Pasiva parcial</div><div class="cell">Compatible</div><div class="cell unknown">Efecto activo excluido</div>
+        </div>
+        <div class="ledger-summary">
+          <div class="metric"><small>Gasto total</small><strong>4.700</strong><em>oro</em></div>
+          <div class="metric"><small>Valor conocido</small><strong>3.825,80</strong><em>mínimo conocido</em></div>
+          <div class="metric"><small>Eficiencia acumulada</small><strong>81,40%</strong><em>parcial</em></div>
+          <div class="metric"><small>Huecos</small><strong>2 / 6</strong><em>borrador legal</em></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="switcher" aria-label="Selector de variantes">
+      <button id="previous" aria-label="Variante anterior">←</button>
+      <span id="variant-label"></span>
+      <button id="next" aria-label="Variante siguiente">→</button>
+    </div>
+
+    <script>
+      const variants = [
+        { key: "A", name: "Mesa de trabajo" },
+        { key: "B", name: "Flujo guiado" },
+        { key: "C", name: "Libro comparativo" },
+      ];
+      const params = new URLSearchParams(location.search);
+      let current = Math.max(0, variants.findIndex(({ key }) => key === (params.get("variant") || "A").toUpperCase()));
+
+      function renderVariant(index) {
+        current = (index + variants.length) % variants.length;
+        document.querySelectorAll(".variant").forEach((element) => element.classList.remove("active"));
+        document.querySelector(`#variant-${variants[current].key.toLowerCase()}`).classList.add("active");
+        document.querySelector("#variant-label").textContent = `${variants[current].key} — ${variants[current].name}`;
+        params.set("variant", variants[current].key);
+        history.replaceState(null, "", `${location.pathname}?${params}`);
+      }
+      document.querySelector("#previous").addEventListener("click", () => renderVariant(current - 1));
+      document.querySelector("#next").addEventListener("click", () => renderVariant(current + 1));
+      document.addEventListener("keydown", (event) => {
+        if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+        if (event.key === "ArrowLeft") renderVariant(current - 1);
+        if (event.key === "ArrowRight") renderVariant(current + 1);
+      });
+      document.querySelectorAll(".timeline-step").forEach((step) => step.addEventListener("click", () => {
+        document.querySelectorAll(".timeline-step").forEach((candidate) => candidate.classList.toggle("selected", candidate === step));
+        document.querySelector("#a-item").textContent = step.dataset.item;
+        document.querySelector("#a-cost").textContent = step.dataset.cost;
+        document.querySelector("#a-eff").textContent = step.dataset.eff;
+        document.querySelector("#a-marginal").textContent = step.dataset.marginal;
+        document.querySelector("#a-build").textContent = step.dataset.build;
+        document.querySelector("#a-ad").textContent = step.dataset.ad;
+        document.querySelector("#a-mana").textContent = step.dataset.mana;
+      }));
+      renderVariant(current);
+    </script>
+  </body>
+</html>
