@@ -1,48 +1,26 @@
-# SDD-04: Build Explorer, Calculator and Comparison
+# SDD-04: Guided Build Constructor and Patch Replay
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Objective:** specify the player's main experiences.
 
-## Contextual effectiveness view
+## Result separation
 
-The calculator must expose raw efficiency and contextual effectiveness as separate panels. Contextual effectiveness uses `10-contextual-item-effectiveness.md` and may include champion fit, build synergy, counter coverage, redundancy and observed performance.
+The constructor exposes raw efficiency, measurable effects, champion stat impact, and mechanical fit as separate panels. It does not include enemy composition, observed performance, or automatic alternatives.
 
-When enemy composition is manually supplied, the user can evaluate the next purchase and the current build prefix. When it is absent, counter value is unknown and the UI must not convert unknown into zero.
+## Observed Build Explorer
 
-## Build Explorer
-
-### Input
-
-- mandatory patch;
-- champion;
-- optional role depending on coverage;
-- optional region and range;
-- minimum number of games;
-- sorting: win rate, popularity, efficiency or date;
-- filter published and not obsolete data.
-
-### Output
-
-Each row shows objects in order, games, wins, win rate, pick rate if any, date, source, explicit efficiency added, and confidence or warning level.
-
-### Rules
-
-- The order of objects is preserved.
-- The user can change the criteria without changing the filtered set.
-- Active filters always appear visible.
-- The system does not fill absent regions or ranges with data from another context.
-- A sample less than the minimum does not enter the recommended view, but can be viewed in scan mode with warning.
+Deferred. No observed-build or public meta-statistics source is approved for the MVP.
 
 ## Calculator
 
 ### Flow
 
-1. Select patch.
-2. Select champion and optional role.
-3. Add objects in order.
-4. Validate compatibility and restrictions.
-5. Calculate cost, explicit stats, efficiency and tags.
-6. Show breakdown and compare with observed builds.
+1. Use the active published patch.
+2. Select champion, approved role, and level.
+3. Add one legal purchase or state checkpoint.
+4. Validate inventory, recipes, restrictions, and explicit state.
+5. Show immediate cost, efficiency, stat, effect, fit, and warning results.
+6. Repeat, review the timeline, and optionally replay it under the previous patch.
 
 ### States
 
@@ -51,19 +29,22 @@ Each row shows objects in order, games, wins, win rate, pick rate if any, date, 
 - valid build;
 - build with warnings;
 - invalid build;
-- item not available in patch.
+- item not available in patch;
+- state checkpoint;
+- complete five-item-plus-boot build;
+- previous-patch event not reproducible.
 
 ### Interactions
 
 - search by name and ID;
 - navigation by components and final objects;
-- delete or reorder objects;
+- edit through a compact timeline only when all downstream events remain legal;
 - save a build locally without an account;
-- copy a serialized URL with only IDs and patch, without sensitive data.
+- copy a schema-validated versioned URL containing canonical input IDs and events only.
 
 ## Comparator
 
-Allows you to compare two or more builds with the same champion, patch and context. If the context differs, show a descriptive comparison, not a direct ranking.
+Replays the active-patch timeline against the immediately previous published patch. It never compares unrelated timelines or mixes snapshot data.
 
 Columns:
 
@@ -71,9 +52,8 @@ Columns:
 - explicit stats;
 - efficiency;
 - order;
-- games and win rate;
 - absolute difference;
-- sample warnings;
+- incompatible events;
 - source and date.
 
 ## Accessibility and responsive
@@ -89,5 +69,5 @@ Columns:
 - A user can calculate a build without authenticating.
 - Cost and stats are updated without reloading the page.
 - Incompatible builds are not presented as valid.
-- The comparator prevents direct conclusions between different patches.
+- Patch replay reports metric-specific deltas and never declares a global winner.
 - The provenance is accessible from each row or card.

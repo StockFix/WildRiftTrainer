@@ -1,46 +1,44 @@
-# SDD-08: API, frontend and user experience
+# SDD-08: Static Data Contracts, Frontend and User Experience
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Objective:** define contracts between interface and domain without coupling the UI to the data source.
 
-## API Principles
+## Contract principles
 
 - Versioned answers.
 - Stable IDs, localized names and separate metadata.
 - Dates in ISO 8601 UTC.
 - Errors structured with code, message for user and details for diagnosis.
-- Explicit pagination for lists.
-- Filters returned next to the normalized result.
-- Origin included in each statistical resource.
+- Zod runtime validation at every file and URL boundary.
+- Origin and calculation versions included in every gameplay result.
 
-## Top Resources
+## Public static resources
 
-- `GET /api/v1/patches`
-- `GET /api/v1/patches/{patchId}`
--`GET /api/v1/champions?patchId=...`
-- `GET /api/v1/items?patchId=...&query=...`
--`GET /api/v1/champions/{championId}/builds?...`
--`POST /api/v1/build-calculations`
-- `POST /api/v1/build-comparisons`
--`GET /api/v1/tier-lists?...`
-- `GET /api/v1/sources/{sourceId}`
+- publication manifest with active and previous patch references;
+- content-hashed complete patch snapshots;
+- approved official assets and neutral placeholders;
+- public source and approval metadata.
 
-Import administrative routes should not be exposed to the anonymous client.
+Candidates, raw artifacts, detailed operator reports, and administrative commands are not shipped to the anonymous client.
 
 ## Calculation response
 
 ```json
 {
   "patchId": "7.1",
-  "build": {"items": ["item-a", "item-b"]},
+  "timeline": {"events": [{"type": "purchase", "itemId": "item-a"}]},
   "cost": 6800,
   "stats": {"attackDamage": 55},
   "goldEfficiency": {
     "value": 103.4,
     "status": "complete",
     "tableId": "gold-7.1-v1",
-    "breakdown": []
+    "breakdown": [],
+    "coverage": 1
   },
+  "effects": [],
+  "mechanicalFit": [],
+  "versions": {},
   "warnings": []
 }
 ```
@@ -48,18 +46,15 @@ The example is contractual in meaning, it does not yet bind a language or framew
 
 ## Screens
 
-1. **Home**: access to patch, search engine and product explanations.
-2. **Champion**: builds, filters, performance and context.
-3. **Object**: statistics, efficiency, components, passives and limitations.
-4. **Calculator**: ordered selection, results and breakdown.
-5. **Comparator**: side by side differences.
-6. **Tier lists**: visible criteria, filters and date.
-7. **Analysis**: reserved for OCR phase.
-8. **Operator**: reserved for import and approval.
+1. **Constructor setup**: active patch, champion, approved role, and level.
+2. **Guided action loop**: purchase or checkpoint selection with immediate result.
+3. **Timeline review**: compact editable event history and full breakdown.
+4. **Patch replay**: current-versus-previous metric deltas and incompatibilities.
+5. **Champion and item details**: verified fields, recipes, effects, and provenance.
 
 ## Mandatory UI States
 
-- burden;
+- loading;
 - available data;
 - empty;
 - recoverable error;
@@ -70,15 +65,15 @@ The example is contractual in meaning, it does not yet bind a language or framew
 - patch conflict;
 - source not available.
 
-## SEO and links
+## Routes and links
 
-Champion and item pages must have stable URLs by ID and patch. SEO metadata cannot hide that a figure belongs to a specific source and context.
+Constructor, champion, and item pages have stable client routes. Share URLs contain a compact versioned input payload and never store derived values.
 
 ## Performance
 
 - Static catalogs cacheable by patch.
-- Paginated queries.
-- Instant build calculations on client or server, but with a single tested domain implementation.
+- Lazy active/previous snapshot loading through a small manifest.
+- Instant build calculations in the browser through one tested domain implementation.
 - Optimized images and lazy loading.
 - Do not send operator data to the public client.
 
@@ -88,4 +83,4 @@ Champion and item pages must have stable URLs by ID and patch. SEO metadata cann
 - Errors are actionable.
 - Mobile pages maintain the main actions.
 - The UI does not invent text when a metric is missing.
-- The API rejects incompatible filters and returns the applied parameters.
+- Runtime schemas reject incompatible snapshots and share payloads with actionable errors.

@@ -1,4 +1,7 @@
-# Initial architecture
+# MVP architecture
+
+- **Status:** accepted
+- **Decision:** static React/TypeScript application plus a Node.js/TypeScript operator CLI
 
 ## Objective
 
@@ -8,7 +11,7 @@ Separate the domain from the external data and the interface so that the calcula
 
 ### 1. Domain data
 
-Contains champions, items, patches, base values, builds and statistical snapshots. Doesn't know HTTP, scraping or visual components.
+Contains champions, items, patches, base values, purchase timelines, build states, effect rules, and publication metadata. It does not know HTTP, scraping, filesystem, or visual components.
 
 ### 2. Ingestion and validation
 
@@ -19,52 +22,69 @@ Converts external datasets to a canonical format, validates identifiers, patch, 
 Exposes pure operations for:
 
 - gold efficiency of an item;
-- added efficiency of a build;
+- marginal and cumulative efficiency of a purchase timeline;
 - cost and aggregate statistics;
-- rankings with filters and minimum sample size;
-- future tactical rules.
+- champion stat profiles;
+- deterministic effects, mechanical fit, and patch replay.
 
-### 4. Application
-
-Orchestrate queries and commands: explore, compare, calculate and publish validated snapshots.
-
-### 5. Application and composition
+### 4. Application and composition
 
 Use cases orchestrate domain ports and return normalized results, warnings and provenance. The composition root wires repositories, calculators and adapters once; public queries and operator commands use separate boundaries.
 
-### 6. Presentation
+### 5. Presentation
 
-Shows tables, cards, filters, comparators and explanations. It does not recalculate business rules independently.
+A React SPA provides the Spanish-first guided constructor, catalog, details, and active-versus-previous replay. It does not recalculate business rules independently.
+
+### 6. Operator tooling
+
+A manually invoked Node.js/TypeScript CLI collects permitted source material, builds private candidates, validates complete snapshots, records approval, and publishes immutable files. It is not part of the public browser bundle.
 
 ## Data flow
 
 ```text
-External source or versioned fixture
+Permitted source or private versioned fixture
         ↓
-Ingestion adapter
+Operator CLI adapter
         ↓
-Validation + normalization + provenance
+Private candidate + validation + provenance
         ↓
-Patch data snapshot
+Explicit approval
         ↓
-Deterministic calculations
+Content-hashed published patch snapshot
         ↓
-UI queries
+Static manifest + deterministic browser calculations
+        ↓
+Guided UI
 ```
 ## Important contracts
 
 - An `Item` must declare the patch or set of patches to which it applies.
-- A `StatisticSnapshot` must declare source, capture date, region, range, role, sample size and build.
 - An efficiency result must indicate whether it is complete or partial.
-- A ranking must include the applied ordering policy.
-- Imported data should not overwrite previous snapshots.
+- A purchase timeline must identify patch, champion, role, level, events, and rule versions.
+- Published snapshots are immutable and imported data never overwrites history.
+- The browser reads only published snapshots and never calls gameplay-data sources.
+
+## Technical shape
+
+- one npm package;
+- React, TypeScript, Vite, and client routing;
+- lean Feature-Sliced Design for presentation;
+- pure shared domain and application modules;
+- Zod runtime schemas;
+- reducer-based browser state with versioned URL and local-storage adapters;
+- immutable JSON snapshots and a small active/previous publication manifest;
+- CSS Modules and global tokens;
+- Vitest, React Testing Library, and Playwright;
+- Vercel previews and production deployment from validated `main`.
+
+The MVP has no public API server, runtime database, account service, or server-side build storage.
 
 ## Expected evolution
 
-1. MVP with fixtures and versioned files.
-2. Structured persistence and import panel.
-3. Adapters from verified external sources.
-4. Assisted OCR with human confirmation.
-5. Rule-based contextual recommender.
+1. Replace the invalid legacy catalog with verified active and previous snapshots.
+2. Implement the pure timeline, profile, economy, effects, and replay domain.
+3. Implement the guided static application and operator CLI.
+4. Reconsider a backend only if accounts, shared server-side data, or multi-operator workflows become accepted requirements.
+5. Treat OCR, 5v5 analysis, and recommendations as separate future efforts.
 
 The architecture does not assume that a global Wild Rift public API exists. Data adapters are interchangeable and are not part of the domain.

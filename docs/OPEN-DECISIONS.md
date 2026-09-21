@@ -1,30 +1,51 @@
 # Wild Rift Trainer — Open Decisions
 
-- **Status:** awaiting product decisions
+- **Status:** closed
 - **Owner:** Ivan
-- **Last reviewed:** 2026-09-20
-- **Purpose:** collect the decisions that must be answered before the next implementation slice. This is the single working questionnaire for unresolved product, data, legal, UX and deployment choices.
+- **Last reviewed:** 2026-09-21
+- **Accepted specification:** [Spec 002](./specs/002-individual-build-constructor-mvp.md)
+- **Purpose:** preserve the resolved product-decision register and its original questionnaire.
+
+## Resolved decision register
+
+- **D-001 — DECIDED:** The first valuable workflow is champion and role selection followed by a legal purchase-by-purchase build timeline with cost, stat, efficiency, effect, and fit explanations.
+- **D-002 — DECIDED:** Users author against the active patch and may replay against the immediately previous patch. Older immutable snapshots remain archived for audit.
+- **D-003 — DECIDED:** Riot first-party material leads the verified field pipeline. Wiki champion data and Wild Rift Gold Efficiency may seed private candidates but are never unquestioned authorities. CommunityDragon PC data is excluded.
+- **D-004 — DEFERRED:** Public real statistics are omitted until a source has a documented reuse basis and sufficient patch, role, rank, region, and sample semantics. Uncleared China-server data may exist only as a private non-distributed research fixture.
+- **D-005 — DECIDED:** One manually invoked guided command prepares or resumes a patch candidate, validates it, and requests explicit audited approval before atomic publication.
+- **D-006 — DECIDED:** Headline gold efficiency contains only explicit unconditional stats. Passive, active, stateful, and qualitative contributions remain separate.
+- **D-007 — DECIDED:** The planner evaluates every legal purchase and state checkpoint, including standalone, marginal, and cumulative efficiency, nominal/effective stat deltas, measurable effects, and warnings.
+- **D-008 — DECIDED:** Champion profiles require verified base stats, growth rules, role, resource type, level, and explicit form state. Full kit simulation is deferred.
+- **D-009 — DECIDED:** Approved official Riot assets are stored as reviewed snapshots under the current noncommercial fan policy. Missing or uncleared images use placeholders; runtime third-party hotlinks are forbidden.
+- **D-010 — DECIDED:** Every published field and asset requires a documented source and reuse basis. Riot's required non-endorsement notice is displayed, and monetization triggers a new legal review.
+- **D-011 — DECIDED:** The static MVP targets Vercel from the private repository, with preview deployments and validated production deployment from `main`.
+- **D-012 — DECIDED:** The implementation baseline is React, TypeScript, and Vite, with a Node.js/TypeScript operator CLI and no public backend or database.
+- **D-013 — DECIDED:** The initial UI is Spanish. Canonical IDs, formulas, and source values remain language-independent.
+- **D-014 — DECIDED:** The MVP has no accounts. Builds autosave locally and use schema-validated versioned share URLs.
+- **D-015 — DEFERRED:** Automatic alternatives, threat-based recommendations, 5v5 analysis, OCR, runes, VIP packaging, and overlays are outside the MVP. Mechanical-fit explanations are permitted but do not recommend a purchase.
+
+Deferred decisions may reopen only when their stated prerequisite is satisfied. They must not become implementation assumptions.
 
 ## How to use this document
 
-Answer each decision with one of the listed options or add a short alternative. Preserve the decision ID when replying. A future implementation pass should read this file first, implement decisions marked `DECIDED`, and leave `OPEN` decisions unchanged.
+Use the resolved register above and Spec 002 for implementation. The questionnaire below is retained as historical context. Empty original answer boxes are intentional: the accepted answers live only in the resolved register and must not be reconstructed by filling those boxes later.
 
 The current repository already contains a static catalog snapshot and a build-planner shell. The catalog is not a live statistics product yet.
 
-## Current baseline
+## Legacy baseline at questionnaire creation
 
 - Repository: `StockFix/WildRiftTrainer`.
 - Repository visibility: private.
 - Public GitHub Pages deployment: disabled.
-- Current architecture: dependency-free static site.
+- Current implementation at that time: dependency-free static prototype.
 - Catalog snapshot: patch `7.2e`, captured `2026-09-20`.
-- Catalog size: 241 champions and 238 item records.
-- Champion data/assets: CommunityDragon snapshot and icon URLs.
+- Catalog size: 241 claimed champion records and 238 item records.
+- Champion data/assets: invalid PC League/Jade CommunityDragon snapshot and icon URLs.
 - Item/economy data: Wild Rift Gold Efficiency `items_7_2e.yml` plus asset mappings.
-- Current public-facing data: catalog and item metadata only.
+- Publication status: non-publishable legacy prototype.
 - Not yet authoritative: win rates, build popularity, tier lists, counters and recommendations.
 
-## Decision register
+## Historical questionnaire
 
 ### D-001 — Product audience and first valuable workflow
 

@@ -1,7 +1,18 @@
 # SDD-10: Contextual item effectiveness and item synergy
 
-- **Status:** proposed for the core product
+- **Status:** partially accepted; only deterministic effect outputs and rule-level mechanical fit are in Spec 002
 - **Goal:** estimate how effective a purchased item or ordered build is for a champion, patch, and enemy composition rather than ranking items by raw gold efficiency alone.
+
+## Spec 002 boundary
+
+The MVP does not implement the aggregate `contextualScore`, enemy response, observed performance, automatic alternatives, or subjective weighting described below. It implements only:
+
+- explicit-stat efficiency kept separate from effects;
+- nominal and effective champion stat deltas;
+- deterministic stateful effect outputs;
+- independent `compatible`, `conditional`, `conflict`, or `unknown` mechanical-fit contributions.
+
+The remaining design is retained for a future recommendation effort and requires a new accepted specification.
 
 ## Why this exists
 

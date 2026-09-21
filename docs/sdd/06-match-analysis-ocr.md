@@ -1,6 +1,6 @@
 # SDD-06: Screenshot-Based Match Analysis
 
-- **Status:** explicitly out of scope for the current product phase
+- **Status:** deferred; screenshot analysis is outside Spec 002
 - **Goal:** preserve a safe future design for evaluating a player's post-game screenshot without coupling the core product to OCR or an AI decision model.
 
 ## Current decision

@@ -1,11 +1,11 @@
 # SDD-12: Application Services and Composition
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Objective:** define the application-level use cases and dependency boundaries needed to implement the deterministic MVP without coupling domain logic to HTTP, persistence or a specific frontend framework.
 
 ## Scope
 
-This SDD connects the domain contracts in SDD-01 through SDD-05 with the API and frontend contracts in SDD-08. It does not select a programming language, framework or database.
+This SDD connects the domain contracts in SDD-01 through SDD-04, plus the mechanical-fit subset of SDD-10, with the static application contracts in SDD-08. Rankings in SDD-05 remain deferred. It does not select a programming language, framework or database; ADR 0002 records the chosen technical shape.
 
 ## Application use cases
 
@@ -13,11 +13,11 @@ This SDD connects the domain contracts in SDD-01 through SDD-05 with the API and
 
 - `ListPatches`: list published patches and their availability status.
 - `GetCatalog`: return champions or items for one patch, with localized labels and provenance.
-- `ExploreBuilds`: filter and sort published build snapshots for one champion and context.
 - `GetItemDetails`: return item stats, effects, components, raw efficiency and limitations.
-- `CalculateBuild`: validate an ordered build and calculate cost, stats, raw efficiency and warnings.
-- `CompareBuilds`: compare builds only when their patch and statistical context are compatible.
-- `GetTierList`: return a reproducible tier list with policy, algorithm version and source context.
+- `ReplayTimeline`: validate ordered events and derive every build state, cost, stats, efficiency, effects, fit and warnings.
+- `GetChampionProfile`: return same-role, same-level median and percentile results with coverage.
+- `ReplayPreviousPatch`: replay canonical timeline inputs under the previous snapshot and return metric deltas and incompatibilities.
+- `SerializeTimeline` and `RestoreTimeline`: produce and validate versioned anonymous share payloads.
 
 ### Operator commands
 
@@ -34,15 +34,16 @@ Application services depend on ports, not concrete adapters:
 - `PatchCatalog`;
 - `ChampionCatalog`;
 - `ItemCatalog`;
-- `SnapshotRepository`;
-- `ImportRepository`;
+- `PublishedSnapshotReader`;
+- `CandidateWorkspace`;
 - `SourceRepository`;
 - `CalculationEngine`;
-- `RankingEngine`;
+- `TimelineEngine`;
+- `ChampionProfileEngine`;
 - `PublicationTransaction`;
 - `Clock` and `IdGenerator`.
 
-Adapters may implement these ports with files, SQL or another store. The application layer must not read environment variables, open files, issue HTTP requests or construct vendor clients.
+MVP adapters use immutable files and browser storage. The application layer must not read environment variables, open files, issue HTTP requests or construct vendor clients.
 
 ## Request and result rules
 

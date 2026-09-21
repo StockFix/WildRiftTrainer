@@ -31,6 +31,10 @@ This document defines the vocabulary of the product. It does not contain impleme
 - **Source**: origin of an observed or declared data, with its collection method, date and conditions of use.
 - **Private Data Candidate**: source field or artifact under review that cannot enter a public query or distributed fixture.
 - **Verified Gameplay Field**: patch-specific field accepted by a reviewer with source, evidence, retrieval date and verification status.
+- **Patch Update Run**: auditable manual operation that collects, verifies and reports candidate data for one explicit patch.
+- **Patch Candidate**: complete-snapshot draft assembled by an update run but not available for public calculations.
+- **In-Progress Patch**: incomplete patch candidate that may be announced publicly while the last approved patch remains active.
+- **Approval Record**: immutable evidence identifying who accepted a candidate, when, why, and against which candidate and report hashes.
 - **Published Snapshot**: immutable, compatible set of verified gameplay fields available to the public application.
 - **Private Research Fixture**: non-distributed local data used only to evaluate behavior or interface contracts.
 - **Threat**: relevant property of an enemy composition, such as healing, explosive magic damage, tanks or crowd control.
@@ -41,5 +45,8 @@ This document defines the vocabulary of the product. It does not contain impleme
 
 - **Build efficient** does not automatically mean **build with higher win rate**.
 - **Efficient item** does not automatically mean **correct item for a specific game**.
-- **Data from an external source** does not mean official Riot Games data.
+- **Champion Stat Profile** does not mean gold efficiency or overall champion quality.
+- **Mechanical Fit** does not mean a purchase recommendation.
+- **In-Progress Patch** does not mean a published snapshot available for calculations.
+- **Data from an external source** does not mean official Riot Games data or a licence to republish it.
 - **Recommendation** does not mean guaranteed prediction of the outcome of a game.

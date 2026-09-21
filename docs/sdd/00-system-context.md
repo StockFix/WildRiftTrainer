@@ -1,13 +1,13 @@
 # SDD-00: System Context and Boundaries
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Objective:** define what problem the system solves and where its responsibility ends.
 
 ## Actors
 
 ### Anonymous player
 
-View data, filter builds, calculate a manual build and compare alternatives without creating an account.
+Create, inspect, save, share, and replay a legal purchase timeline without creating an account.
 
 ### Data Operator
 
@@ -26,12 +26,10 @@ Provider of static or statistical data. It can be official, licensed, community,
 Inside the system:
 
 - static champion and item data;
-- statistical snapshots per patch and context;
 - efficiency calculations;
-- explore and compare builds;
+- champion stat profiles and purchase-timeline replay;
+- deterministic effect outputs and mechanical-fit explanations;
 - validated import;
-- analysis of catches in subsequent phases;
-- explainable recommendations.
 
 Outside the system:
 
@@ -40,41 +38,40 @@ Outside the system:
 - automation of actions within Wild Rift;
 - real-time overlay in the MVP;
 - promises of accuracy or prediction of victories;
-- automatic resolution of disputes from one source.
+- automatic resolution of disputes from one source;
+- public meta statistics, rankings, recommendations, runes, OCR, and 5v5 analysis.
 
 ## Separate contexts
 
 1. **Catalog**: champions, items, patches and tags.
-2. **Statistics**: observed builds and game metrics.
-3. **Economy**: base values and gold efficiency.
-4. **Analysis**: captures, extraction and threats.
-5. **Recommendation**: rules, alternatives and explanations.
-6. **Publishing**: Approved snapshots visible to the player.
+2. **Economy**: base values and explicit-stat efficiency.
+3. **Construction**: purchase events, checkpoints, inventory, and build states.
+4. **Evaluation**: champion profiles, effects, and mechanical-fit explanations.
+5. **Publishing**: approved immutable snapshots visible to the player.
 
 No context should assume that another context's metric is official or complete.
 
 ## MVP main flow
 
 ```text
-Select patch and context
+Select champion, role, and level under active patch
         ↓
-Browse published builds and items
+Add a legal purchase or state checkpoint
         ↓
-Filter by sample and date
+Inspect cost, stats, efficiency, effects, and fit
         ↓
-Sort by an explicit metric
+Repeat for every desired build prefix
         ↓
-Inspect provenance and limitations
+Review and optionally replay against previous patch
         ↓
-Compare or calculate a build
+Save locally or share a versioned URL
 ```
 ## Failure flows
 
-- If there is no data for a filter, show empty status with context applied.
-- If there is data but the sample is insufficient, show the data with a warning, do not hide it or use it in the recommended ranking.
 - If a source becomes unavailable, retain already published snapshots and block new imports.
-- If a patch is not validated, allow draft view only to operators.
+- If a patch is incomplete, keep it `inProgress` and continue serving the active patch.
 - If a metric is partial, show which component is missing.
+- If replay cannot reproduce an event, mark that event incompatible and never substitute it.
 
 ## Exit criteria
 

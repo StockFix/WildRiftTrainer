@@ -1,6 +1,6 @@
 # SDD-03: Gold Efficiency and Contextual Effectiveness Inputs
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Objective:** define transparent raw gold-efficiency calculations and the inputs used by contextual item effectiveness.
 
 ## Calculation scope
@@ -10,9 +10,9 @@ Gold efficiency answers: "How much gold do this item's explicit stats represent 
 Wild Rift Trainer therefore keeps two layers separate:
 
 1. **Raw gold efficiency:** the published stat-value calculation.
-2. **Contextual item effectiveness:** champion fit, build synergy, counter value, redundancy and observed performance.
+2. **Separate evaluation panels:** measurable effects, nominal/effective champion impact, and rule-level mechanical fit.
 
-The second layer is defined in `10-contextual-item-effectiveness.md` and must not overwrite the first layer.
+Enemy counter value, observed performance, and an aggregate contextual score are deferred.
 
 ## Base values
 
@@ -43,12 +43,19 @@ statValue(i) = Σ quantity(stat) × goldPerPoint(stat)
 goldEfficiency(i) = statValue(i) / itemCost(i) × 100
 ```
 
-For a build:
+For a current build state:
 
 ```text
 buildStatValue = Σ statValue(item)
 buildCost = Σ itemCost(item)
 buildEfficiency = buildStatValue / buildCost × 100
+```
+
+For one purchase transaction:
+
+```text
+marginalEfficiency =
+  (statValueAfter - statValueBefore) / transactionCost × 100
 ```
 
 The sum must respect game restrictions. Incompatible items, unauthorized duplicates or components used as final items generate a domain error.
@@ -57,26 +64,25 @@ The sum must respect game restrictions. Incompatible items, unauthorized duplica
 
 Passives and actives are stored as structured effects with tags, conditions and variants. They are shown separately from explicit-stat efficiency.
 
-A passive may enter a quantitative calculation only when there is an approved, documented, patch-specific function. Conditional variants must declare their state, for example stacks, level, target type or trigger. The system must never assign an arbitrary value to produce a more attractive percentage.
+A passive never enters raw gold efficiency. It may produce a separate numerical effect only when an approved, documented, patch-specific function has explicit inputs and a measurable output.
 
 ## Result states
 
 - `complete`: all included explicit statistics have a value.
-- `partial`: a value is missing, but a clearly labelled subtotal or range can be displayed.
+- `partial`: a value is missing; show known subtotal, known minimum percentage, coverage, and unpriced contributions.
 - `unavailable`: there is not enough basis to calculate.
 - `superseded`: a calculation for a later patch or table exists.
 - `referenceMismatch`: the imported amount differs from our recomputation and needs review.
 
-## Contextual inputs
+## Separate evaluation inputs
 
 The raw result is consumed by the contextual model together with:
 
 - champion stats and role for the selected patch;
 - current build prefix and purchase order;
 - item effects and interaction tags;
-- enemy threat tags when known;
-- available alternatives under the same budget;
-- observed win rate and sample size for the same context.
+- explicit level, form, time, and stack state;
+- patch-versioned effect and mechanical-fit rules.
 
 Gold efficiency is evidence about price-to-stats value, not a proxy for total combat value.
 
@@ -97,7 +103,7 @@ Internal calculations retain decimal precision. The API may return full precisio
 
 The UI shows cost, estimated stat value, percentage, status, table used and included statistics. It may use "most efficient" only within the same patch, stat set and calculation version.
 
-For contextual evaluations, the UI shows raw efficiency, contextual score, synergy contributions, counter contributions, redundancy penalties and missing inputs as separate sections.
+The UI shows raw efficiency, effect outputs, nominal/effective stat changes, mechanical-fit contributions, and missing inputs as separate sections. It does not produce one aggregate contextual score.
 
 ## Testing
 

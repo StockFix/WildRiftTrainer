@@ -1,6 +1,6 @@
 # SDD-02: Data Pipeline and Import
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Goal:** convert heterogeneous sources into reliable snapshots without losing provenance.
 
 ## Principles
@@ -13,12 +13,9 @@
 
 ## Source-specific adapters
 
-The initial adapters are defined in `11-source-adapters-and-patch-data.md`:
+The accepted adapters are defined in `11-source-adapters-and-patch-data.md`: first-party roster and patch evidence, manually verified champion fields, and versioned Wild Rift Gold Efficiency candidate data. Public meta-statistics ingestion is deferred.
 
-- statsWR-style role-specific champion statistics from the Tencent Wild Rift statistics page;
-- versioned item, stat-price and precomputed reference data from Wild Rift Gold Efficiency.
-
-Both adapters produce the same canonical import envelope and preserve raw artifacts, source metadata, mapping decisions and adapter versions.
+Adapters produce typed private candidates and preserve permitted raw artifacts or references, source metadata, mapping decisions and adapter versions.
 
 ## Stages
 
@@ -48,11 +45,11 @@ Detect small samples, duplicates, anomalous changes, win rates out of range, and
 
 ### Review and approval
 
-An operator views a report of errors and warnings, compares changes with the previous snapshot, and approves or rejects. All approval is audited.
+One guided manual command creates or resumes the candidate, produces human and machine reports, and offers audited approval only when core coverage is complete and no blocking error remains.
 
 ### Publication
 
-Only approved snapshots go to public queries. The publication is transactional: either the entire validated set appears or it does not appear.
+Only approved complete snapshots go to the static public manifest. Publication atomically rotates active, previous, and archived pointers.
 
 ## Import contract
 

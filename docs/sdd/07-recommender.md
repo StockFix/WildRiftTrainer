@@ -1,6 +1,6 @@
 # SDD-07: Contextual recommendation engine
 
-- **Status:** proposed for a later recommendation phase
+- **Status:** deferred; automatic recommendations are outside Spec 002
 - **Objective:** define future recommendations that build on the contextual effectiveness model without making OCR or Jev a current dependency.
 
 ## Principle

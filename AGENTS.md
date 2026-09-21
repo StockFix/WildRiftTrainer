@@ -33,7 +33,7 @@ Decisions that are difficult to reverse live in `docs/adr/`.
 
 ## Initial scope
 
-The MVP includes a catalog of items and champions, gold efficiency, build calculator, rankings and tier lists with provenance. OCR of screenshots, game analysis and contextual recommender are later phases, but their contracts are documented from the beginning to avoid incompatible decisions.
+The MVP is the individual build constructor defined in `docs/specs/002-individual-build-constructor-mvp.md`: verified champion and item catalogs, legal purchase timelines, champion stat profiles, explicit-stat efficiency, deterministic effect outputs, mechanical-fit explanations, and active-versus-previous patch replay. Public statistics, rankings, tier lists, automatic recommendations, runes, OCR, 5v5 analysis, accounts, and monetization are later phases.
 
 ## Documentation changes
 

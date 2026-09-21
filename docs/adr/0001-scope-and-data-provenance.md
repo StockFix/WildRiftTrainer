@@ -1,6 +1,6 @@
 # ADR 0001: Deterministic MVP and provenance data
 
-- **Status:** accepted
+- **Status:** amended by ADR 0002
 - **Date:** 2026-09-19
 
 ## Context
@@ -11,7 +11,7 @@ Wild Rift does not offer, according to the information available for this projec
 
 The first product will be a deterministic MVP based on versioned datasets, fixtures and snapshots with explicit provenance. Gold efficiency and rankings will be calculated with proprietary and reproducible logic. The app will display patch, date, source, coverage, and sample size next to each result.
 
-External sources will be integrated using isolated adapters. The initial reference sources are the statsWR role-specific champion statistics scraper and the versioned Wild Rift Gold Efficiency datasets. Neither is treated as official Riot data without verifiable evidence. Every imported record retains source URL, retrieval time, patch mapping, adapter version and raw artifact hash. Historical data will be preserved as snapshots and will not be silently overwritten.
+External sources are integrated using isolated private-candidate adapters. Riot first-party evidence leads field verification. The League Wiki Wild Rift module and versioned Wild Rift Gold Efficiency datasets may seed private candidates; uncleared China-server statistics and statsWR-style extraction are excluded from public publication. Every imported field retains source URL, retrieval time, patch mapping, adapter version, artifact hash or permitted reference, verification evidence, and status. Historical published data is preserved as immutable snapshots and is not silently overwritten.
 
 The MVP will not include chat, overlay, continuous screen reading or automation within Wild Rift.
 

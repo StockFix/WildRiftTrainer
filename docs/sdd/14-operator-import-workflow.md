@@ -1,6 +1,6 @@
 # SDD-14: Operator Import and Data Quality Workflow
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Objective:** define the human-controlled workflow that turns an external artifact into a public, auditable snapshot.
 
 ## Roles
@@ -15,12 +15,12 @@ One deployment may assign these roles to one person, but the workflow remains ex
 ## State machine
 
 ```text
-created → extracted → normalized → validated → approved → published
-             ↘ failed       ↘ rejected       ↘ rejected
-published → stale
+created → collecting → inProgress → readyForApproval → approved → published
+                ↘ failed        ↘ rejected
+published → withdrawn
 ```
 
-A failed or rejected candidate is retained with diagnostics. A published snapshot is immutable; a correction creates a new candidate with a reason and parent reference.
+A manually invoked guided command creates or resumes this lifecycle for one explicit patch. An incomplete candidate remains `inProgress` and cannot serve calculations. A published snapshot is immutable; a correction creates a new candidate with a reason and parent reference.
 
 ## Review checklist
 
@@ -39,6 +39,8 @@ Before approval, the operator verifies:
 
 The interface must distinguish blocking errors from non-blocking warnings. Warnings require an explicit acknowledgement when policy demands it.
 
+Core roster, roles, champion-profile fields, item catalog, costs, recipes, restrictions, mappings, and public provenance must be complete before approval is offered.
+
 ## Approval record
 
 An approval records candidate ID, reviewer or approver identity, timestamp, validation report hash, acknowledgement of warnings, publication target and decision reason. Credentials and raw sensitive payloads must never appear in the record or logs.
@@ -49,7 +51,7 @@ An approval records candidate ID, reviewer or approver identity, timestamp, vali
 - Layout changed: fail closed and require adapter review.
 - Ambiguous mapping: hold for manual mapping; do not guess.
 - Patch unknown: allow inspection as a candidate but block patch-specific publication.
-- Partial coverage: publish only if policy allows and expose the missing coverage.
+- Partial core coverage: retain `inProgress` and continue serving the active patch.
 - Validation regression: reject the candidate and preserve the previous snapshot.
 
 ## Audit and reproducibility
@@ -59,6 +61,7 @@ Every import can be traced from public metric to derived result, snapshot, norma
 ## Acceptance criteria
 
 - No candidate reaches public queries without explicit approval and atomic publication.
+- Re-running the same patch resumes by artifact and candidate hashes.
 - An operator can see why each row was accepted, warned or rejected.
 - Ambiguous mappings cannot be silently published.
 - A source failure leaves public data available.

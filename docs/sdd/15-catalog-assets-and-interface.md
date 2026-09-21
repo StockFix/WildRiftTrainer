@@ -1,7 +1,18 @@
 # SDD-15: Catalog Assets and Interface Direction
 
-- **Status:** proposed
+- **Status:** obsolete; superseded by Spec 002 and the catalog migration plan
 - **Objective:** define the first real catalog experience: complete champion and item indexes, visual assets and a recognizable theorycrafting interface.
+
+## Obsolescence notice
+
+Do not implement this document. Its 241-record catalog uses a PC League CommunityDragon endpoint and contains 173 ordinary PC/client records plus 68 Jade variants, not a Wild Rift roster. Its CommunityDragon hotlink and dependency-free vanilla decisions are also superseded.
+
+The replacement contracts are:
+
+- [`../specs/002-individual-build-constructor-mvp.md`](../specs/002-individual-build-constructor-mvp.md)
+- [`../source-register.md`](../source-register.md)
+- [`../migrations/001-replace-invalid-catalog.md`](../migrations/001-replace-invalid-catalog.md)
+- [`08-api-and-frontend.md`](./08-api-and-frontend.md)
 
 ## Decision summary
 
@@ -13,7 +24,7 @@ This makes the first release reproducible and keeps source failures from breakin
 
 ### Use patch `7.2e` as the first catalog snapshot
 
-The catalog currently contains 241 champions and 238 item records captured on 2026-09-20. The count is a property of this snapshot, not a claim that the game has a permanent number of champions or items.
+The obsolete prototype claimed 241 champions and 238 item records captured on 2026-09-20. Research later proved that the champion count combined PC League and Jade records and is invalid for Wild Rift.
 
 ### Use CommunityDragon for champion icons and primary item icons
 

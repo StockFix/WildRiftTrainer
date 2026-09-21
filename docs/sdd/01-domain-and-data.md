@@ -1,6 +1,6 @@
 # SDD-01: Domain, entities and versioning
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Objective:** to establish the conceptual model and the invariants that should not break any implementation.
 
 ## Identity and location
@@ -21,11 +21,15 @@ Represents a champion on a patch. Its role, damage, and utility tags are version
 
 Represents a purchasable object or component. Includes cost, explicit, passive, active statistics, tags, components and resulting objects.
 
-### Build
+### PurchaseTimeline
 
-It is a sequence of objects associated with champion, role, patch and source. The order is semantic: first, second and subsequent objects can have different statistics.
+It is an ordered sequence of purchases and state checkpoints for one champion, approved role, level, and authoring patch. Replaying each prefix derives a `BuildState`.
 
-### StatisticSnapshot
+### BuildState
+
+It contains inventory, one optional boot line, cumulative spend, explicit state inputs, innate champion stats, nominal item deltas, effective totals, and result statuses.
+
+### StatisticSnapshot (deferred)
 
 It is a measurement captured at a specific time and context. Includes games, wins, pick rate where applicable, derived win rate, sample, region, rank, role, date and source.
 
@@ -41,9 +45,9 @@ Maps an explicit stat to a base gold value in a patch. The table also documents 
 
 Result calculated from versioned entities. It is never edited manually and is recalculated when inputs change.
 
-### SynergyRule
+### MechanicalFitRule
 
-A versioned rule that describes champion fit, item interaction, stat conversion, counter coverage or redundancy. It contains conditions, inputs, contribution, confidence, source, exclusions and tests.
+A versioned rule that describes resource/range compatibility, documented ratios, stat conversion, or effect activation. It contains conditions, inputs, one qualitative contribution, confidence, source, exclusions and tests.
 
 ### ThreatTag
 
@@ -51,10 +55,13 @@ A confirmed or manually supplied property of a team composition, such as heavy h
 
 ## Invariants
 
-- `wins > games`.
+- `wins <= games`.
 - A published win rate requires `games > 0`.
-- `winRate = wins / games * 100` cannot exist and is rounded only when presenting.
-- Build, champion, items and snapshot must be compatible with the same patch.
+- `winRate = wins / games * 100` is derived, never independently edited, and rounded only when presenting.
+- Timeline, champion, items, recipes, and rules must be compatible with the same authoring patch.
+- Patch replay resolves every input from one comparison snapshot.
+- Inventory contains at most six slots and one boot line.
+- Recipe completion consumes owned components atomically.
 - A repeated object must be rejected if the game rules do not allow it.
 - A complete calculation must have value for each explicit statistic included.
 - Unquantified passives do not enter efficiency silently.
@@ -64,11 +71,11 @@ A confirmed or manually supplied property of a team composition, such as heavy h
 ## Publication statuses
 
 ```text
-draft → validated → approved → published
-   ↘ invalid        ↘ rejected
-published → stale
+created → collecting → inProgress → readyForApproval → approved → published
+                ↘ failed        ↘ rejected
+published → withdrawn
 ```
-`stale` means that the data should not be the default for new queries, but retains historical value.
+Only `published` snapshots can be active or previous. Withdrawn and archived snapshots retain historical value.
 
 ## Versioning
 

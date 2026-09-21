@@ -1,5 +1,10 @@
 # Spec 001: Build Analysis MVP
 
+- **Status:** obsolete
+- **Superseded by:** [Spec 002: Individual Build Constructor MVP](./002-individual-build-constructor-mvp.md)
+
+This document preserves the original broad data-platform proposal for history. Its observed-build rankings, tier lists, and public statistical ingestion are not part of the accepted MVP. Implementations must use Spec 002.
+
 ## Problem
 
 Wild Rift players need to compare builds and items with patch information, win rate, sample size and gold efficiency in one place. Metrics are usually separated between websites and do not always make it clear which patch, region, range or source they belong to.

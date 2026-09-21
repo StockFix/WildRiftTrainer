@@ -1,4 +1,4 @@
-# Initial roadmap
+# Accepted MVP roadmap
 
 ## Phase 0: documentation foundation
 
@@ -8,68 +8,59 @@
 - Scope and data-provenance ADR.
 - Detailed SDDs for data, calculations, UX, sources, contextual effectiveness and future analysis.
 
-**Output:** The team can discuss the product using common terms and identify open decisions. Application service, persistence/publication and operator import contracts are also defined in SDD-12 through SDD-14.
+**Output:** Spec 002, the resolved decision register, source register, accepted architecture, migration plan, and implementation contracts are consistent.
 
-## Phase 1: deterministic patch-data core
+## Phase 1: replace the invalid catalog
 
-- Configure the web application and automated quality checks.
-- Create fixtures from one supported patch.
-- Implement champion, item, patch and build entities.
-- Import and validate item and base-stat data from a versioned Gold Efficiency dataset.
-- Implement raw gold efficiency with independent recomputation.
-- Implement the build calculator.
+- Quarantine the current 241-record PC/Jade champion fixture.
+- Build the reviewed Wild Rift roster allowlist.
+- Create private candidate datasets for champion stats and item economy.
+- Verify required fields and official asset mappings.
+- Publish complete active and previous immutable snapshots.
 
-**Output:** A manually entered build produces reproducible raw-stat results for a selected patch.
+**Output:** The application has no dependency on the invalid catalog and can trace every public field.
 
-## Phase 2: source adapters and statistical context
+## Phase 2: deterministic domain
 
-- Implement the statsWR-style champion-stat adapter behind a canonical import contract.
-- Store role-specific win rate, pick rate and ban rate snapshots with source metadata.
-- Add explicit champion-name and patch mappings.
-- Add source layout-change detection and offline fixtures.
-- Add filters for patch, role, rank, region and minimum games.
+- Implement patch, champion, item, recipe, inventory, and event schemas.
+- Implement legal purchase-timeline replay.
+- Implement champion median/percentile profiles with coverage.
+- Implement raw, marginal, and cumulative efficiency.
+- Implement stateful effects, nominal/effective stat deltas, and mechanical-fit contributions.
+- Implement active-versus-previous patch replay.
 
-**Output:** A source failure cannot remove the last approved snapshot, and imported statistics can be audited.
+**Output:** Pure TypeScript use cases reproduce every accepted scenario from local fixtures.
 
-## Phase 3: contextual item effectiveness
+## Phase 3: guided static application
 
-- Model champion fit and champion stats by patch.
-- Model item effects, passive variants and activation conditions.
-- Evaluate build prefixes and purchase order.
-- Add synergy deltas, stat redundancy and opportunity cost.
-- Add enemy composition tags and counter coverage when composition data is manually supplied.
-- Keep raw efficiency, contextual effectiveness and observed performance as separate signals.
-- Provide explainable alternatives under the same budget.
+- Migrate the legacy frontend to React, TypeScript, and Vite.
+- Implement the Spanish-first guided context and action loop.
+- Implement item search, filters, recipes, inventory upgrades, and timeline editing.
+- Implement progressive result disclosure and uncertainty states.
+- Implement local autosave and versioned share URLs.
+- Implement responsive and accessible desktop/mobile behavior.
 
-**Output:** The user can see how effective purchased items are for a champion, build state and known enemy composition, with every contribution explained.
+**Output:** An anonymous player can complete and inspect the accepted primary workflow.
 
-## Phase 4: explorer and rankings
+## Phase 4: operator workflow and release
 
-- Champion pages with context filters.
-- Item catalog and raw gold-efficiency tier list.
-- Build rankings by win rate, popularity and contextual score.
-- Build comparator.
-- Sample, date, patch and source indicators.
+- Implement the guided patch-update CLI with Zod contracts.
+- Produce human and machine validation reports.
+- Record audited approval and content-hashed publication manifests.
+- Implement atomic active/previous rotation and rollback.
+- Add Vitest, React Testing Library, and Playwright gates.
+- Configure Vercel previews and validated production deployment.
 
-**Output:** A player can compare data without mixing patches or contexts.
+**Output:** A manually requested patch can become public without exposing candidates or breaking the last approved release.
 
-## Phase 5: post-game analysis, future only
+## Future efforts, not MVP
 
-- Permitted screenshot upload.
-- Assisted OCR and manual confirmation.
-- Player-row identification with explicit confirmation.
-- Threat detection from confirmed composition.
-- Post-game report on itemization opportunities.
+- licensed public meta statistics and observed build rankings;
+- automatic item alternatives and enemy-aware recommendations;
+- runes;
+- screenshot upload, OCR, and 5v5 post-game analysis;
+- accounts and cloud persistence;
+- VIP packaging or any monetization;
+- real-time overlay or game-client automation.
 
-This phase is deliberately outside the current MVP.
-
-## Explicitly out of scope for now
-
-- TypeSafe System One Models or Jev.
-- Taking decisions from user screenshots.
-- Continuous screen reading.
-- Real-time overlay.
-- Automation inside the game client.
-- Unauthorized integration with private services.
-
-Any future OCR or Jev work requires a separate security, privacy, policy and architecture review.
+Each future effort requires a new destination, source and policy review, and accepted specification.

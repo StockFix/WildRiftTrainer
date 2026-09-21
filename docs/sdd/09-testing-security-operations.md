@@ -1,40 +1,40 @@
 # SDD-09: Testing, security, observability and operation
 
-- **Status:** proposed
+- **Status:** accepted for Spec 002
 - **Goal:** establish the barriers necessary to publish a reliable data application.
 
 ## Test pyramid
 
 ### Domain
 
-Pure testing for formulas, invariants, patch compatibility, ranking, samples and rules.
+Pure testing for formulas, invariants, patch compatibility, timeline legality, profiles, effects, fit rules, and coverage.
 
 ### Contracts
 
-Tested API serialization, errors, pagination, metadata and version compatibility.
+Test Zod snapshot, manifest, event, URL, error, metadata, and version compatibility.
 
 ### Integration
 
-Import tests with fixtures, persistence, transactions, idempotence and publication.
+Test the CLI with fixtures, file adapters, idempotence, approval, pointer rotation, and rollback.
 
 ### UI
 
-Testing critical flows: filter, calculate, compare, view provenance, empty states and accessibility.
+React Testing Library covers guided actions and state presentation. Playwright covers the complete anonymous flow, URL restore, patch replay, responsive behavior, and accessibility.
 
 ### Acceptance
 
-Complete scenarios with synthetic data: select patch, search for champion, compare builds and explain a metric.
+Spec 002 scenarios use synthetic, versioned active and previous snapshots.
 
 Do not depend on scraping or external APIs in the main suite.
 
 ## Security
 
-- Separate public client, query API and administrative operations.
-- Authenticate and authorize imports and approvals.
+- Exclude CLI, candidates, raw artifacts, and operator reports from the public bundle.
+- Restrict local operator artifacts and approval credentials to the operator environment.
 - Validate size and type of image files.
 - Remove EXIF and apply OCR processing limits.
 - Escape names and external text to avoid XSS.
-- Rate limit for image search, calculation and upload.
+- Validate and bound share-URL payload size.
 - Do not register sensitive tokens, images, cookies or payloads.
 - Use secrets only in the environment's secrets manager.
 - Review dependencies and fix reproducible versions.
@@ -48,14 +48,14 @@ Anonymous MVP requires no accounts. If analytics are stored, there must be conse
 
 Minimum metrics:
 
-- latency and errors per route;
-- patch queries;
-- percentage of results without data;
+- static route and asset failures;
+- active/previous snapshot load failures;
+- percentage of partial or unknown calculations;
 - accepted and rejected imports;
 - mapping errors;
 - calculation time;
-- OCR queue size and status;
-- rate of confirmed or corrected OCR fields.
+- update-run duration and status;
+- publication and rollback result.
 
 Structured logs should include correlation, operation, version and result, without sensitive content.
 
@@ -69,11 +69,11 @@ Structured logs should include correlation, operation, version and result, witho
 
 ## Deployment
 
-- Separate local, staging and production environments.
-- Validate fixtures and migrations before deploying.
-- Publish atomically.
-- Have application and data rollback.
-- Run API, persistence and data source health checks.
+- Separate local, Vercel preview, and production environments.
+- Validate schemas, fixtures, tests, and production build before deploying.
+- Publish snapshots by an atomic manifest change.
+- Roll back application commit and publication manifest independently.
+- Check static routes, hashed snapshots, and manifest references after deployment.
 - Do not allow an import to break the query for the last valid snapshot.
 
 ## Data quality

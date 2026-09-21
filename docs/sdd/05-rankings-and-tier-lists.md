@@ -1,6 +1,6 @@
 # SDD-05: Statistics, rankings and tier lists
 
-- **Status:** proposed
+- **Status:** deferred; no public statistical source is approved for Spec 002
 - **Objective:** avoid misleading rankings and make their criteria visible.
 
 ## Metrics
