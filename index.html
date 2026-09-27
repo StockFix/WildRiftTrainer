@@ -1,27 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Wild Rift champions, items and build theorycrafting." />
+    <meta name="description" content="Constructor determinista de builds de Wild Rift." />
     <title>Wild Rift Trainer</title>
-    <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="#champions"><span class="brand-mark">WR</span><span>Wild Rift <b>Trainer</b></span></a>
-      <nav class="topnav" aria-label="Primary"><a class="active" href="#champions">Champions</a><a href="#items">Items</a><a href="#planner">Build planner</a></nav>
-      <div class="patch-picker"><span>PATCH</span><strong id="patch-label">7.2e</strong><span class="chevron">⌄</span></div>
-    </header>
-    <main>
-      <section class="hero" id="champions"><div class="hero-copy"><p class="eyebrow">Wild Rift · Theorycrafting</p><h1>Build smarter.<br /><em>Play prepared.</em></h1><p>Explore every champion and item, then test a build with transparent patch data.</p></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-card"><span>PATCH DATA</span><strong>7.2e</strong><small>241 champions · 238 items</small></div></div></section>
-      <section class="workspace" id="items">
-        <aside class="sidebar"><div class="side-title">Browse <span id="result-count"></span></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search champions or items" /></label><div class="side-group"><h3>Game content</h3><button class="side-link active" data-view="champions"><span class="side-icon">♙</span>Champions <b id="champion-count">241</b></button><button class="side-link" data-view="items"><span class="side-icon">◆</span>Items <b id="item-count">238</b></button></div><div class="side-group" id="role-filters"><h3>Roles</h3><button class="filter-chip active" data-role="All">All roles</button><button class="filter-chip" data-role="Baron">Baron Lane</button><button class="filter-chip" data-role="Jungle">Jungle</button><button class="filter-chip" data-role="Mid">Mid Lane</button><button class="filter-chip" data-role="Dragon">Dragon Lane</button><button class="filter-chip" data-role="Support">Support</button></div><div class="side-note"><strong>Data you can inspect</strong><p>Every catalog record is tied to patch 7.2e and its original source.</p></div></aside>
-        <section class="content"><div class="content-head"><div><p class="eyebrow" id="view-eyebrow">Champion index</p><h2 id="view-title">All champions</h2></div><div class="view-controls"><button class="sort active" data-sort="featured">Featured</button><button class="sort" data-sort="az">A–Z</button></div></div><div id="cards" class="card-grid" aria-live="polite"></div></section>
-      </section>
-      <section class="planner" id="planner"><div><p class="eyebrow">Theorycrafting workspace</p><h2 id="planner-title">Build planner</h2><p id="planner-copy">Pick a champion from the index to start planning. Your build stays in this browser.</p></div><div id="planner-tools" class="planner-tools" hidden><select id="planner-item-select" aria-label="Choose an item"></select><button class="button" id="planner-add">Add item <span>+</span></button><div id="planner-build" class="planner-build"></div></div><a class="button" id="planner-choose" href="#champions">Choose a champion <span>→</span></a></section>
-    </main>
-    <footer><span>Wild Rift Trainer</span><span>Patch <strong id="footer-patch">7.2e</strong> · Static, reproducible fixture data</span></footer>
-    <script type="module" src="src/app.js"></script>
-  </body>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
