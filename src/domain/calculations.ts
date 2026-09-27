@@ -1,5 +1,26 @@
 import type { Item } from './schemas';
 
+/**
+ * Derive raw stat prices from base components only. Effects are intentionally
+ * ignored: they belong to separate evaluation panels, not raw efficiency.
+ */
+export function deriveGoldValuesFromBaseItems(items: Item[]): Record<string, number> {
+  const values: Record<string, number> = {};
+  for (const item of items) {
+    if (item.buildsFrom.length > 0 || item.cost <= 0) continue;
+    for (const [stat, quantity] of Object.entries(item.stats)) {
+      if (quantity <= 0) continue;
+      const goldPerPoint = item.cost / quantity;
+      const existing = values[stat];
+      if (existing != null && existing !== goldPerPoint) {
+        throw new Error(`Conflicting base gold values for ${stat}: ${existing} and ${goldPerPoint}.`);
+      }
+      values[stat] = goldPerPoint;
+    }
+  }
+  return values;
+}
+
 export type EfficiencyResult = {
   status: 'complete' | 'partial';
   value: number | null;
