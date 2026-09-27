@@ -1,11 +1,28 @@
 {
   "name": "wildrift-trainer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A deterministic, patch-aware Wild Rift build trainer.",
+  "description": "A deterministic, patch-aware Wild Rift build constructor.",
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "check": "node --check src/domain.js && node --check src/app.js"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run test/schemas.test.ts && node --test test/domain.test.js",
+    "test:watch": "vitest test/schemas.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
   }
 }
