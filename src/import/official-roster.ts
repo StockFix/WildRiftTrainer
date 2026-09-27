@@ -30,13 +30,14 @@ export function parseOfficialChampionRoster(html: string, sourceBaseUrl: string)
     if (!slug || !name || seen.has(slug)) continue;
 
     seen.add(slug);
-    const imageMatch = rawName.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
+    const imageMatch = rawName.match(/<img\b[^>]*(?:data-src|src)=["']([^"']+)["']/i);
+    const iconUrl = imageMatch?.[1] && !imageMatch[1].startsWith('data:') ? new URL(imageMatch[1], sourceBaseUrl).toString() : undefined;
     records.push({
       id: `champion.${slug}`,
       slug,
       name,
       sourceUrl: new URL(href, sourceBaseUrl).toString(),
-      ...(imageMatch?.[1] ? { iconUrl: new URL(imageMatch[1], sourceBaseUrl).toString() } : {}),
+      ...(iconUrl ? { iconUrl } : {}),
     });
   }
 
