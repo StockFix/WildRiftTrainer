@@ -62,6 +62,13 @@ it('rejects champion and item records from a different patch', () => {
   expect(itemSchema.safeParse({ ...item, patchId: 'not-a-patch' }).success).toBe(false);
 });
 
+it('preserves optional champion and item artwork URLs', () => {
+  const championResult = championSchema.safeParse({ ...champion, iconUrl: 'https://example.com/champion.png' });
+  const itemResult = itemSchema.safeParse({ ...item, iconUrl: 'https://example.com/item.png' });
+  expect(championResult.success && championResult.data.iconUrl).toBe('https://example.com/champion.png');
+  expect(itemResult.success && itemResult.data.iconUrl).toBe('https://example.com/item.png');
+});
+
 it('rejects a manifest with a non-content hash', () => {
   const result = publicationManifestSchema.safeParse({
     schemaVersion: 1,

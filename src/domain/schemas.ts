@@ -23,6 +23,7 @@ export const championSchema = z.object({
   growthRules: z.record(z.string().min(1), z.string().trim().min(1)),
   forms: z.array(nonEmptyId).min(1),
   patchId,
+  iconUrl: z.string().url().optional(),
 });
 
 export const itemSchema = z.object({
@@ -36,6 +37,7 @@ export const itemSchema = z.object({
   buildsInto: z.array(nonEmptyId),
   tags: z.array(nonEmptyId),
   patchId,
+  iconUrl: z.string().url().optional(),
 });
 
 export const goldValueSchema = z.object({
