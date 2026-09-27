@@ -7,6 +7,8 @@ export const candidateProvenanceSchema = z.object({
   sourceId: z.string().min(1),
   sourceUrl: z.string().url().optional(),
   capturedAt: z.string().datetime({ offset: true }),
+  patchId: z.string().min(1).optional(),
+  artifactHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   status: z.enum(['candidate', 'verified', 'excluded']),
   reason: z.string().optional(),
 });

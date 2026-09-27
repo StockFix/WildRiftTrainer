@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "capture:official-roster": "tsx scripts/capture-official-roster.ts",
+    "import:items-7-3": "tsx scripts/import-items-7-3.ts",
     "operator": "tsx src/operator/publication-cli.ts",
     "test": "vitest run test/*.test.ts && node --test test/domain.test.js",
     "test:watch": "vitest test/*.test.ts",
@@ -18,6 +19,7 @@
     "@vitejs/plugin-react": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "yaml": "^2.9.1",
     "zod": "latest"
   },
   "devDependencies": {
