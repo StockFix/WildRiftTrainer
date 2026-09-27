@@ -65,6 +65,7 @@ it('rejects champion and item records from a different patch', () => {
 it('rejects a manifest with a non-content hash', () => {
   const result = publicationManifestSchema.safeParse({
     schemaVersion: 1,
+    status: 'published',
     activePatchId: '7.2e',
     snapshotHashes: { '7.2e': 'not-a-sha256' },
     publishedAt: '2026-09-27T00:00:00Z',

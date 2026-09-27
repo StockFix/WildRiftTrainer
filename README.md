@@ -6,7 +6,7 @@ The accepted MVP guides a player through legal purchases and state checkpoints, 
 
 ## State
 
-The repository currently contains a legacy static prototype and the accepted product definition. Its 241-record champion catalog is invalid: it imported PC League records and Jade variants rather than a Wild Rift roster. Do not use it as gameplay truth.
+The public application now reads only `public/data/publication-manifest.json` and content-addressed snapshots. That manifest is intentionally `blocked` because no complete, independently verified Wild Rift snapshot has been approved yet. The old `data/catalog.json` and `src/data/development-snapshot.ts` remain research/development artifacts and are not runtime data.
 
 The next implementation replaces that prototype with a React/TypeScript/Vite static application, verified immutable patch snapshots, and a guided Node.js/TypeScript update command.
 
@@ -26,13 +26,21 @@ The next implementation replaces that prototype with a React/TypeScript/Vite sta
 
 ## Run locally
 
-The current legacy prototype can be inspected with:
+The application can be run with:
 
 ```bash
-python3 -m http.server 4173
+npm run dev
 ```
 
-Open `http://127.0.0.1:4173/`. Run the legacy checks with `npm test` and `npm run check`.
+The operator scaffolding is offline and fail-closed:
+
+```bash
+npm run operator -- validate candidate.json report.json
+npm run operator -- approve report.json approval.json operator-id "review reason"
+npm run operator -- publish candidate.json approval.json public/data/publication-manifest.json
+```
+
+Publication requires verified provenance and an explicit approval. No candidate is public until the manifest is atomically rotated.
 
 The prototype is not an accepted data release and must not be deployed as the MVP.
 

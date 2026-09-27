@@ -68,10 +68,13 @@ export const snapshotSchema = z.object({
 
 export const publicationManifestSchema = z.object({
   schemaVersion: z.literal(1),
-  activePatchId: patchId,
+  status: z.enum(['published', 'blocked']),
+  activePatchId: patchId.nullable(),
   previousPatchId: patchId.optional(),
   snapshotHashes: z.record(patchId, z.string().regex(/^[a-f0-9]{64}$/)),
   publishedAt: z.string().datetime({ offset: true }),
+  reason: z.string().trim().min(1).optional(),
+  approval: z.object({ actor: nonEmptyId, approvedAt: z.string().datetime({ offset: true }), candidateHash: z.string().regex(/^[a-f0-9]{64}$/), reason: nonEmptyId }).optional(),
 });
 
 export type Patch = z.infer<typeof patchSchema>;

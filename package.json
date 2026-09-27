@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "capture:official-roster": "tsx scripts/capture-official-roster.ts",
+    "operator": "tsx src/operator/publication-cli.ts",
     "test": "vitest run test/*.test.ts && node --test test/domain.test.js",
     "test:watch": "vitest test/*.test.ts",
     "typecheck": "tsc --noEmit",
@@ -20,10 +21,11 @@
     "zod": "latest"
   },
   "devDependencies": {
+    "@types/node": "^26.6.3",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "typescript": "latest",
     "tsx": "latest",
+    "typescript": "latest",
     "vite": "latest",
     "vitest": "latest"
   }

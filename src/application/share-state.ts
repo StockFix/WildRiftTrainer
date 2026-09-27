@@ -6,7 +6,8 @@ export const timelinePayloadSchema = z.object({
   championId: z.string().min(1),
   role: z.string().min(1),
   level: z.number().int().min(1).max(15),
-  itemIds: z.array(z.string().min(1)).max(6),
+  // A completed item may be preceded by its components, so event count can exceed slots.
+  itemIds: z.array(z.string().min(1)).max(24),
 });
 export type TimelinePayload = z.infer<typeof timelinePayloadSchema>;
 
@@ -34,3 +35,11 @@ export function decodeTimeline(value: string): TimelinePayload | null {
     return null;
   }
 }
+
+export const readStoredTimeline = (storage: Pick<Storage, 'getItem'>, key: string): TimelinePayload | null => {
+  try { const value = storage.getItem(key); return value ? decodeTimeline(value) : null; } catch { return null; }
+};
+
+export const writeStoredTimeline = (storage: Pick<Storage, 'setItem'>, key: string, payload: TimelinePayload): boolean => {
+  try { storage.setItem(key, encodeTimeline(payload)); return true; } catch { return false; }
+};
