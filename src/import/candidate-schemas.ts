@@ -20,6 +20,7 @@ export const championCandidateSchema = z.object({
   roles: z.array(canonicalRoleSchema),
   resourceType: z.string().min(1).optional(),
   baseStats: z.record(z.string(), z.number().finite()).optional(),
+  growthStats: z.record(z.string(), z.number().finite()).optional(),
   growthRules: z.record(z.string(), z.string()).optional(),
   iconUrl: z.string().url().optional(),
   provenance: candidateProvenanceSchema,

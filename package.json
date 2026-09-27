@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "capture:official-roster": "tsx scripts/capture-official-roster.ts",
+    "import:champions": "tsx scripts/import-champion-candidates.ts",
     "import:items-7-3": "tsx scripts/import-items-7-3.ts",
     "operator": "tsx src/operator/publication-cli.ts",
     "test": "vitest run test/*.test.ts && node --test test/domain.test.js",
