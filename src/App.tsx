@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { decodeTimeline, encodeTimeline } from './application/share-state';
 import { calculateItemEfficiency } from './domain/calculations';
 import { createEmptyTimeline, purchaseItem, type TimelineState } from './domain/timeline';
 import { validateSnapshot } from './domain/snapshot-validation';
@@ -19,6 +20,25 @@ export function App() {
   const goldValues = Object.fromEntries(developmentSnapshot.goldValues.map((entry) => [entry.stat, entry.goldPerPoint]));
   const snapshotCheck = useMemo(() => validateSnapshot(developmentSnapshot), []);
   const visibleItems = developmentSnapshot.items.filter((item) => item.name.toLowerCase().includes(query.toLowerCase()));
+  useEffect(() => {
+    const queryValue = new URLSearchParams(window.location.search).get('build');
+    const savedValue = queryValue ?? window.localStorage.getItem('wildrift-trainer:build');
+    const payload = savedValue ? decodeTimeline(savedValue) : null;
+    if (!payload || payload.patchId !== developmentSnapshot.patch.id) return;
+    const selected = developmentSnapshot.champions.find((entry) => entry.id === payload.championId);
+    if (!selected) return;
+    let restored = createEmptyTimeline();
+    for (const itemId of payload.itemIds) {
+      const result = purchaseItem(restored, developmentSnapshot.items, itemId);
+      if (!result.ok) return;
+      restored = result.state;
+    }
+    setChampionId(selected.id);
+    setRole(payload.role);
+    setLevel(payload.level);
+    setTimeline(restored);
+    setSelectedStep(restored.events.length - 1);
+  }, []);
   const currentStats = timeline.inventory.reduce<Record<string, number>>((stats, entry) => {
     const item = developmentSnapshot.items.find((candidate) => candidate.id === entry.itemId);
     for (const [stat, value] of Object.entries(item?.stats ?? {})) stats[stat] = (stats[stat] ?? 0) + value;
@@ -45,6 +65,15 @@ export function App() {
   const activeEvent = timeline.events[selectedStep];
   const activeItem = activeEvent && developmentSnapshot.items.find((item) => item.id === activeEvent.itemId);
   const activeEfficiency = activeItem ? calculateItemEfficiency(activeItem, goldValues) : null;
+  function shareBuild() {
+    const encoded = encodeTimeline({ schemaVersion: 1, patchId: developmentSnapshot.patch.id, championId, role, level, itemIds: timeline.events.map((event) => event.itemId) });
+    window.localStorage.setItem('wildrift-trainer:build', encoded);
+    const url = new URL(window.location.href);
+    url.searchParams.set('build', encoded);
+    window.history.replaceState({}, '', url);
+    navigator.clipboard?.writeText(url.toString());
+    window.alert('URL de build copiada y guardada localmente.');
+  }
 
   return <>
     <header className="topbar">
@@ -78,7 +107,7 @@ export function App() {
         </aside>
       </section>
 
-      <section className="panel timeline-panel"><div className="timeline-head"><div><p className="eyebrow">04 · Revisión</p><h2>Timeline de compras</h2></div><span className="provenance-chip">{snapshotCheck.ok ? 'Snapshot válido' : 'Snapshot inválido'}</span></div>{timeline.events.length === 0 ? <p className="muted">Cada compra aparecerá aquí con su coste incremental y sus objetos consumidos.</p> : <div className="timeline">{timeline.events.map((event, index) => { const item = developmentSnapshot.items.find((entry) => entry.id === event.itemId)!; return <button className={`timeline-event ${selectedStep === index ? 'selected' : ''}`} key={`${event.itemId}-${index}`} onClick={() => setSelectedStep(index)}><span>{index + 1}</span><strong>{item.name}</strong><small>+{money(event.transactionCost)}{event.consumedItemIds.length ? ` · consume ${event.consumedItemIds.length}` : ''}</small></button>; })}</div>}{activeItem && activeEfficiency && <div className="detail-box"><div><span className="eyebrow">Paso seleccionado</span><h3>{activeItem.name}</h3><p>{activeEfficiency.value == null ? 'Eficiencia parcial: falta valorar alguna estadística.' : `${activeEfficiency.value.toFixed(1)}% de eficiencia explícita`}</p></div><div>{activeEfficiency.breakdown.map((entry) => <span className="breakdown" key={entry.stat}>{prettyStat(entry.stat)}: {entry.value == null ? 'sin valorar' : money(entry.value)}</span>)}</div></div>}</section>
+      <section className="panel timeline-panel"><div className="timeline-head"><div><p className="eyebrow">04 · Revisión</p><h2>Timeline de compras</h2></div><div className="timeline-actions"><span className="provenance-chip">{snapshotCheck.ok ? 'Snapshot válido' : 'Snapshot inválido'}</span><button className="share-button" onClick={shareBuild}>Guardar / compartir</button></div></div>{timeline.events.length === 0 ? <p className="muted">Cada compra aparecerá aquí con su coste incremental y sus objetos consumidos.</p> : <div className="timeline">{timeline.events.map((event, index) => { const item = developmentSnapshot.items.find((entry) => entry.id === event.itemId)!; return <button className={`timeline-event ${selectedStep === index ? 'selected' : ''}`} key={`${event.itemId}-${index}`} onClick={() => setSelectedStep(index)}><span>{index + 1}</span><strong>{item.name}</strong><small>+{money(event.transactionCost)}{event.consumedItemIds.length ? ` · consume ${event.consumedItemIds.length}` : ''}</small></button>; })}</div>}{activeItem && activeEfficiency && <div className="detail-box"><div><span className="eyebrow">Paso seleccionado</span><h3>{activeItem.name}</h3><p>{activeEfficiency.value == null ? 'Eficiencia parcial: falta valorar alguna estadística.' : `${activeEfficiency.value.toFixed(1)}% de eficiencia explícita`}</p></div><div>{activeEfficiency.breakdown.map((entry) => <span className="breakdown" key={entry.stat}>{prettyStat(entry.stat)}: {entry.value == null ? 'sin valorar' : money(entry.value)}</span>)}</div></div>}</section>
 
       <section className="notice" id="provenance"><strong>Datos y provenance</strong><p>Esta versión usa un fixture de desarrollo para validar el flujo. El roster oficial capturado contiene 142 candidatos, pero roles, estadísticas, objetos y recetas todavía requieren verificación por patch antes de publicar.</p><a href="https://wildrift.leagueoflegends.com/en-us/champions/" target="_blank" rel="noreferrer">Ver fuente oficial de campeones ↗</a></section>
     </main>
