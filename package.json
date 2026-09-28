@@ -12,7 +12,8 @@
     "import:champions": "tsx scripts/import-champion-candidates.ts",
     "import:items-7-3": "tsx scripts/import-items-7-3.ts",
     "operator": "tsx src/operator/publication-cli.ts",
-    "test": "vitest run test/*.test.ts && node --test test/domain.test.js",
+    "test": "vitest run test/*.test.ts && node --test test/domain.test.js && npm run test:packaging",
+    "test:packaging": "npm run build && node scripts/check-packaging.mjs",
     "test:watch": "vitest test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "check": "tsc --noEmit"

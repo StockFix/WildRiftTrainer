@@ -35,6 +35,23 @@ describe('candidate demo adapter', () => {
     expect(coverage.priced.length).toBeGreaterThan(0);
     expect(coverage.unpriced.length).toBeGreaterThan(0);
     expect(candidateGoldValueTable.sourceUrl).toContain('stats_7_3.yml');
+    const values = candidateGoldValueTable.values as Record<string, number>;
+    for (const [stat, entry] of Object.entries(candidateGoldValueTable.entries)) {
+      if (entry.status === 'excluded') expect(values[stat]).toBeUndefined();
+    }
+  });
+
+  it('renders partial efficiency detail instead of only a status badge', () => {
+    const source = readFileSync(new URL('../src/DemoApp.tsx', import.meta.url), 'utf8');
+    expect(source).toContain('Subtotal conocido:');
+    expect(source).toContain('Mínimo conocido:');
+    expect(source).toContain('Cobertura:');
+    expect(source).toContain('Aporte por estadística');
+    expect(source).toContain('excluido de eficiencia');
+    expect(source).toContain('sin precio');
+    expect(source).toContain('EfficiencyBreakdown label="Independiente"');
+    expect(source).toContain('EfficiencyBreakdown label="Marginal"');
+    expect(source).toContain('EfficiencyBreakdown label="Acumulada"');
   });
 
   it('uses an explicit completed-item classification instead of empty recipes', () => {

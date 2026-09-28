@@ -7,6 +7,8 @@ export type EfficiencyComparison = {
   status: EfficiencyResult['status'];
   value: number | null;
   statValue: number;
+  knownMinimumPercentage: number | null;
+  coverage: EfficiencyResult['coverage'];
   breakdown: EfficiencyResult['breakdown'];
   explanation: string;
   provenance: 'candidate';
@@ -45,6 +47,8 @@ function comparison(result: EfficiencyResult, label: string): EfficiencyComparis
     status: result.status,
     value: result.value,
     statValue: result.statValue,
+    knownMinimumPercentage: result.knownMinimumPercentage,
+    coverage: result.coverage,
     breakdown: result.breakdown,
     provenance: 'candidate',
     explanation: `${label}: ${statusText}`,
@@ -74,7 +78,7 @@ function passiveAtStep(champion: DemoChampion, step: number, itemTotals: StatMap
   return { passiveStats: {}, passiveStatus: 'unavailable', conditionalEffects: ['La mecánica acumulativa no tiene contrato numérico revisado.'] };
 }
 
-export function evaluateDemoPath(champion: DemoChampion, itemIds: readonly string[], items: readonly DemoItem[], passiveState?: PassiveTimelineState, goldValues: Record<string, number> = {}): DemoPath {
+export function evaluateDemoPath(champion: DemoChampion, itemIds: readonly string[], items: readonly DemoItem[], passiveState?: PassiveTimelineState, goldValues: Record<string, number> = {}, goldValueStatuses: Record<string, 'priced' | 'unpriced' | 'excluded'> = {}): DemoPath {
   let cumulativeSpend = 0;
   const steps: DemoPathStep[] = [];
   for (const [zeroIndex, itemId] of itemIds.entries()) {
@@ -86,10 +90,10 @@ export function evaluateDemoPath(champion: DemoChampion, itemIds: readonly strin
     cumulativeSpend += item.cost;
     const index = zeroIndex + 1;
     const level = levelAtStep(index) ?? 1;
-    const standalone = comparison(calculateItemEfficiency(item, goldValues), 'Valor independiente');
-    const marginal = comparison(calculateItemEfficiency({ ...item, id: `marginal:${index}`, stats: marginalItemStats }, goldValues), 'Valor marginal del paso');
+    const standalone = comparison(calculateItemEfficiency(item, goldValues, goldValueStatuses), 'Valor independiente');
+    const marginal = comparison(calculateItemEfficiency({ ...item, id: `marginal:${index}`, stats: marginalItemStats }, goldValues, goldValueStatuses), 'Valor marginal del paso');
     const aggregate = { ...item, id: `path:${index}`, name: `Acumulado hasta ${index}`, cost: cumulativeSpend, stats: cumulativeItemStats };
-    const cumulative = comparison(calculateItemEfficiency(aggregate, goldValues), 'Valor acumulado');
+    const cumulative = comparison(calculateItemEfficiency(aggregate, goldValues, goldValueStatuses), 'Valor acumulado');
     const championInnateStats = calculateChampionInnateStats(champion, level);
     const passive = passiveAtStep(champion, index, cumulativeItemStats, passiveState);
     const cumulativeStats = mergeStatMaps(championInnateStats, cumulativeItemStats);

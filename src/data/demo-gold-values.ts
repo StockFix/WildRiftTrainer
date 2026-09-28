@@ -55,12 +55,6 @@ export const candidateGoldValueTable = {
     attackSpeedPercent: 400 / 12,
     moveSpeed: 400 / 25,
     abilityHaste: 300 / 5,
-    magicPenetration: 46.66,
-    manaRegenerationPercent: 4,
-    omnivampPercent: 46,
-    tenacityPercent: 10.33,
-    magicVampPercent: 46,
-    healthRegenerationPercent: 3,
   } satisfies Record<string, number>,
   unpricedStats: [
     'armorPenetration',

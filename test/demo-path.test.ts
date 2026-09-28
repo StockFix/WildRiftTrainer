@@ -48,6 +48,26 @@ describe('final demo path model', () => {
     expect(coverage.byStat.lifestealPercent).toBe('unpriced');
   });
 
+  it('filters every excluded candidate stat for standalone, marginal, and cumulative efficiency', () => {
+    const wit = candidateDemoDataset.items.find((item) => item.name === "Wit's End");
+    expect(wit).toBeDefined();
+    const statuses = Object.fromEntries(Object.entries(candidateGoldValueTable.entries).map(([stat, entry]) => [stat, entry.status]));
+    const excludedStats = Object.entries(candidateGoldValueTable.entries).filter(([, entry]) => entry.status === 'excluded').map(([stat]) => stat);
+    expect(excludedStats.length).toBeGreaterThan(0);
+    const values = candidateGoldValueTable.values as Record<string, number>;
+    for (const stat of excludedStats) expect(values[stat]).toBeUndefined();
+    const path = evaluateDemoPath(champion, [wit!.id], candidateDemoDataset.items, undefined, values, statuses);
+    const step = path.steps[0];
+    for (const result of [step.standalone, step.marginal, step.cumulative]) {
+      expect(result.status).toBe('partial');
+      expect(result.value).toBeNull();
+      expect(result.breakdown.find((entry) => entry.stat === 'tenacityPercent')).toMatchObject({ status: 'excluded', goldPerPoint: null, value: null });
+      expect(result.coverage.excluded).toBe(1);
+    }
+    expect(step.standalone.statValue).toBeGreaterThan(0);
+    expect(step.standalone.statValue).toBeLessThan(wit!.cost);
+  });
+
   it('keeps the linear growth seam replaceable and explicit', () => {
     const custom = calculateChampionInnateStats(champion, 6, (base, growth) => base + growth * 99);
     expect(custom.attackDamage).toBe(champion.baseStats.attackDamage + (champion.growthStats.attackDamage * 99));
