@@ -1,0 +1,134 @@
+import type { DemoCategory, DemoItem } from './data/demo-snapshot';
+import { DEMO_CATEGORIES } from './data/demo-snapshot';
+
+export const MAX_SOULS = 10000;
+export const PASSIVE_RULESET_ID = 'candidate-passives:patch-7.3:v1';
+
+export const APPROXIMATE_LEVELS = [1, 6, 9, 12, 15] as const;
+
+/** Empty timelines have no level; positions six and later clamp to level 15. */
+export function levelAtStep(stepNumber: number): number | null {
+  if (!Number.isInteger(stepNumber) || stepNumber < 1) return null;
+  return APPROXIMATE_LEVELS[Math.min(stepNumber, APPROXIMATE_LEVELS.length) - 1];
+}
+
+export type PassiveAvailability = 'supported' | 'unavailable';
+export type PassiveChampionId = string;
+export type PassiveCheckpoint = { afterEventCount: number; counterValue: number };
+export type PassiveTimelineState = {
+  schemaVersion: 1;
+  rulesetId: typeof PASSIVE_RULESET_ID;
+  championId: PassiveChampionId;
+  mechanicId: 'senna-absolution' | 'thresh-damnation' | 'bard-chimes' | 'unknown';
+  availability: PassiveAvailability;
+  checkpoints: PassiveCheckpoint[];
+};
+
+export type SennaSoulStats = {
+  souls: number;
+  perSoulAttackDamage: number;
+  attackDamage: number;
+  thresholdCount: number;
+  attackRange: number;
+  passiveCriticalChancePercent: number;
+  criticalChancePercent: number;
+  rawCriticalChancePercent: number;
+  physicalVampPercent: number;
+  nextThreshold: number | null;
+  provenance: {
+    status: 'candidate';
+    patchId: '7.3';
+    sourceUrl: string;
+    sourceTitle: string;
+    sourceContext: string;
+    capturedAt: string;
+    formula: string;
+    caveat: string;
+    redistribution: string;
+  };
+};
+
+function boundedSouls(rawSouls: number): number {
+  return Math.max(0, Math.min(MAX_SOULS, Math.trunc(Number.isFinite(rawSouls) ? rawSouls : 0)));
+}
+
+/** Candidate-only Patch 7.3 contract. Crit is 10% per 20 Mist, not the stale 15%. */
+export function calculateSennaSouls(rawSouls: number, cumulativeItemCritPercent = 0): SennaSoulStats {
+  const souls = boundedSouls(rawSouls);
+  const thresholdCount = Math.floor(souls / 20);
+  const passiveCrit = thresholdCount * 10;
+  const rawCriticalChancePercent = Math.max(0, cumulativeItemCritPercent) + passiveCrit;
+  const criticalChancePercent = Math.min(100, rawCriticalChancePercent);
+  const rawExcessCritical = Math.max(0, rawCriticalChancePercent - 100);
+  return {
+    souls,
+    perSoulAttackDamage: 1.25,
+    attackDamage: souls * 1.25,
+    thresholdCount,
+    attackRange: Math.min(thresholdCount * 15, 400),
+    passiveCriticalChancePercent: passiveCrit,
+    criticalChancePercent,
+    rawCriticalChancePercent,
+    physicalVampPercent: rawExcessCritical * 0.35,
+    nextThreshold: souls >= MAX_SOULS ? null : (thresholdCount + 1) * 20,
+    provenance: {
+      status: 'candidate',
+      patchId: '7.3',
+      sourceUrl: 'https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/',
+      sourceTitle: 'Wild Rift Patch Notes 7.3',
+      sourceContext: 'Official Patch 7.3 delta combined with a separately captured community baseline; complete gameplay verification is unavailable.',
+      capturedAt: '2026-09-28T10:01:31+00:00',
+      formula: 'Cada Mist otorga +1.25 AD; cada 20 Mist otorga +15 alcance y +10% crítico en Patch 7.3; el exceso sobre 100% convierte 35% en robo de vida físico.',
+      caveat: 'Mecánica candidata: no tratar como dato oficial completamente verificado.',
+      redistribution: 'Solo proveniencia candidata local; no se redistribuye contenido de las fuentes.',
+    },
+  };
+}
+
+export type ThreshSoulStats = { souls: number; bonusArmor: number; bonusAbilityPower: number; conditionalEffects: 'unavailable' };
+export function calculateThreshSouls(rawSouls: number): ThreshSoulStats {
+  const souls = boundedSouls(rawSouls);
+  return { souls, bonusArmor: souls * 2, bonusAbilityPower: souls * 2, conditionalEffects: 'unavailable' };
+}
+
+export type BardPassiveStats = { availability: 'unavailable'; reason: string };
+export function calculateBardChimes(): BardPassiveStats {
+  return { availability: 'unavailable', reason: 'La evaluación numérica de Chimes de Bard no está disponible para Patch 7.3: las fuentes candidatas tienen umbrales y coeficientes contradictorios.' };
+}
+
+export function validatePassiveCheckpoints(checkpoints: readonly PassiveCheckpoint[]): boolean {
+  let previous = -1;
+  let previousCounter = -1;
+  return checkpoints.every((checkpoint) => {
+    const valid = Number.isInteger(checkpoint.afterEventCount) && checkpoint.afterEventCount >= 1
+      && Number.isInteger(checkpoint.counterValue) && checkpoint.counterValue >= 0
+      && checkpoint.afterEventCount > previous
+      && checkpoint.counterValue >= previousCounter;
+    if (valid) {
+      previous = checkpoint.afterEventCount;
+      previousCounter = checkpoint.counterValue;
+    }
+    return valid;
+  });
+}
+
+export function passiveCheckpointAt(state: PassiveTimelineState | undefined, eventCount: number): PassiveCheckpoint | null {
+  if (!state || state.availability !== 'supported') return null;
+  return state.checkpoints.find((checkpoint) => checkpoint.afterEventCount === eventCount) ?? null;
+}
+
+export function filterDemoItems(items: readonly DemoItem[], query: string, categories: readonly (DemoCategory | string)[], expanded: boolean): DemoItem[] {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const categorySet = new Set(categories);
+  const matches = items.filter((item) => {
+    const matchesQuery = !normalizedQuery || item.name.toLocaleLowerCase().includes(normalizedQuery) || item.id.toLocaleLowerCase().includes(normalizedQuery);
+    const matchesCategory = categorySet.size === 0 || categorySet.has(item.category);
+    return matchesQuery && matchesCategory;
+  });
+  return expanded ? matches : matches.slice(0, 6);
+}
+
+export function getItemCategories(items: readonly DemoItem[]): DemoCategory[] {
+  const present = new Set(items.map((item) => item.category));
+  return DEMO_CATEGORIES.filter((category) => present.has(category));
+}

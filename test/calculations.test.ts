@@ -30,4 +30,10 @@ describe('base-stat gold efficiency', () => {
     ]);
     expect(result).toEqual({ attackDamage: 50 });
   });
+
+  it('does not report a percentage when no verified gold values exist', () => {
+    const result = calculateItemEfficiency(item('item.unpriced', 1000, { attackDamage: 30 }), {});
+    expect(result.status).toBe('unavailable');
+    expect(result.value).toBeNull();
+  });
 });

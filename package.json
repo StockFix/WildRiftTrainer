@@ -5,7 +5,8 @@
   "description": "A deterministic, patch-aware Wild Rift build constructor.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 127.0.0.1",
+    "dev:demo": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "capture:official-roster": "tsx scripts/capture-official-roster.ts",
     "import:champions": "tsx scripts/import-champion-candidates.ts",

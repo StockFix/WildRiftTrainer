@@ -2,7 +2,7 @@ import { publicationManifestSchema, snapshotSchema, type PublicationManifest, ty
 import { validateSnapshot } from '../domain/snapshot-validation';
 
 export type PublicationLoadResult =
-  | { ok: true; manifest: PublicationManifest; active: Snapshot; previous: Snapshot | null }
+  | { ok: true; manifest: PublicationManifest; active: Snapshot; previous: Snapshot | null; mode: 'published' }
   | { ok: false; manifest: PublicationManifest | null; message: string };
 
 export function parsePublicationManifest(input: unknown): PublicationManifest {
@@ -29,7 +29,7 @@ export function loadLocalPublication(manifestInput: unknown, activeInput?: unkno
     const active = resolveSnapshot(manifest, manifest.activePatchId, activeInput);
     if (manifest.previousPatchId && !previousInput) throw new Error(`Previous snapshot ${manifest.previousPatchId} is unavailable.`);
     const previous = manifest.previousPatchId ? resolveSnapshot(manifest, manifest.previousPatchId, previousInput) : null;
-    return { ok: true, manifest, active, previous };
+    return { ok: true, manifest, active, previous, mode: 'published' };
   } catch (error) {
     return { ok: false, manifest, message: error instanceof Error ? error.message : 'Published snapshot failed validation.' };
   }

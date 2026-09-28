@@ -80,3 +80,22 @@ export function purchaseItem(state: TimelineState, items: readonly Item[], itemI
 
   return { ok: true, state: nextState, event: nextState.events.at(-1)! };
 }
+
+/** Replays canonical item identities after a position change. */
+export function replayPurchaseOrder(itemIds: readonly string[], items: readonly Item[]): TimelineState {
+  let state = createEmptyTimeline();
+  for (const itemId of itemIds) {
+    const result = purchaseItem(state, items, itemId);
+    if (!result.ok) return state;
+    state = result.state;
+  }
+  return state;
+}
+
+export function reorderTimeline(state: TimelineState, fromIndex: number, toIndex: number, items: readonly Item[]): TimelineState {
+  if (!Number.isInteger(fromIndex) || !Number.isInteger(toIndex) || fromIndex < 0 || toIndex < 0 || fromIndex >= state.events.length || toIndex >= state.events.length) return state;
+  const itemIds = state.events.map((event) => event.itemId);
+  const [moved] = itemIds.splice(fromIndex, 1);
+  itemIds.splice(toIndex, 0, moved);
+  return replayPurchaseOrder(itemIds, items);
+}

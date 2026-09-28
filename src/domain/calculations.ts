@@ -22,7 +22,7 @@ export function deriveGoldValuesFromBaseItems(items: Item[]): Record<string, num
 }
 
 export type EfficiencyResult = {
-  status: 'complete' | 'partial';
+  status: 'complete' | 'partial' | 'unavailable';
   value: number | null;
   statValue: number;
   breakdown: { stat: string; quantity: number; goldPerPoint: number | null; value: number | null }[];
@@ -34,6 +34,7 @@ export function calculateItemEfficiency(item: Item, values: Record<string, numbe
     return { stat, quantity, goldPerPoint, value: goldPerPoint == null ? null : quantity * goldPerPoint };
   });
   const statValue = breakdown.reduce((sum, entry) => sum + (entry.value ?? 0), 0);
-  const complete = breakdown.every((entry) => entry.value != null);
-  return { status: complete ? 'complete' : 'partial', value: complete && item.cost > 0 ? (statValue / item.cost) * 100 : null, statValue, breakdown };
+  const complete = breakdown.length > 0 && breakdown.every((entry) => entry.value != null);
+  const unavailable = breakdown.every((entry) => entry.value == null);
+  return { status: complete ? 'complete' : unavailable ? 'unavailable' : 'partial', value: complete && item.cost > 0 ? (statValue / item.cost) * 100 : null, statValue, breakdown };
 }

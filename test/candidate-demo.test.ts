@@ -1,0 +1,146 @@
+import { describe, expect, it } from 'vitest';
+import { calculateDemoStats } from '../src/DemoApp';
+import { candidateDemoDataset, classifyCompletedCandidate, decodeHtmlEntities, mapSourceCategory, normalizeChampionName } from '../src/data/demo-snapshot';
+import { calculateSennaSouls, filterDemoItems } from '../src/demo-mechanics';
+import { createEmptyTimeline, purchaseItem } from '../src/domain/timeline';
+import { demoStatDisplay, formatStatEntry, formatVisibleNumber, getSaveFeedback, getStatDisplay } from '../src/demo-formatting';
+import type { ItemCandidate } from '../src/import/candidate-schemas';
+
+const provenance = {
+  sourceId: 'test-source',
+  capturedAt: '2026-09-27T00:00:00.000Z',
+  status: 'candidate' as const,
+};
+const candidate = (overrides: Partial<ItemCandidate> = {}): ItemCandidate => ({
+  id: 'item.test', name: 'Test item', cost: 1000, stats: { attackDamage: 10 },
+  category: 'PHYSICAL DAMAGE ITEMS', buildsFrom: [], tags: [], provenance, ...overrides,
+});
+
+describe('candidate demo adapter', () => {
+  it('uses an explicit completed-item classification instead of empty recipes', () => {
+    expect(classifyCompletedCandidate(candidate())).toBe(true);
+    expect(classifyCompletedCandidate(candidate({ category: 'BASIC ITEMS' }))).toBe(false);
+    expect(classifyCompletedCandidate(candidate({ category: 'MID TIER ITEMS' }))).toBe(false);
+    expect(classifyCompletedCandidate(candidate({ name: 'Test item (charged)' }))).toBe(false);
+    expect(classifyCompletedCandidate(candidate({ stats: {} }))).toBe(false);
+    expect(classifyCompletedCandidate(candidate({ name: 'Black Mist Scythe (Adaptive: AD)', category: 'SUPPORT ITEMS', cost: 500 }))).toBe(true);
+  });
+
+  it('normalizes HTML entities and canonical champion punctuation without changing IDs', () => {
+    expect(decodeHtmlEntities('K&#x27;Sante')).toBe("K'Sante");
+    expect(normalizeChampionName('Cho&#x27;Gath')).toBe("Cho'Gath");
+    expect(normalizeChampionName('Kai&#x27;Sa')).toBe("Kai'Sa");
+    expect(normalizeChampionName('K&#x27;Sante')).toBe("K'Sante");
+    expect(candidateDemoDataset.champions.find((champion) => champion.name === "K'Sante")?.id).toBe('champion.ksante');
+  });
+
+  it('validates candidate envelopes and preserves a non-published dataset identity', () => {
+    expect(candidateDemoDataset.mode).toBe('candidate-demo');
+    expect(candidateDemoDataset.datasetId).toBe('candidate-demo:patch-7.3:v2');
+    expect(candidateDemoDataset.patchId).toBe('7.3');
+    expect(candidateDemoDataset.champions.length).toBeGreaterThan(0);
+    expect(candidateDemoDataset.items.length).toBeGreaterThan(0);
+    expect(candidateDemoDataset.items.every((item) => item.buildsFrom.length === 0)).toBe(true);
+    expect(candidateDemoDataset.items.every((item) => !/\(|\)/u.test(item.name))).toBe(true);
+    expect(candidateDemoDataset.provenance.every((source) => source.status === 'candidate')).toBe(true);
+    const blackMist = candidateDemoDataset.items.find((item) => item.name === 'Black Mist Scythe');
+    expect(blackMist?.cost).toBe(500);
+    expect(blackMist?.buildsFrom).toEqual([]);
+    expect(blackMist?.image).toContain('Black_Mist_Scythe_item.png');
+  });
+
+  it('maps every source category into exactly four user-facing groups and keeps Spectral Sickle searchable', () => {
+    expect(['BOOTS', 'MAGIC DAMAGE ITEMS', 'PHYSICAL DAMAGE ITEMS', 'DEFENSE ITEMS', 'SUPPORT ITEMS'].map(mapSourceCategory)).toEqual(['Botas', 'Daño mágico', 'Daño físico', 'Defensa', 'Defensa']);
+    expect(new Set(candidateDemoDataset.items.map((item) => item.category))).toEqual(new Set(['Botas', 'Daño mágico', 'Daño físico', 'Defensa']));
+    const sickle = candidateDemoDataset.items.find((item) => item.name === 'Spectral Sickle');
+    expect(sickle).toMatchObject({ category: 'Defensa', cost: 500, image: 'https://wiki.leagueoflegends.com/en-us/images/Spectral_Sickle_item.png' });
+    expect(filterDemoItems(candidateDemoDataset.items, 'Spectral Sickle', [], true)).toContainEqual(sickle);
+    const purchase = sickle && purchaseItem(createEmptyTimeline(), candidateDemoDataset.items, sickle.id);
+    expect(purchase?.ok).toBe(true);
+  });
+
+  it('keeps Senna souls deterministic and candidate-only at threshold boundaries', () => {
+    expect(calculateSennaSouls(0)).toMatchObject({ souls: 0, attackDamage: 0, attackRange: 0, criticalChancePercent: 0, nextThreshold: 20 });
+    expect(calculateSennaSouls(20)).toMatchObject({ souls: 20, attackDamage: 25, attackRange: 15, criticalChancePercent: 10, nextThreshold: 40 });
+    expect(calculateSennaSouls(40)).toMatchObject({ souls: 40, attackDamage: 50, attackRange: 30, criticalChancePercent: 20, nextThreshold: 60 });
+    expect(calculateSennaSouls(37)).toMatchObject({ souls: 37, attackDamage: 46.25, attackRange: 15, criticalChancePercent: 10 });
+    expect(calculateSennaSouls(120)).toMatchObject({ criticalChancePercent: 60, physicalVampPercent: 0, attackRange: 90 });
+    expect(calculateSennaSouls(200)).toMatchObject({ criticalChancePercent: 100, physicalVampPercent: 0, attackRange: 150 });
+    expect(calculateSennaSouls(220)).toMatchObject({ criticalChancePercent: 100, physicalVampPercent: 3.5, attackRange: 165 });
+    expect(calculateSennaSouls(520)).toMatchObject({ attackRange: 390, physicalVampPercent: 56 });
+    expect(calculateSennaSouls(540).physicalVampPercent).toBeCloseTo(59.5, 10);
+    expect(calculateSennaSouls(10000)).toMatchObject({ attackRange: 400, physicalVampPercent: 1715 });
+    expect(calculateSennaSouls(-2).souls).toBe(0);
+    expect(calculateSennaSouls(20000).souls).toBe(10000);
+    expect(calculateSennaSouls(20).provenance).toMatchObject({
+      status: 'candidate',
+      patchId: '7.3',
+      sourceUrl: 'https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3/',
+      sourceTitle: 'Wild Rift Patch Notes 7.3',
+      capturedAt: '2026-09-28T10:01:31+00:00',
+    });
+    expect(calculateSennaSouls(20).provenance.caveat).toContain('no tratar como dato oficial');
+    expect(calculateSennaSouls(20).provenance.redistribution).toContain('proveniencia candidata local');
+  });
+
+  it('conserves the same timeline and inventory while champion and level changes recalculate derived values', () => {
+    const longSword = candidateDemoDataset.items.find((item) => item.name === 'Long Sword') ?? candidateDemoDataset.items.find((item) => item.stats.attackDamage !== undefined);
+    const firstChampion = candidateDemoDataset.champions.find((champion) => champion.id === 'champion.ahri')!;
+    const secondChampion = candidateDemoDataset.champions.find((champion) => champion.id === 'champion.senna')!;
+    expect(longSword).toBeDefined();
+    const purchase = purchaseItem(createEmptyTimeline(), candidateDemoDataset.items, longSword!.id);
+    expect(purchase.ok).toBe(true);
+    if (!purchase.ok) return;
+    const before = structuredClone(purchase.state);
+    const firstDerived = calculateDemoStats(firstChampion, 1, purchase.state, candidateDemoDataset.items);
+    const switchedDerived = calculateDemoStats(secondChampion, 7, purchase.state, candidateDemoDataset.items);
+    const switchedAtLevelOne = calculateDemoStats(secondChampion, 1, purchase.state, candidateDemoDataset.items);
+    expect(purchase.state).toEqual(before);
+    expect(switchedDerived).not.toEqual(firstDerived);
+    expect(switchedDerived).not.toEqual(switchedAtLevelOne);
+    expect(switchedDerived.health).not.toBe(switchedAtLevelOne.health);
+    expect(purchase.state.inventory.map((entry) => entry.itemId)).toEqual([longSword!.id]);
+    expect(purchase.state.events).toHaveLength(1);
+  });
+
+  it('limits item browsing to six until expanded and filters categories deterministically', () => {
+    const physical = candidateDemoDataset.items.filter((item) => item.category === 'Daño físico');
+    expect(filterDemoItems(candidateDemoDataset.items, '', [], false)).toHaveLength(6);
+    expect(filterDemoItems(candidateDemoDataset.items, 'Black Mist', [], false).map((item) => item.name)).toEqual(['Black Mist Scythe']);
+    expect(filterDemoItems(candidateDemoDataset.items, '', ['Defensa'], true).every((item) => item.category === 'Defensa')).toBe(true);
+    expect(filterDemoItems(candidateDemoDataset.items, '', ['Daño físico'], true)).toEqual(physical);
+  });
+
+  it('renders Spanish-first labels and units for catalog, summary, and detail stats', () => {
+    expect(formatStatEntry('attackDamage', 75)).toBe('Daño de ataque +75');
+    expect(formatStatEntry('lifestealPercent', 15)).toBe('Robo de vida +15%');
+    expect(getStatDisplay('health').label).toBe('Vida');
+    expect(getStatDisplay('magicResist').label).toBe('Resistencia mágica');
+    expect(getStatDisplay('magicResist').unit).toBe('');
+
+    const candidateStatKeys = new Set<string>();
+    for (const champion of candidateDemoDataset.champions) {
+      Object.keys(champion.baseStats).forEach((key) => candidateStatKeys.add(key));
+      Object.keys(champion.growthStats).forEach((key) => candidateStatKeys.add(key));
+    }
+    for (const item of candidateDemoDataset.items) Object.keys(item.stats).forEach((key) => candidateStatKeys.add(key));
+    expect([...candidateStatKeys].every((key) => Object.hasOwn(demoStatDisplay, key))).toBe(true);
+  });
+
+  it('keeps unknown stat keys visibly unknown instead of inventing a translation', () => {
+    expect(getStatDisplay('futureStat').label).toBe('Estadística no reconocida (futureStat)');
+    expect(formatStatEntry('futureStat', 3)).toBe('Estadística no reconocida (futureStat) +3');
+  });
+
+  it('ceil-renders visible values without changing precise calculations', () => {
+    expect(formatVisibleNumber(46.25)).toBe('47');
+    expect(formatStatEntry('attackDamage', 46.25)).toBe('Daño de ataque +47');
+    expect(formatStatEntry('lifestealPercent', 14.01)).toBe('Robo de vida +15%');
+  });
+
+  it('reports URL preparation separately from local persistence', () => {
+    expect(getSaveFeedback(true)).toContain('URL preparada y build guardada localmente');
+    expect(getSaveFeedback(false)).toContain('URL preparada, pero no se pudo guardar la build localmente');
+    expect(getSaveFeedback(false)).not.toContain('build guardada localmente');
+  });
+});
