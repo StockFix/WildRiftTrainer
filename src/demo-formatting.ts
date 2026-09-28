@@ -26,6 +26,7 @@ export const demoStatDisplay: Readonly<Record<string, StatDisplay>> = {
   lifestealPercent: { label: 'Robo de vida', unit: '%' },
   magicPenetration: { label: 'Penetración mágica', unit: '' },
   magicPenetrationPercent: { label: 'Penetración mágica', unit: '%' },
+  magicVampPercent: { label: 'Vampirismo mágico', unit: '%' },
   magicResist: { label: 'Resistencia mágica', unit: '' },
   mana: { label: 'Maná', unit: '' },
   manaRegen: { label: 'Regeneración de maná', unit: ' / 5 s' },

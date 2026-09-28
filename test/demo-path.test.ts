@@ -3,6 +3,8 @@ import { passiveStateFor } from '../src/DemoApp';
 import { candidateDemoDataset } from '../src/data/demo-snapshot';
 import { evaluateDemoPath } from '../src/demo-path';
 import { calculateBardChimes, calculateSennaSouls, calculateThreshSouls, levelAtStep, validatePassiveCheckpoints } from '../src/demo-mechanics';
+import { candidateGoldValueTable, candidateGoldValueCoverage } from '../src/data/demo-gold-values';
+import { calculateChampionInnateStats } from '../src/demo-stats';
 import { createEmptyTimeline, purchaseItem, reorderTimeline } from '../src/domain/timeline';
 
 const champion = candidateDemoDataset.champions.find((entry) => entry.id === 'champion.senna')!;
@@ -25,6 +27,31 @@ describe('final demo path model', () => {
     expect(path.steps[0].marginal.status).toBe('unavailable');
     expect(path.steps[0].cumulative.status).toBe('unavailable');
     expect(path.steps[0].passiveStats.attackDamage).toBe(25);
+  });
+
+  it('separates all stat channels and recomputes candidate efficiency from normalized prices', () => {
+    const passive = { schemaVersion: 1 as const, rulesetId: 'candidate-passives:patch-7.3:v1' as const, championId: 'champion.senna' as const, mechanicId: 'senna-absolution' as const, availability: 'supported' as const, evaluator: 'senna-absolution:v1' as const, checkpoints: [{ afterEventCount: 1, counterValue: 20 }] };
+    const path = evaluateDemoPath(champion, ids.slice(0, 1), candidateDemoDataset.items, passive, candidateGoldValueTable.values);
+    const step = path.steps[0];
+    expect(step.championInnateStats.attackDamage).toBe(champion.baseStats.attackDamage);
+    expect(step.cumulativeItemStats.attackDamage).toBeGreaterThan(0);
+    expect(step.passiveStats.attackDamage).toBe(25);
+    expect(step.totalEffectiveStats.attackDamage).toBe(step.championInnateStats.attackDamage + step.cumulativeItemStats.attackDamage + step.passiveStats.attackDamage);
+    expect(step.standalone.provenance).toBe('candidate');
+    expect(step.standalone.breakdown.find((entry) => entry.stat === 'attackDamage')?.value).not.toBeNull();
+    expect(step.standalone.breakdown.find((entry) => entry.stat === 'lifestealPercent')?.value).toBeNull();
+    expect(step.standalone.status).toBe('partial');
+    expect(step.marginal.statValue).toBe(step.standalone.statValue);
+    expect(step.cumulative.statValue).toBe(step.standalone.statValue);
+    expect(step.conditionalEffects.length).toBeGreaterThan(0);
+    const coverage = candidateGoldValueCoverage(candidateDemoDataset.items);
+    expect(coverage.byStat.lifestealPercent).toBe('unpriced');
+  });
+
+  it('keeps the linear growth seam replaceable and explicit', () => {
+    const custom = calculateChampionInnateStats(champion, 6, (base, growth) => base + growth * 99);
+    expect(custom.attackDamage).toBe(champion.baseStats.attackDamage + (champion.growthStats.attackDamage * 99));
+    expect(champion.growthRules.attackDamage).toBe('linear');
   });
 
   it('keeps position checkpoints distinct through evaluation and reorder', () => {

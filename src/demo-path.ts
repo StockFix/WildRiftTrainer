@@ -1,13 +1,23 @@
 import type { DemoChampion, DemoItem } from './data/demo-snapshot';
 import { calculateItemEfficiency, type EfficiencyResult } from './domain/calculations';
 import { calculateBardChimes, calculateSennaSouls, calculateThreshSouls, levelAtStep, passiveCheckpointAt, validatePassiveStateSemantics, type PassiveTimelineState } from './demo-mechanics';
-import { calculateChampionStats, sumItemStats } from './demo-stats';
+import { calculateChampionInnateStats, mergeStatMaps, subtractStatMaps, sumItemStats, type StatMap } from './demo-stats';
 
 export type EfficiencyComparison = {
   status: EfficiencyResult['status'];
   value: number | null;
+  statValue: number;
+  breakdown: EfficiencyResult['breakdown'];
   explanation: string;
+  provenance: 'candidate';
 };
+
+export type PassiveEvaluation = {
+  passiveStats: StatMap;
+  passiveStatus: 'supported' | 'unavailable' | 'missing-input';
+  conditionalEffects: string[];
+};
+
 export type DemoPathStep = {
   index: number;
   itemId: string;
@@ -15,42 +25,53 @@ export type DemoPathStep = {
   level: number;
   spend: number;
   cumulativeSpend: number;
-  cumulativeItemStats: Record<string, number>;
-  cumulativeStats: Record<string, number>;
-  passiveStats: Record<string, number>;
-  passiveStatus: 'supported' | 'unavailable' | 'missing-input';
+  championInnateStats: StatMap;
+  cumulativeItemStats: StatMap;
+  passiveStats: StatMap;
+  /** Backwards-compatible alias for the pre-channel champion + item total. */
+  cumulativeStats: StatMap;
+  totalEffectiveStats: StatMap;
+  passiveStatus: PassiveEvaluation['passiveStatus'];
+  conditionalEffects: string[];
   standalone: EfficiencyComparison;
   marginal: EfficiencyComparison;
   cumulative: EfficiencyComparison;
 };
 export type DemoPath = { steps: DemoPathStep[]; orderExplanation: string };
 
-
 function comparison(result: EfficiencyResult, label: string): EfficiencyComparison {
+  const statusText = result.status === 'complete' ? 'valor candidato calculado; no verificado para publicación.' : 'parcial/no disponible; falta precio candidato para uno o más atributos.';
   return {
     status: result.status,
     value: result.value,
-    explanation: result.status === 'complete'
-      ? `${label}: valor de estadísticas disponible con la tabla verificada.`
-      : `${label}: parcial/no disponible; no hay una tabla de valor de oro verificada para todos los atributos.`,
+    statValue: result.statValue,
+    breakdown: result.breakdown,
+    provenance: 'candidate',
+    explanation: `${label}: ${statusText}`,
   };
 }
 
-function passiveAtStep(champion: DemoChampion, step: number, itemTotals: Record<string, number>, state: PassiveTimelineState | undefined): Pick<DemoPathStep, 'passiveStats' | 'passiveStatus'> {
-  if (!state || !validatePassiveStateSemantics(state, champion.id)) return { passiveStats: {}, passiveStatus: 'unavailable' };
-  if (state.availability === 'unavailable') return { passiveStats: {}, passiveStatus: 'unavailable' };
+function passiveAtStep(champion: DemoChampion, step: number, itemTotals: StatMap, state: PassiveTimelineState | undefined): PassiveEvaluation {
+  if (!state || !validatePassiveStateSemantics(state, champion.id)) return { passiveStats: {}, passiveStatus: 'unavailable', conditionalEffects: ['Contrato de pasiva no compatible; no se emiten deltas.'] };
+  if (state.availability === 'unavailable') {
+    const bard = calculateBardChimes();
+    return { passiveStats: {}, passiveStatus: 'unavailable', conditionalEffects: [bard.reason] };
+  }
   const checkpoint = passiveCheckpointAt(state, step);
-  if (!checkpoint) return { passiveStats: {}, passiveStatus: 'missing-input' };
+  if (!checkpoint) return { passiveStats: {}, passiveStatus: 'missing-input', conditionalEffects: ['Falta un checkpoint explícito para esta posición.'] };
   if (state.championId === 'champion.senna') {
     const stats = calculateSennaSouls(checkpoint.counterValue, itemTotals.criticalChancePercent ?? 0);
-    return { passiveStats: { attackDamage: stats.attackDamage, attackRange: stats.attackRange, criticalChancePercent: stats.passiveCriticalChancePercent, physicalVampPercent: stats.physicalVampPercent }, passiveStatus: 'supported' };
+    return {
+      passiveStats: { attackDamage: stats.attackDamage, attackRange: stats.attackRange, criticalChancePercent: stats.passiveCriticalChancePercent, physicalVampPercent: stats.physicalVampPercent },
+      passiveStatus: 'supported',
+      conditionalEffects: ['La conversión por exceso de crítico se mantiene como salida de pasiva; no entra en eficiencia de oro.'],
+    };
   }
   if (state.championId === 'champion.thresh') {
     const stats = calculateThreshSouls(checkpoint.counterValue);
-    return { passiveStats: { armor: stats.bonusArmor, abilityPower: stats.bonusAbilityPower }, passiveStatus: 'supported' };
+    return { passiveStats: { armor: stats.bonusArmor, abilityPower: stats.bonusAbilityPower }, passiveStatus: 'supported', conditionalEffects: ['Escudo y daño de Damnation: no disponible sin entradas de combate explícitas.'] };
   }
-  const bard = calculateBardChimes();
-  return { passiveStats: {}, passiveStatus: bard.availability };
+  return { passiveStats: {}, passiveStatus: 'unavailable', conditionalEffects: ['La mecánica acumulativa no tiene contrato numérico revisado.'] };
 }
 
 export function evaluateDemoPath(champion: DemoChampion, itemIds: readonly string[], items: readonly DemoItem[], passiveState?: PassiveTimelineState, goldValues: Record<string, number> = {}): DemoPath {
@@ -59,19 +80,41 @@ export function evaluateDemoPath(champion: DemoChampion, itemIds: readonly strin
   for (const [zeroIndex, itemId] of itemIds.entries()) {
     const item = items.find((candidate) => candidate.id === itemId);
     if (!item) continue;
+    const previousItemStats = sumItemStats(itemIds.slice(0, zeroIndex), items);
     const cumulativeItemStats = sumItemStats(itemIds.slice(0, zeroIndex + 1), items);
+    const marginalItemStats = subtractStatMaps(cumulativeItemStats, previousItemStats);
     cumulativeSpend += item.cost;
     const index = zeroIndex + 1;
     const level = levelAtStep(index) ?? 1;
     const standalone = comparison(calculateItemEfficiency(item, goldValues), 'Valor independiente');
-    const marginal = comparison(calculateItemEfficiency({ ...item, cost: Math.max(0, item.cost) }, goldValues), 'Valor marginal del paso');
+    const marginal = comparison(calculateItemEfficiency({ ...item, id: `marginal:${index}`, stats: marginalItemStats }, goldValues), 'Valor marginal del paso');
     const aggregate = { ...item, id: `path:${index}`, name: `Acumulado hasta ${index}`, cost: cumulativeSpend, stats: cumulativeItemStats };
     const cumulative = comparison(calculateItemEfficiency(aggregate, goldValues), 'Valor acumulado');
-    steps.push({ index, itemId, item, level, spend: item.cost, cumulativeSpend, cumulativeItemStats, cumulativeStats: calculateChampionStats(champion, level, cumulativeItemStats), ...passiveAtStep(champion, index, cumulativeItemStats, passiveState), standalone, marginal, cumulative });
+    const championInnateStats = calculateChampionInnateStats(champion, level);
+    const passive = passiveAtStep(champion, index, cumulativeItemStats, passiveState);
+    const cumulativeStats = mergeStatMaps(championInnateStats, cumulativeItemStats);
+    steps.push({
+      index,
+      itemId,
+      item,
+      level,
+      spend: item.cost,
+      cumulativeSpend,
+      championInnateStats,
+      cumulativeItemStats,
+      passiveStats: passive.passiveStats,
+      cumulativeStats,
+      totalEffectiveStats: mergeStatMaps(cumulativeStats, passive.passiveStats),
+      passiveStatus: passive.passiveStatus,
+      conditionalEffects: passive.conditionalEffects,
+      standalone,
+      marginal,
+      cumulative,
+    });
   }
   return {
     steps,
-    orderExplanation: 'El nivel aproximado depende de la posición (1/6/9/12/15; desde la sexta compra se mantiene en 15). Al reordenar se reproducen las compras y se recalculan todos los prefijos; los pasivos siguen los checkpoints explícitos de cada posición.',
+    orderExplanation: 'El nivel aproximado depende de la posición (1/6/9/12/15; desde la sexta compra se mantiene en 15). Es una aproximación lineal candidata, no una progresión observada. Al reordenar se reproducen las compras y se recalculan todos los prefijos; los pasivos siguen los checkpoints explícitos de cada posición.',
   };
 }
 
