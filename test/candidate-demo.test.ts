@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { calculateDemoStats } from '../src/DemoApp';
 import { candidateDemoDataset, classifyCompletedCandidate, decodeHtmlEntities, mapSourceCategory, normalizeChampionName } from '../src/data/demo-snapshot';
+import { candidateGoldValueCoverage, candidateGoldValueTable } from '../src/data/demo-gold-values';
 import { calculateSennaSouls, filterDemoItems } from '../src/demo-mechanics';
 import { createEmptyTimeline, purchaseItem } from '../src/domain/timeline';
 import { demoStatDisplay, formatStatEntry, formatVisibleNumber, getSaveFeedback, getStatDisplay } from '../src/demo-formatting';
@@ -17,6 +19,24 @@ const candidate = (overrides: Partial<ItemCandidate> = {}): ItemCandidate => ({
 });
 
 describe('candidate demo adapter', () => {
+  it('keeps timeline cards compact while retaining selection and reorder controls', () => {
+    const source = readFileSync(new URL('../src/DemoApp.tsx', import.meta.url), 'utf8');
+    expect(source).toContain('aria-label={`Seleccionar ${step.item.name}`}');
+    expect(source).toContain('aria-label={`Subir ${step.item.name}`}');
+    expect(source).toContain('aria-label={`Bajar ${step.item.name}`}');
+    expect(source).toContain('<small>{money(step.spend)}</small>');
+    expect(source).not.toContain('<div className="timeline-stats">');
+  });
+
+  it('retains candidate gold-value coverage without presenting it as verified', () => {
+    const coverage = candidateGoldValueCoverage(candidateDemoDataset.items);
+    expect(candidateGoldValueTable.status).toBe('candidate');
+    expect(candidateGoldValueTable.patchId).toBe('7.3');
+    expect(coverage.priced.length).toBeGreaterThan(0);
+    expect(coverage.unpriced.length).toBeGreaterThan(0);
+    expect(candidateGoldValueTable.sourceUrl).toContain('stats_7_3.yml');
+  });
+
   it('uses an explicit completed-item classification instead of empty recipes', () => {
     expect(classifyCompletedCandidate(candidate())).toBe(true);
     expect(classifyCompletedCandidate(candidate({ category: 'BASIC ITEMS' }))).toBe(false);

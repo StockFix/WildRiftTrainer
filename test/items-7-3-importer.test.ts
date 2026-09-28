@@ -37,6 +37,8 @@ describe('7.3 item candidate importer', () => {
       cost: 3000,
       category: 'PHYSICAL DAMAGE ITEMS',
       stats: { attackDamage: 40, attackSpeedPercent: 20 },
+      referenceAmountPercent: 120,
+      referenceFormula: '(40*41.67)/3000',
       buildsFrom: [],
       tags: ['physical-damage-items'],
     });

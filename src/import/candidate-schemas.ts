@@ -35,6 +35,8 @@ export const itemCandidateSchema = z.object({
   buildsFrom: z.array(z.string()),
   tags: z.array(z.string()),
   assetUrl: z.string().url().optional(),
+  referenceAmountPercent: z.number().finite().optional(),
+  referenceFormula: z.string().min(1).optional(),
   provenance: candidateProvenanceSchema,
 });
 

@@ -10,7 +10,9 @@ type RawStat = { type?: unknown; value?: unknown; passive?: unknown };
 type RawItem = {
   name?: unknown;
   cost?: unknown;
+  amount?: unknown;
   category?: unknown;
+  formula?: unknown;
   image?: unknown;
   stats?: unknown;
   builds_from?: unknown;
@@ -80,6 +82,13 @@ function normalizeStats(value: unknown): Record<string, number> {
   return stats;
 }
 
+function normalizeReferenceAmount(value: unknown): number | undefined {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value !== 'string') return undefined;
+  const parsed = Number.parseFloat(value.replace('%', '').trim());
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
 export function importItems73Candidates(rawYaml: string, metadata: Items73ImportMetadata): ItemCandidate[] {
   const parsed = parse(rawYaml) as unknown;
   if (!Array.isArray(parsed)) throw new Error('7.3 item artifact must contain a YAML list.');
@@ -111,6 +120,8 @@ export function importItems73Candidates(rawYaml: string, metadata: Items73Import
       buildsFrom: normalizeRecipeReferences(item.builds_from ?? item.buildsFrom, idsByName),
       tags: categoryTag(category),
       assetUrl: typeof item.image === 'string' ? item.image : undefined,
+      referenceAmountPercent: normalizeReferenceAmount(item.amount),
+      referenceFormula: typeof item.formula === 'string' && item.formula.trim() ? item.formula.trim() : undefined,
       provenance,
     });
   });

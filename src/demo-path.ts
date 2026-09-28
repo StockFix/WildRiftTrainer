@@ -1,6 +1,7 @@
 import type { DemoChampion, DemoItem } from './data/demo-snapshot';
 import { calculateItemEfficiency, type EfficiencyResult } from './domain/calculations';
 import { calculateBardChimes, calculateSennaSouls, calculateThreshSouls, levelAtStep, passiveCheckpointAt, validatePassiveStateSemantics, type PassiveTimelineState } from './demo-mechanics';
+import { calculateChampionStats, sumItemStats } from './demo-stats';
 
 export type EfficiencyComparison = {
   status: EfficiencyResult['status'];
@@ -14,6 +15,7 @@ export type DemoPathStep = {
   level: number;
   spend: number;
   cumulativeSpend: number;
+  cumulativeItemStats: Record<string, number>;
   cumulativeStats: Record<string, number>;
   passiveStats: Record<string, number>;
   passiveStatus: 'supported' | 'unavailable' | 'missing-input';
@@ -23,20 +25,6 @@ export type DemoPathStep = {
 };
 export type DemoPath = { steps: DemoPathStep[]; orderExplanation: string };
 
-function itemStats(itemIds: readonly string[], items: readonly DemoItem[]): Record<string, number> {
-  return itemIds.reduce<Record<string, number>>((stats, itemId) => {
-    const item = items.find((candidate) => candidate.id === itemId);
-    for (const [key, value] of Object.entries(item?.stats ?? {})) stats[key] = (stats[key] ?? 0) + value;
-    return stats;
-  }, {});
-}
-
-function championStats(champion: DemoChampion, level: number, itemTotals: Record<string, number>): Record<string, number> {
-  const stats = { ...champion.baseStats };
-  for (const [stat, growth] of Object.entries(champion.growthStats)) stats[stat] = (stats[stat] ?? 0) + growth * (level - 1);
-  for (const [stat, value] of Object.entries(itemTotals)) stats[stat] = (stats[stat] ?? 0) + value;
-  return stats;
-}
 
 function comparison(result: EfficiencyResult, label: string): EfficiencyComparison {
   return {
@@ -68,19 +56,18 @@ function passiveAtStep(champion: DemoChampion, step: number, itemTotals: Record<
 export function evaluateDemoPath(champion: DemoChampion, itemIds: readonly string[], items: readonly DemoItem[], passiveState?: PassiveTimelineState, goldValues: Record<string, number> = {}): DemoPath {
   let cumulativeSpend = 0;
   const steps: DemoPathStep[] = [];
-  const totals: Record<string, number> = {};
   for (const [zeroIndex, itemId] of itemIds.entries()) {
     const item = items.find((candidate) => candidate.id === itemId);
     if (!item) continue;
-    for (const [stat, value] of Object.entries(item.stats)) totals[stat] = (totals[stat] ?? 0) + value;
+    const cumulativeItemStats = sumItemStats(itemIds.slice(0, zeroIndex + 1), items);
     cumulativeSpend += item.cost;
     const index = zeroIndex + 1;
     const level = levelAtStep(index) ?? 1;
     const standalone = comparison(calculateItemEfficiency(item, goldValues), 'Valor independiente');
     const marginal = comparison(calculateItemEfficiency({ ...item, cost: Math.max(0, item.cost) }, goldValues), 'Valor marginal del paso');
-    const aggregate = { ...item, id: `path:${index}`, name: `Acumulado hasta ${index}`, cost: cumulativeSpend, stats: totals };
+    const aggregate = { ...item, id: `path:${index}`, name: `Acumulado hasta ${index}`, cost: cumulativeSpend, stats: cumulativeItemStats };
     const cumulative = comparison(calculateItemEfficiency(aggregate, goldValues), 'Valor acumulado');
-    steps.push({ index, itemId, item, level, spend: item.cost, cumulativeSpend, cumulativeStats: championStats(champion, level, totals), ...passiveAtStep(champion, index, totals, passiveState), standalone, marginal, cumulative });
+    steps.push({ index, itemId, item, level, spend: item.cost, cumulativeSpend, cumulativeItemStats, cumulativeStats: calculateChampionStats(champion, level, cumulativeItemStats), ...passiveAtStep(champion, index, cumulativeItemStats, passiveState), standalone, marginal, cumulative });
   }
   return {
     steps,
@@ -100,4 +87,4 @@ export function comparePathOrders(first: DemoPath, second: DemoPath): string[] {
   });
 }
 
-export { itemStats };
+export { sumItemStats as itemStats };

@@ -18,7 +18,9 @@ describe('final demo path model', () => {
   it('keeps efficiency statuses honest when the verified table is absent', () => {
     const passive = { schemaVersion: 1 as const, rulesetId: 'candidate-passives:patch-7.3:v1' as const, championId: 'champion.senna' as const, mechanicId: 'senna-absolution' as const, availability: 'supported' as const, evaluator: 'senna-absolution:v1' as const, checkpoints: [{ afterEventCount: 1, counterValue: 20 }] };
     const path = evaluateDemoPath(champion, ids.slice(0, 1), candidateDemoDataset.items, passive);
-    expect(path.steps[0]).toMatchObject({ index: 1, level: 1, passiveStatus: 'supported', spend: expect.any(Number) });
+    expect(path.steps[0]).toMatchObject({ index: 1, level: 1, passiveStatus: 'supported', spend: expect.any(Number), cumulativeItemStats: expect.any(Object), cumulativeStats: expect.any(Object) });
+    expect(Object.keys(path.steps[0].cumulativeItemStats).length).toBeGreaterThan(0);
+    expect(path.steps[0].cumulativeStats.attackDamage).toBeGreaterThan(champion.baseStats.attackDamage);
     expect(path.steps[0].standalone.status).toBe('unavailable');
     expect(path.steps[0].marginal.status).toBe('unavailable');
     expect(path.steps[0].cumulative.status).toBe('unavailable');
@@ -45,7 +47,11 @@ describe('final demo path model', () => {
     const reordered = reorderTimeline(state, 0, 2, candidateDemoDataset.items);
     expect(reordered.events.map((event) => event.itemId)).toEqual([ids[1], ids[2], ids[0]]);
     expect(reordered.inventory.map((entry) => entry.itemId).sort()).toEqual(state.inventory.map((entry) => entry.itemId).sort());
-    expect(evaluateDemoPath(champion, reordered.events.map((event) => event.itemId), candidateDemoDataset.items).steps.map((step) => step.level)).toEqual([1, 6, 9]);
+    const path = evaluateDemoPath(champion, ids, candidateDemoDataset.items);
+    expect(path.steps.map((step) => step.level)).toEqual([1, 6, 9]);
+    expect(path.steps.every((step) => Object.keys(step.cumulativeItemStats).length > 0 && Object.keys(step.cumulativeStats).length > 0)).toBe(true);
+    expect(path.steps[1].cumulativeItemStats.attackDamage).toBeGreaterThanOrEqual(path.steps[0].cumulativeItemStats.attackDamage);
+    expect(path.steps[1].cumulativeStats.attackDamage).toBeGreaterThan(path.steps[0].cumulativeStats.attackDamage);
   });
 
   it('restores explicit zero and missing checkpoints without reconstructing a final value', () => {
