@@ -15,14 +15,23 @@ export function levelAtStep(stepNumber: number): number | null {
 export type PassiveAvailability = 'supported' | 'unavailable';
 export type PassiveChampionId = string;
 export type PassiveCheckpoint = { afterEventCount: number; counterValue: number };
+export type PassiveEvaluator = 'senna-absolution:v1' | 'thresh-damnation:v1' | 'bard-chimes:unavailable:v1' | 'unsupported:v1';
 export type PassiveTimelineState = {
   schemaVersion: 1;
   rulesetId: typeof PASSIVE_RULESET_ID;
   championId: PassiveChampionId;
   mechanicId: 'senna-absolution' | 'thresh-damnation' | 'bard-chimes' | 'unknown';
   availability: PassiveAvailability;
+  evaluator: PassiveEvaluator;
   checkpoints: PassiveCheckpoint[];
 };
+
+export function passiveContractFor(championId: string): Pick<PassiveTimelineState, 'mechanicId' | 'availability' | 'evaluator'> {
+  if (championId === 'champion.senna') return { mechanicId: 'senna-absolution', availability: 'supported', evaluator: 'senna-absolution:v1' };
+  if (championId === 'champion.thresh') return { mechanicId: 'thresh-damnation', availability: 'supported', evaluator: 'thresh-damnation:v1' };
+  if (championId === 'champion.bard') return { mechanicId: 'bard-chimes', availability: 'unavailable', evaluator: 'bard-chimes:unavailable:v1' };
+  return { mechanicId: 'unknown', availability: 'unavailable', evaluator: 'unsupported:v1' };
+}
 
 export type SennaSoulStats = {
   souls: number;
@@ -110,6 +119,19 @@ export function validatePassiveCheckpoints(checkpoints: readonly PassiveCheckpoi
     }
     return valid;
   });
+}
+
+/** Passive data is usable only when every semantic field selects the same reviewed evaluator. */
+export function validatePassiveStateSemantics(state: Pick<PassiveTimelineState, 'schemaVersion' | 'rulesetId' | 'championId' | 'mechanicId' | 'availability' | 'evaluator' | 'checkpoints'>, expectedChampionId?: string): boolean {
+  const contract = passiveContractFor(state.championId);
+  return state.schemaVersion === 1
+    && state.rulesetId === PASSIVE_RULESET_ID
+    && (!expectedChampionId || state.championId === expectedChampionId)
+    && state.mechanicId === contract.mechanicId
+    && state.availability === contract.availability
+    && state.evaluator === contract.evaluator
+    && validatePassiveCheckpoints(state.checkpoints)
+    && (state.availability === 'supported' || state.checkpoints.length === 0);
 }
 
 export function passiveCheckpointAt(state: PassiveTimelineState | undefined, eventCount: number): PassiveCheckpoint | null {

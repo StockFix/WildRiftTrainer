@@ -1,6 +1,6 @@
 import type { DemoChampion, DemoItem } from './data/demo-snapshot';
 import { calculateItemEfficiency, type EfficiencyResult } from './domain/calculations';
-import { calculateBardChimes, calculateSennaSouls, calculateThreshSouls, levelAtStep, passiveCheckpointAt, type PassiveTimelineState } from './demo-mechanics';
+import { calculateBardChimes, calculateSennaSouls, calculateThreshSouls, levelAtStep, passiveCheckpointAt, validatePassiveStateSemantics, type PassiveTimelineState } from './demo-mechanics';
 
 export type EfficiencyComparison = {
   status: EfficiencyResult['status'];
@@ -49,7 +49,8 @@ function comparison(result: EfficiencyResult, label: string): EfficiencyComparis
 }
 
 function passiveAtStep(champion: DemoChampion, step: number, itemTotals: Record<string, number>, state: PassiveTimelineState | undefined): Pick<DemoPathStep, 'passiveStats' | 'passiveStatus'> {
-  if (!state || state.championId !== champion.id) return { passiveStats: {}, passiveStatus: 'missing-input' };
+  if (!state || !validatePassiveStateSemantics(state, champion.id)) return { passiveStats: {}, passiveStatus: 'unavailable' };
+  if (state.availability === 'unavailable') return { passiveStats: {}, passiveStatus: 'unavailable' };
   const checkpoint = passiveCheckpointAt(state, step);
   if (!checkpoint) return { passiveStats: {}, passiveStatus: 'missing-input' };
   if (state.championId === 'champion.senna') {
