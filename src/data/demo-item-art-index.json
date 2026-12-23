@@ -1,0 +1,1602 @@
+{
+  "sourceUrl": "https://raw.githubusercontent.com/changchiyou/wildrift-gold-efficiency/d0ed4a1d13e655c11b2a0af5d25fdff34aa9d7bc/_data/items_7_3b.yml",
+  "sourceArtifactHash": "de2e37f400b4f5db3f0232901f0a286d43604b40db3359c71c7fc6e95ce237a6",
+  "capturedAt": "2026-10-18T22:45:06Z",
+  "localOnly": true,
+  "noRuntimeFetch": true,
+  "items": {
+    "https://static.wikia.nocookie.net/leagueoflegends/images/f/f4/Guardian_Angel_item.png": {
+      "file": "./item-art/3fc09166aa187d2b06fe7775d6adcc334eea57fddc82e0db800318079ae2985e.webp",
+      "sha256": "9052a13142c29f29949b908d89f9b526f1298e1c84f7575cb5d2004acd5f44c0",
+      "bytes": 2936,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/f/f4/Guardian_Angel_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.819Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/f/f5/Runaan%27s_Hurricane_item.png": {
+      "file": "./item-art/5c2cd4f9039c2e63de5deea8aef4ef8efdaa5a28fd313e93b4ca7d4d5ce1484e.webp",
+      "sha256": "c5345d85e34b7859847d526e89645f6db2cd1acf1189becda7002a489a509e7c",
+      "bytes": 3214,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/f/f5/Runaan%27s_Hurricane_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.822Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/d/df/Bloodthirster_item_Unused.png": {
+      "file": "./item-art/2ee83b66d1b4984fe2e080dd3cfe8c43e1684b4e610847e78d4132e930962305.webp",
+      "sha256": "989537c7ce76ba599233f958d82ee01a0bc732a93bb0b3caeab122d06da33bfa",
+      "bytes": 3078,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/d/df/Bloodthirster_item_Unused.png",
+      "retrievalAt": "2026-10-19T00:09:47.825Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/11/Blade_of_the_Ruined_King_item_old2.png": {
+      "file": "./item-art/fa891bf4428a51115917eff9d0f9536160f21c2b5bf6c7e099c6353c6f33d49c.webp",
+      "sha256": "f58cac9611f278d57e071d428a44657c8b5fdadb7acd34408ddf1001b25ba69e",
+      "bytes": 3232,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/11/Blade_of_the_Ruined_King_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:47.831Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/4/41/Youmuu%27s_Ghostblade_item.png": {
+      "file": "./item-art/bfa2aa1a985e01fa8baf8ee4c81c9292de2c1173b16ba6603d7acadcfb7e281b.webp",
+      "sha256": "199774e994638fe12c6f08fd2e35194de6cb2c5610c3d80054577c598c59545e",
+      "bytes": 2804,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/4/41/Youmuu%27s_Ghostblade_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.858Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/b/b7/Duskblade_of_Draktharr_WR_item.png": {
+      "file": "./item-art/2368184b615d149709805d94b7ee1db88cc4b153a00274f0fc9dbbb47db6e9c0.webp",
+      "sha256": "7ef52fab77daf1b0f883244afaed0233f2967d1743bec65a8f6b419e665030b6",
+      "bytes": 2410,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/b/b7/Duskblade_of_Draktharr_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.865Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/15/Infinity_Edge_item.png": {
+      "file": "./item-art/8734147a365b943280644e97922a8133fadd48b154ea6ed84715740fc483f4d9.webp",
+      "sha256": "7d2622f768f9acd1feb57a4a7ea6547ebd4cfc4453daeb923ac16f4ed78eb52b",
+      "bytes": 3268,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/15/Infinity_Edge_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.866Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/c/cf/Mortal_Reminder_item.png": {
+      "file": "./item-art/6776706ecaa86478b914869351d8c62402f50a4e315a923948864a25119a2865.webp",
+      "sha256": "7b76ea4fe65f17abaf1f29e870bc311bfb9178b45c0131049187e1ce3b021d5d",
+      "bytes": 2658,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/c/cf/Mortal_Reminder_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.870Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/19/Lord_Dominik%27s_Regards_item_old2.png": {
+      "file": "./item-art/ff9ff0211187e0a92255d4644e7a9bf0c44b7a11365739153236dc87c9d89456.webp",
+      "sha256": "5588a7e7e93cd9beaec45361f270e582155634a7610906c2927a164e70342854",
+      "bytes": 2854,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/19/Lord_Dominik%27s_Regards_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:47.891Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/d/dd/Manamune_item_old2.png": {
+      "file": "./item-art/40f14d7177a17a1bb45da8ef9108d0f43f9e7f83aa8b324fe844afb96e662158.webp",
+      "sha256": "fbba329d8cb2fb453d155c797d359aeb3b02da1f10c3d04ec1bb3825dd32600a",
+      "bytes": 2266,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/d/dd/Manamune_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:47.901Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/8/87/Black_Cleaver_item.png": {
+      "file": "./item-art/ca25ab995d3e7796dcf548ecf726be96815a8ed815058c118452906c37caf308.webp",
+      "sha256": "8094e8b26d94a23a5d6e7d5d8cc59f9dee869d74a74adc05fff3d46f376baee8",
+      "bytes": 2420,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/8/87/Black_Cleaver_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.906Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/5/51/Muramana_item_old2.png": {
+      "file": "./item-art/d3d805fb28408c7c1e651ef2740a58813daf2acc60414f9cd1a9063b2e19d10b.webp",
+      "sha256": "b2fd7f0d36a9de7e444a547d38b1a8116702a7fc4a0d22d2d783e9ae9961a0cd",
+      "bytes": 3030,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/5/51/Muramana_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:47.908Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/3/3d/Trinity_Force_item.png": {
+      "file": "./item-art/3de5cdda526a2db647cb09d46b81a3c76c61c253160336412c2e4ce3c961501c.webp",
+      "sha256": "2e72c5313ae8ab935d702a6f6ac79ac6e95915bad5728b8af4aa075736075557",
+      "bytes": 2966,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/3/3d/Trinity_Force_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.923Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/14/Maw_of_Malmortius_item.png": {
+      "file": "./item-art/ce287b149f646dad64e61957d9ea5397b537fbe46106ec489efa6e2a098cc625.webp",
+      "sha256": "642830388f0eb5483cd31fd52df9021fcc9f899fdd3ffa4db3ea26619271a221",
+      "bytes": 3052,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/14/Maw_of_Malmortius_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.941Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/d/d9/Death%27s_Dance_item_old2.png": {
+      "file": "./item-art/20d1a528c6f748c61e024eac058676b63ce4ecc6072ea0285f2e75a6b3fea6eb.webp",
+      "sha256": "582e3ef24088e6b71095963bd4b7a32054bebc371a00d9b4bbb08056a37412e5",
+      "bytes": 2524,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/d/d9/Death%27s_Dance_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:47.943Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/c/ce/Phantom_Dancer_item.png": {
+      "file": "./item-art/82be05b4313b7d3f7930f055485787f9cb413a44de45c7cfd0596165bf3a04d0.webp",
+      "sha256": "f42e26bc4eeb2095cc460f9b3be1009356d04aa6c30eb70da5646ee00512fe01",
+      "bytes": 2798,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/c/ce/Phantom_Dancer_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.948Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/16/Nashor%27s_Tooth_item.png": {
+      "file": "./item-art/a7b807924f3e9e163bce57573e0c96352458fa9ed0ddfb6ae089017b5336ea56.webp",
+      "sha256": "2838200f37435c70077ef411ded3e8c588359325e07508851bdbd69104a6c715",
+      "bytes": 2582,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/16/Nashor%27s_Tooth_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.963Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/16/Wit%27s_End_item.png": {
+      "file": "./item-art/cfe0b3289fc8dd82b6e4ba0cfec33bd483ce905bd2801441249d42938e4c2f27.webp",
+      "sha256": "3bfecff380e441d02326f12cac57b65e10715f26264420f1aab46c51c7fb81b6",
+      "bytes": 2826,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/16/Wit%27s_End_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.977Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/c/cb/Serylda%27s_Grudge_item.png": {
+      "file": "./item-art/2d2173a7672dd39a467407d83a3178fdb970ee3ad64f8746a2d2f222fc7a0d94.webp",
+      "sha256": "a966692e200e41eafccbf893da198144caccca36049d17015e7eff8816aadcc1",
+      "bytes": 2852,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/c/cb/Serylda%27s_Grudge_item.png",
+      "retrievalAt": "2026-10-19T00:09:47.990Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/6/69/Edge_of_Night_item.png": {
+      "file": "./item-art/ef66cd58162ada6decfdea5b144b7acf91a165619bcd5b06f5c95a0ab9043202.webp",
+      "sha256": "66128bd952d297ffafa975881d99a79be3d7a85b638c9a1a3dc369fc86af2bcb",
+      "bytes": 2632,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/6/69/Edge_of_Night_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.013Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/3/35/Divine_Sunderer_item.png": {
+      "file": "./item-art/b9cfbac52b77c493cf21ebc7327f23ae272030be41a871028d984976a9f52f39.webp",
+      "sha256": "97ae62c6828b00985e422df82f7f55ebd015bc594e8b464f82cae05a64c1d375",
+      "bytes": 3010,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/3/35/Divine_Sunderer_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.028Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images@main/wildrift/items/essence-reaver-old.png": {
+      "file": "./item-art/ca082556e83e11b27c82f418d836c666db9a46a137d7bd3ed2ee36cb5c84284d.png",
+      "sha256": "3bfb07ed70296c4fe8a78faa80a43f0f310eb461acdeaec325eca5995531e35d",
+      "bytes": 4122,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images@main/wildrift/items/essence-reaver-old.png",
+      "retrievalAt": "2026-10-19T00:09:48.051Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/6/66/Serpent%27s_Fang_item.png": {
+      "file": "./item-art/418b840263c35758be258f69f9214cc67af65dfe73fc4899038b03d49bc982f6.webp",
+      "sha256": "7d8562d37eb8b8dd0f5deaf6f0cd58c208440be7fe134449b9dbd5482610471b",
+      "bytes": 3328,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/6/66/Serpent%27s_Fang_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.058Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Navori_Quickblades_WR_item.png/80px-Navori_Quickblades_WR_item.png?30c29": {
+      "file": "./item-art/d2c0d6e4acb12d27a98b151a477ae8ea059c433f1fded3f0f79c4083d9001563.png",
+      "sha256": "bfd82fdbf423b30087ed09634adab91c6b7d4c3dc286bc9d13beb06be2ae9874",
+      "bytes": 11757,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Navori_Quickblades_WR_item.png/80px-Navori_Quickblades_WR_item.png?30c29",
+      "retrievalAt": "2026-10-19T00:09:48.062Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/f/f8/Chempunk_Chainsword_item.png": {
+      "file": "./item-art/b204e23191ee0891e4cfc60866e747a03405f4dd0c0416e0883e8b24ddc88850.webp",
+      "sha256": "db47bd7db663a7085864dde4018d75f0b9d1576329c3dce4c9329341bfb3c504",
+      "bytes": 2984,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/f/f8/Chempunk_Chainsword_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.064Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/9/91/The_Collector_item.png": {
+      "file": "./item-art/6c2a58d43290ad55d5da758f8449eea93162bfddd85ba29644ea9e6e469fa53e.webp",
+      "sha256": "54cb1b31a4dd8bbb19e22cb0f8e44c7d374aa697bc6c04a00604db4ecaf62ed7",
+      "bytes": 3110,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/9/91/The_Collector_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.086Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/9/9b/Sterak%27s_Gage_item.png": {
+      "file": "./item-art/32b8c9a9182162ba841f1aca8ba316ad2a546b81439d6846bf1e33eb33dc7f52.webp",
+      "sha256": "e7bf7043cdeca2c487b21114caab9365e81dcb5ff13f61764fd95760ef4300b3",
+      "bytes": 3090,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/9/9b/Sterak%27s_Gage_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.098Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/2/22/Titanic_Hydra_item.png": {
+      "file": "./item-art/b5e4a9df6669026622941ed902871d78771541517e4a38729cc772467457cbec.webp",
+      "sha256": "d2faf5ec65820ff2e32a60c89e44311a7baf5a45647dc3f7b8b8bb8e569df685",
+      "bytes": 2862,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/2/22/Titanic_Hydra_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.102Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/1c/Spear_of_Shojin_item.png": {
+      "file": "./item-art/6e9075463fec1f1e5d9e3d8ba7123f720b5db4b55bb3a85b11a49ff60047f90f.webp",
+      "sha256": "7fadd3b339098d2d73d1206d17cb381287a1d8557fb4bb7f5d36ac250d9887ba",
+      "bytes": 2702,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/1c/Spear_of_Shojin_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.103Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/4/49/Terminus_item.png": {
+      "file": "./item-art/14586eb367ce5b4684d68662d0837c2c60ed0a200b878bcb2720716da7d7333e.webp",
+      "sha256": "a90ead3bc1da97641ec7a2c1ce057cfdf721b5baf69c1291c3e61f7b688b2a2e",
+      "bytes": 2798,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/4/49/Terminus_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.121Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Hullbreaker_WR_item.png/64px-Hullbreaker_WR_item.png?c0db0": {
+      "file": "./item-art/1829684e4450606184d8fb3874cafe6dcec929c6250710c2f158dc166cbf4733.png",
+      "sha256": "ae0abed5c19c87ebdea585c3e5f3e3488e501ce5c4c4a955bcaa934bc4262bd0",
+      "bytes": 9840,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Hullbreaker_WR_item.png/64px-Hullbreaker_WR_item.png?c0db0",
+      "retrievalAt": "2026-10-19T00:09:48.129Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/4/4f/Sundered_Sky_item.png": {
+      "file": "./item-art/156c256f103b882092224acc01e05a401ebc4b0d162a95dd1fed3870f85e0565.webp",
+      "sha256": "8f7ceb623fa292e288c26d918b40f1de94fce01a84503585308ec5d280c2c13e",
+      "bytes": 3070,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/4/4f/Sundered_Sky_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.137Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/c/c2/Eclipse_item.png": {
+      "file": "./item-art/bf30287f47ad02c0b86be5aae8c342e980df18053c01b4d442707d90b6d6a766.webp",
+      "sha256": "38caf3623c6f9a8bc87ea6ce51825be65f229dfdc66f9d0bfa8479fcc3f9c99c",
+      "bytes": 2502,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/c/c2/Eclipse_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.138Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/rapid-firecannon.png": {
+      "file": "./item-art/1f8d03de17cd42088fc7f7335a2f3ba2414e972e2d66811ed4c1c35320d439dc.png",
+      "sha256": "54af6e9c82b7c254fa956180a5912006fedb1690ad6e291ee878027ad5185474",
+      "bytes": 39635,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/rapid-firecannon.png",
+      "retrievalAt": "2026-10-19T00:09:48.150Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/stormrazor.png": {
+      "file": "./item-art/6733b9c498f856f504b0e3a2c73c7461873c249ec120f8eb6064997746372b04.png",
+      "sha256": "3fd958f2f2d142910739b8e3597612a42555dd8e7446078cc387b2e9de31559e",
+      "bytes": 34215,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/stormrazor.png",
+      "retrievalAt": "2026-10-19T00:09:48.165Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/fiendhunter-bolts.png": {
+      "file": "./item-art/a033f63b320f8aad135b2782b85f63acdbfb8010d2702dc715964231358ee195.png",
+      "sha256": "5d83859397491ece06a825df9e0f7906e2b127e6f7bf6577650cbfaf8db3348f",
+      "bytes": 37078,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/fiendhunter-bolts.png",
+      "retrievalAt": "2026-10-19T00:09:48.179Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/immortal-shieldbow.png": {
+      "file": "./item-art/24f029ba513e331d0df601b6e73817dfd0cc6c23e3af3f578c3b163ca35ff2ad.png",
+      "sha256": "bbaaa29bdf08310ea0ddeccfb32a0ff5fa4f2e9973727fab4c9bd5c26cc6b387",
+      "bytes": 34746,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/immortal-shieldbow.png",
+      "retrievalAt": "2026-10-19T00:09:48.182Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/statikk-shiv.png": {
+      "file": "./item-art/51292e18f32b9fb4c2a404b5dfefcca8f743f3732508b8e6f79167ae80894c81.png",
+      "sha256": "c9239ca69fc2570fcf6df5f2ad854a7ea00bbaff96aa37cbbe102ffb68f58d48",
+      "bytes": 31566,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/statikk-shiv.png",
+      "retrievalAt": "2026-10-19T00:09:48.210Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/hexoptics-c44.png": {
+      "file": "./item-art/07a04ada93161509d610a3007f96507f7afc5bf00b642d4cb4e472365f295deb.png",
+      "sha256": "a3a04157a92dc8ab429c075e62eaa345153f9bbfed931fcdbe368850eb8ca598",
+      "bytes": 33595,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/hexoptics-c44.png",
+      "retrievalAt": "2026-10-19T00:09:48.212Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/yun-tal-wildarrows.png": {
+      "file": "./item-art/a79bd2535790b379e68424f0543f76bd0b39a583dd85b7b4636e50a1fdd0d11c.png",
+      "sha256": "b568e44bd244aa91dfeed284b255a20b3cbda22920094f0f53078b487135b934",
+      "bytes": 33117,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/yun-tal-wildarrows.png",
+      "retrievalAt": "2026-10-19T00:09:48.226Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/1e/Luden%27s_Tempest_item.png": {
+      "file": "./item-art/b49aae4f59824eef881afbdc0c2e6aa84c3f10dbf74bb867d769cf13b34165cb.webp",
+      "sha256": "0022fdb26fee0afe83ce2a51e6a54e19a3e70ac193dc027383938c95110c2c6f",
+      "bytes": 3100,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/1e/Luden%27s_Tempest_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.227Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/3/37/Rabadon%27s_Deathcap_item_old2.png": {
+      "file": "./item-art/166cce6a59a28ecb4bb26a31d87c7ed29a2bb7a23d8eb8c6b1d68bf47c6845ab.webp",
+      "sha256": "3bbf2be14a77c6be9be562a154b2eb90cd6b3aa1cb24e22fb73b9ad94e8667b6",
+      "bytes": 2922,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/3/37/Rabadon%27s_Deathcap_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:48.253Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/7/7b/Morellonomicon_item.png": {
+      "file": "./item-art/d8bdb23faa68631b7036a8190b83a1f8b6aa12a02ae4ff1f4d81f15697d5b30b.webp",
+      "sha256": "703c90b7d0eefb1d6f22ef3731d16e5a58b3533ef441eadd9e1f2e92b666c837",
+      "bytes": 3204,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/7/7b/Morellonomicon_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.257Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/f/f2/Rylai%27s_Crystal_Scepter_item.png": {
+      "file": "./item-art/33891de4d0886cdb2b56f16c66f711083e0cda16e551248a19e780e342affa93.webp",
+      "sha256": "a096459435b51fc0163362d341b6851f8546281b8032a6dc0c287bbe54115d0d",
+      "bytes": 2916,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/f/f2/Rylai%27s_Crystal_Scepter_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.266Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/2/2b/Liandry%27s_Anguish_item_old.png": {
+      "file": "./item-art/690f23f21d6cae0e4df668ec50f1f2bae5304cbb58c672db5e7b607d189a2996.webp",
+      "sha256": "720a9c9b0d5816c9b1692ee761b64bdda27f2e562a9007f8dfdcdceef6723214",
+      "bytes": 3134,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/2/2b/Liandry%27s_Anguish_item_old.png",
+      "retrievalAt": "2026-10-19T00:09:48.284Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/7/76/Rod_of_Ages_WR_item.png": {
+      "file": "./item-art/a99097417a5746577f6722c220ca06b1acc174c8f0fc31ad15d689512246e915.webp",
+      "sha256": "5e23a506586dcffb025aea3ed98208b78e969ef36958fc165fada756606c1c72",
+      "bytes": 7436,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/7/76/Rod_of_Ages_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.291Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/5/53/Lich_Bane_item_old2.png": {
+      "file": "./item-art/7c7ffb29667a54797e16b64d13b77250bd36659aa406f4e1dad86046697eecfa.webp",
+      "sha256": "717b4992015d6f8fd9041adca31026dfcf495fcd2032d3b335e7d73f9eca487f",
+      "bytes": 3126,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/5/53/Lich_Bane_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:48.296Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/4/47/Archangel%27s_Staff_item.png": {
+      "file": "./item-art/c0366f5ab3eba7a77f08140548d954d0f89ad08108d9dc6191a75adfce93c830.webp",
+      "sha256": "51e21423a95d46829687dcf70a73f2ece5719ab78aec7a7d8b2910a8efef17d1",
+      "bytes": 2436,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/4/47/Archangel%27s_Staff_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.302Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/b/b9/Seraph%27s_Embrace_item.png": {
+      "file": "./item-art/fa466b2b2a214aaa932b5e6c1ce6f8587b640f2d036f10593743fcfed2158591.webp",
+      "sha256": "3a9cc29307e5d76ab1af359f2e2339fe41607bce426bc6d845b1379c99663dcf",
+      "bytes": 3062,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/b/b9/Seraph%27s_Embrace_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.324Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/4/47/Harmonic_Echo_WR_item.png": {
+      "file": "./item-art/e01e7567f24666edb32307d0bccba0a2bb8e77be27e41859917e8a7837b0dc01.webp",
+      "sha256": "33aa03f901e562ddaa7946d65aedc7c5d1a9a80a90fd4b408a58070e6cae19e1",
+      "bytes": 7704,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/4/47/Harmonic_Echo_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.334Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/4/47/Ardent_Censer_item.png": {
+      "file": "./item-art/86b22e5c3ab493427399d7e685cde3404337ed4e29fd92905e5120aa1ef666eb.webp",
+      "sha256": "22f75e84195f9e2abdc2247932b658584a3d9b556bea4df45f66181dbb82d5b8",
+      "bytes": 2850,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/4/47/Ardent_Censer_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.333Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/b/bf/Infinity_Orb_WR_item.png": {
+      "file": "./item-art/7dc172d39801038e44929ae46db9a103ee3ed7073d03d3d665f40cd1b6332b5d.webp",
+      "sha256": "3b2723686d610730a96c79ad6ffa93a78bc27f461061a1e61c6f4f1e13f44081",
+      "bytes": 8690,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/b/bf/Infinity_Orb_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.336Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/b/bf/Staff_of_Flowing_Water_item.png": {
+      "file": "./item-art/3c285ca409a7cee3e35e662dba9cde54a1d6d7238e05b5a0df8f42a26ea29489.webp",
+      "sha256": "f7320297562a8e0da7078e0a866a7931d622d91ba24108eb2eca452e10e85efa",
+      "bytes": 2814,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/b/bf/Staff_of_Flowing_Water_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.360Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/e/ec/Oceanid%27s_Trident_WR_item.png": {
+      "file": "./item-art/0079633ff70156f161f54895a209981f32d45b673185637a13163771a87f901f.webp",
+      "sha256": "2cb35036014d27cab61cf2e0a40554bee885633b8d01079163544ee46c04a680",
+      "bytes": 7400,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/e/ec/Oceanid%27s_Trident_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.368Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/e/e0/Imperial_Mandate_WR_item.png": {
+      "file": "./item-art/f2f7ca999607f3b572c715c06656c916d458323666ef8ddb9d999d6ac5a5e706.webp",
+      "sha256": "d3dd6869299c39aa38ab2a6624cd9e0c3287fc1f3992c2ccfea46250da13d961",
+      "bytes": 7818,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/e/e0/Imperial_Mandate_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.373Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/7/73/Cosmic_Drive_item.png": {
+      "file": "./item-art/11af6e345bef989dcf6ece3de66e08181771b8b0440c298c3611acba03524946.webp",
+      "sha256": "959370a08ae7dd2d5260eeb3dacc1838dbd20a7b38de6de3cafaf67c135bce47",
+      "bytes": 2628,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/7/73/Cosmic_Drive_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.377Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Malignance_item.png?21ed2": {
+      "file": "./item-art/526a8f8ead965f48814614eea0c560d5c9cdbd69cd6ce8ed97e413219e7a2440.png",
+      "sha256": "da812a7400e2efc38bdadb46b6b59826dcde3ce7ecc744762603eff4224c98b1",
+      "bytes": 4375,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Malignance_item.png?21ed2",
+      "retrievalAt": "2026-10-19T00:09:48.398Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/f/f8/Riftmaker_WR_item.png": {
+      "file": "./item-art/6e65d78cda47377b933632b74d20b24dfe4056ae32efe6b2883ceb2c5f4671b5.webp",
+      "sha256": "a3f86847586d7cdd13c971acf4adfe5dea842bdee8cd54465cb67033066dba16",
+      "bytes": 8812,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/f/f8/Riftmaker_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.402Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/3/3b/Horizon_Focus_item.png": {
+      "file": "./item-art/b3b5f3098dcb96eb21bd05254bd418e51a222382526e4abceb9fc0ba09fc47b6.webp",
+      "sha256": "11d07598a5801d968e8aecbea8acdc47f049be203a3b989d0222ae939d9d1ad7",
+      "bytes": 3236,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/3/3b/Horizon_Focus_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.403Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/6/64/Guinsoo%27s_Rageblade_item_HD.png": {
+      "file": "./item-art/8015bb9714f0086c62ea5dd8e29dd7dd71abb6bf35a9ecf681de43276b490701.webp",
+      "sha256": "84eecbfd767b33acff67273b6018656c02d24a3125a87548036ca1b5aefc08a7",
+      "bytes": 47524,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/6/64/Guinsoo%27s_Rageblade_item_HD.png",
+      "retrievalAt": "2026-10-19T00:09:48.425Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Thornmail_WR_item.png/80px-Thornmail_WR_item.png?b771e": {
+      "file": "./item-art/a199c0660c756cb81c5b9896338f6c199e43d9a45d91b0eb5846432701479d35.png",
+      "sha256": "9a02fc85e501c377bbcdc4f332caee23c5c5bdd114eaf51f0c716d0864ecd76b",
+      "bytes": 14877,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Thornmail_WR_item.png/80px-Thornmail_WR_item.png?b771e",
+      "retrievalAt": "2026-10-19T00:09:48.434Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/0/0f/Sunfire_Aegis_item.png": {
+      "file": "./item-art/753ded9bc928ba7e2d4f2095980c3697b49093f226523f86a448e5659cda2f9b.webp",
+      "sha256": "bf7cc59eaeab7eba2eb0faa2a1e471669096e1b7fb58ba5029b2485591ff1644",
+      "bytes": 2916,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/0/0f/Sunfire_Aegis_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.439Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/0/08/Randuin%27s_Omen_item.png": {
+      "file": "./item-art/3deba093270551d9d62713285752a2d759b2781ec1510409f16dc402223c3b12.webp",
+      "sha256": "b9acf1d943ba44ff140de7ec9505ebc7712ec7617328c8cf80c636ca369b8718",
+      "bytes": 3250,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/0/08/Randuin%27s_Omen_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.447Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/9/9f/Warmog%27s_Armor_item.png": {
+      "file": "./item-art/207d39e70281341245f17ea890bc4d033d744d9848441c6d1019436cbde3445e.webp",
+      "sha256": "374418974f4d2b8928c88114b5fedd082bd46551f661d4984f1ffd86b1623054",
+      "bytes": 3394,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/9/9f/Warmog%27s_Armor_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.466Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Zeke%27s_Convergence_item.png": {
+      "file": "./item-art/fc911435b40cca8dce8bb236a9b7a211a73360805d287ab9c21fd99efce22dc2.png",
+      "sha256": "1be73e1d0db3df0acbb90d52a536e890a430fe2a047f8c5cd79774a92ca3904d",
+      "bytes": 4858,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Zeke%27s_Convergence_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.477Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/8/8e/Frostfire_Gauntlet_item_old.png": {
+      "file": "./item-art/79bf37635bd2f74f012f37b7f0f5f31355db80a45aa5be53b6fce47719b47979.webp",
+      "sha256": "a8cf9decf17ffe8f651663ed2c3c862fcc0d614f8fd5ee937e09788bd6b52cae",
+      "bytes": 3170,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/8/8e/Frostfire_Gauntlet_item_old.png",
+      "retrievalAt": "2026-10-19T00:09:48.480Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/1/1e/Dead_Man%27s_Plate_item_old2.png": {
+      "file": "./item-art/12aabb91c5db7a8b3627a90be1ae430257eda098abe02365b129006e632d484d.webp",
+      "sha256": "afaf7f38255bc7c18173df3136bb29b3408086f497ac9425a6694145dcc7e3d0",
+      "bytes": 2718,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/1/1e/Dead_Man%27s_Plate_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:48.484Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Fimbulwinter_WR_item.png/80px-Fimbulwinter_WR_item.png?ff71d": {
+      "file": "./item-art/799b5a475a7067774c0e110b7e866d922f31a89158d0b12cb8e61e3bde4f2aa0.png",
+      "sha256": "670e865c8fda6e9523445f644748eef1f483da15a7d0f171d1909b7a63de91e9",
+      "bytes": 13842,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Fimbulwinter_WR_item.png/80px-Fimbulwinter_WR_item.png?ff71d",
+      "retrievalAt": "2026-10-19T00:09:48.497Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Winter%27s_Approach_item.png": {
+      "file": "./item-art/cdfe920e5cc4bbd89ff2b31600ce87b9e3aa8aedf0deca35c2fd9ecd86e00b6b.png",
+      "sha256": "673b515b0ca420186992e656f700b838c5551f41caa5a7a412e860c6efcb4245",
+      "bytes": 5278,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Winter%27s_Approach_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.498Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Force_of_Nature_item.png": {
+      "file": "./item-art/b4de8a1e3c20bf3a0010b9b1e9c169f83968c4487399ed77a8d4d696c839e2f8.png",
+      "sha256": "d9ca20518b23017d01714f680ec5702e92805b59cdc3b4f75de4ee1dda0d9ce5",
+      "bytes": 4656,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Force_of_Nature_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.507Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Frozen_Heart_item.png": {
+      "file": "./item-art/18d37484d943866b2cb39aaa85a16983ebd89cc30d8e763319aa8c6acb0f0925.png",
+      "sha256": "a8cdbcc34142c109e4aec418047e00f14c5da19ecfa2fdf4960cbe33024995a0",
+      "bytes": 4753,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Frozen_Heart_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.511Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Dawnshroud_WR_item.png/80px-Dawnshroud_WR_item.png?0cdd7": {
+      "file": "./item-art/d72ea4d75427fd773a60654cec710d8d1d1a6324399cdb9531f031d60cca1fca.png",
+      "sha256": "13a347035f5b6185f44ef432662b1e9feedd0be3844e6b3a643347a915d76e39",
+      "bytes": 13709,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Dawnshroud_WR_item.png/80px-Dawnshroud_WR_item.png?0cdd7",
+      "retrievalAt": "2026-10-19T00:09:48.520Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Amaranth%27s_Twinguard_WR_item.png/80px-Amaranth%27s_Twinguard_WR_item.png?b04b8": {
+      "file": "./item-art/99a23f80f90e9b3ce4abb68b33226adbdc86c8b907e429288ed9ff935a546496.png",
+      "sha256": "3f085a85712e69404499469991a28514fc112f2c5168967fe64b1689e20e285b",
+      "bytes": 17172,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Amaranth%27s_Twinguard_WR_item.png/80px-Amaranth%27s_Twinguard_WR_item.png?b04b8",
+      "retrievalAt": "2026-10-19T00:09:48.522Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Heartsteel_item.png": {
+      "file": "./item-art/bd125410d0232d3aca05e2c37b0d675bbfee3baf0b239df8462a4ab6e82cc3c1.png",
+      "sha256": "a9fd9498dc691f2defe3376fa576ce455b08ad316015e624fa7e9266f95df2d6",
+      "bytes": 5189,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Heartsteel_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.537Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Redemption_WR_item.png/64px-Redemption_WR_item.png?1d330": {
+      "file": "./item-art/f91514dd6aaef31584fb934aa7caf80a86ef7aafced445e8d145fc73ee6701e5.png",
+      "sha256": "c23bb7d2a7eb024b2bef84cb03cdef6a679e30a8077880516958e382aa1e05fc",
+      "bytes": 9453,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Redemption_WR_item.png/64px-Redemption_WR_item.png?1d330",
+      "retrievalAt": "2026-10-19T00:09:48.544Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Mantle_of_the_Twelfth_Hour_WR_item.png/80px-Mantle_of_the_Twelfth_Hour_WR_item.png?23017": {
+      "file": "./item-art/f915d9d82b3f1ef363368d648ebdf65c031d689e797a31a1436fe6cb85c6dad7.png",
+      "sha256": "1a2f2e3f3d8bddd6bf6a60e5003382c8683432e6e51f2ecd59d748fd20157f61",
+      "bytes": 13954,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Mantle_of_the_Twelfth_Hour_WR_item.png/80px-Mantle_of_the_Twelfth_Hour_WR_item.png?23017",
+      "retrievalAt": "2026-10-19T00:09:48.548Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/whispering-circlet.png": {
+      "file": "./item-art/4c0619ca7514adb89ea6007fba91cd2adf687c433178fad019d5010334833892.png",
+      "sha256": "94a59ae040f15c8d8a327848339cd12582bcc3055cf2c157a1e89bbcebed574b",
+      "bytes": 31518,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/whispering-circlet.png",
+      "retrievalAt": "2026-10-19T00:09:48.569Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Radiant_Virtue_item.png?e0b64": {
+      "file": "./item-art/cc7929568e87e97832d4a4999aef16e67c1ad953b5b98fe0acf2ba6995ba31ad.png",
+      "sha256": "aa83e346366f4aea809ebcae455c7357a5b76ec9fcfaa13bde689ddad63931ad",
+      "bytes": 4669,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Radiant_Virtue_item.png?e0b64",
+      "retrievalAt": "2026-10-19T00:09:48.570Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/diadem-of-songs.png": {
+      "file": "./item-art/2064f4a01375db25c7ae551021574e1a648e35dbfd4aaaf3c3f4060df9efb4e4.png",
+      "sha256": "c1029c4a8c4b8d80a57abb4fc1432a3e46f5c8e7a9bc1d530db5802388816002",
+      "bytes": 35526,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/diadem-of-songs.png",
+      "retrievalAt": "2026-10-19T00:09:48.581Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/echoes-of-helia.png": {
+      "file": "./item-art/0b7462830a5c2a70013da921a5ea3db43eeccad2259797cd8908e4900f687c16.png",
+      "sha256": "32cb875a23305fcd66d538d1705099890a5349238142b8762786f3ecdd758d80",
+      "bytes": 33933,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/echoes-of-helia.png",
+      "retrievalAt": "2026-10-19T00:09:48.588Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Gluttonous_Greaves_WR_item.png/80px-Gluttonous_Greaves_WR_item.png?66408": {
+      "file": "./item-art/8890bf7e834f6499ec9d10e81c94d2a38065a899c3c24f73845696e4315a78bd.png",
+      "sha256": "7508c0f71c28723d3e9c98fc9bc978ba14c6550377bc09c603aaadd96f8361cc",
+      "bytes": 13115,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Gluttonous_Greaves_WR_item.png/80px-Gluttonous_Greaves_WR_item.png?66408",
+      "retrievalAt": "2026-10-19T00:09:48.597Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Berserker%27s_Greaves_item.png": {
+      "file": "./item-art/41a760e8a15e11444de2cd07f7812e95f0c50122a7dcc231b341d74cbbf57486.png",
+      "sha256": "1bcdd1b984976c2ed37b462d59ec698aeb84c9e5ef157eb705b0b403b37857e7",
+      "bytes": 4362,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Berserker%27s_Greaves_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.597Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Mercury%27s_Treads_item.png": {
+      "file": "./item-art/12749cb0caea9a7bfce94dba2938227b4d8f1d2892924560c0783c188969aa04.png",
+      "sha256": "e805fe37ca3efa6f7b2c0f690c232eb71959f4b57bab37d56cd9d41d1fa1bbf8",
+      "bytes": 4672,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Mercury%27s_Treads_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.604Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Plated_Steelcaps_WR_item.png": {
+      "file": "./item-art/206278d2dc1291603a1fba2ce790e9b90e95c9bcff3b30eb3146e4610b5b6c85.png",
+      "sha256": "dc5306b57d48cbeec03944350130e7754971db828f114633b9ca1e292af3bdd1",
+      "bytes": 21906,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Plated_Steelcaps_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.611Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Ionian_Boots_of_Lucidity_item.png": {
+      "file": "./item-art/36605b32ffb31d4fa50ac8a521b691794d62f1a688ee8ed28bce26aa145999a9.png",
+      "sha256": "8875f4591ee813105aa664af6129814f801170055a15948b1e153f8f79c93eb7",
+      "bytes": 4477,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Ionian_Boots_of_Lucidity_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.635Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Boots_of_Mana_WR_item.png/80px-Boots_of_Mana_WR_item.png?b7311": {
+      "file": "./item-art/174430437b5ea5767b074e127c0557c8ca7681fca5892741b22e8c2d599321ff.png",
+      "sha256": "768fcd8b4ed35165597cccf1ea60809ef8f464b7e06dd337811f527c57f919e3",
+      "bytes": 12679,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Boots_of_Mana_WR_item.png/80px-Boots_of_Mana_WR_item.png?b7311",
+      "retrievalAt": "2026-10-19T00:09:48.636Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Boots_of_Dynamism_WR_item.png/80px-Boots_of_Dynamism_WR_item.png?80d18": {
+      "file": "./item-art/088861e340e20b56ffd89b533f5299ecb5c2577c7b1871af5be13adb40be35e0.png",
+      "sha256": "5624d2e932370cad984b1453315504fb7ab9bd53da7dbc10ba868abdea1fcf93",
+      "bytes": 12891,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Boots_of_Dynamism_WR_item.png/80px-Boots_of_Dynamism_WR_item.png?80d18",
+      "retrievalAt": "2026-10-19T00:09:48.637Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Spectral_Sickle_item.png": {
+      "file": "./item-art/0d664cc37568be7159107cc57472968df9eaef14c84ac3cbe66049acc6ddc0db.png",
+      "sha256": "75f52e5f0e285bdfaa7b58bd3f95466b843220790d121daca429e6df047d8f8e",
+      "bytes": 2258,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Spectral_Sickle_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.645Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Relic_Shield_item.png": {
+      "file": "./item-art/6acadfe7f9c8020cd0359654059ee83fc3395606b86c27db37200de330b1d3ce.png",
+      "sha256": "cbcbf31c62a2f3f0aaea77f2f951f215adcee550b25d2bea8e038c7e602c64a0",
+      "bytes": 3443,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Relic_Shield_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.660Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Black_Mist_Scythe_item.png": {
+      "file": "./item-art/715161bfa717a58f255a60ff25b83277ada455c8a12acb8c6cbf73d118c16eb5.png",
+      "sha256": "a59cbb5eba8daba2b772cfa8de9c5e68f8efc97feb69ff7fda9385436188d3eb",
+      "bytes": 4563,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Black_Mist_Scythe_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.662Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Bulwark_of_the_Mountain_item.png": {
+      "file": "./item-art/828880abeedf904a7b9de9a7b02b398618bef4c00ade09c8b5cf713603290a52.png",
+      "sha256": "d7d4abbd9829a3ac373a69ca2a1362ea50cb3eb07e7b621e5dbbf45d779a3712",
+      "bytes": 4780,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Bulwark_of_the_Mountain_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.663Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Vampiric_Scepter_WR_item.png/80px-Vampiric_Scepter_WR_item.png?f69f8": {
+      "file": "./item-art/01dec4a9581a10bde3e2e8aa3250194a9c361dcdec33d7279268f430a6d53caa.png",
+      "sha256": "4ef99dc0c654974522eb250b19b46832c5dbac4c43fef3b3b26ba58eda3d5e57",
+      "bytes": 10953,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Vampiric_Scepter_WR_item.png/80px-Vampiric_Scepter_WR_item.png?f69f8",
+      "retrievalAt": "2026-10-19T00:09:48.666Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Serrated_Dirk_item.png": {
+      "file": "./item-art/c49d21c41ff0825c8bb029e192d160e4ad1113e1fb77924e06f6a42289806ae2.png",
+      "sha256": "fa55c8247fd64865b19686036d1e42b8edb288daebf4b1bed571aefeafa24c60",
+      "bytes": 3755,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Serrated_Dirk_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.681Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Kircheis_Shard_item_old2.png": {
+      "file": "./item-art/cfca4c9f3dcb2788fc7ff3697ea9e680441eba8b3147fd4f576faa07d800f0f9.png",
+      "sha256": "aaecf1f7ad32deff755486b30061136d0e0a466ec6532663db51af38d4fa72d0",
+      "bytes": 4497,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Kircheis_Shard_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:48.682Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Recurve_Bow_item_old2.png": {
+      "file": "./item-art/802bc20bd33ec7f80bf154d8db536d8e15d3aef72a836355cbb2183f51792264.png",
+      "sha256": "3f8b5fb596fe39dd9a9f8c24fe21523574350a0fcd96be68dbfb97ba2cf40334",
+      "bytes": 4030,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Recurve_Bow_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:48.687Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Zeal_item.png": {
+      "file": "./item-art/a47153bc43d57500726f7be843e959e10bdb7e97c3adc39078339b67cc27c353.png",
+      "sha256": "e95e3e5557479b21e92d04b29405d8d458d622e537a1a656c5e2f8f4072e75fd",
+      "bytes": 4064,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Zeal_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.688Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Executioner%27s_Calling_item.png": {
+      "file": "./item-art/83c34d3796601d4ea0a23203e35f98e1c120fd1bcf3a57d53535229436cddf79.png",
+      "sha256": "50f26f55a7f86859558a7ff39d5c1856e9bb19a524135eafe34404a6862bf355",
+      "bytes": 4373,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Executioner%27s_Calling_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.708Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Last_Whisper_item_old4.png": {
+      "file": "./item-art/c46cdaa8061e6e19b4d6f77991496db328e05d45878ee383f5cc1f6a261a3da7.png",
+      "sha256": "7eb0fab18316b70fdb4518ccea27446210e1e51736d8f04c5d20b37fd6daf82d",
+      "bytes": 3818,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Last_Whisper_item_old4.png",
+      "retrievalAt": "2026-10-19T00:09:48.709Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/B._F._Sword_WR_item.png/80px-B._F._Sword_WR_item.png?c649c": {
+      "file": "./item-art/4c69abbe4852cfcef1fdebeff5cdea9ba7910bfe59cd28c1c266c136636da5c7.png",
+      "sha256": "d1e42645da8b92583477bf7536dbfae08f4a835d0156e803bba2ceb950defee1",
+      "bytes": 14160,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/B._F._Sword_WR_item.png/80px-B._F._Sword_WR_item.png?c649c",
+      "retrievalAt": "2026-10-19T00:09:48.711Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Phage_item.png": {
+      "file": "./item-art/7387919c2790b2e4244cf7db022bcc84f4abf43131b8365fcc4a7c4289c4bc34.png",
+      "sha256": "07ef8681755f711a9bebe9b483af6b311e7e434160e46b84a09918c794346d17",
+      "bytes": 4803,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Phage_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.730Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Caulfield%27s_Warhammer_item.png": {
+      "file": "./item-art/9497d27413e680295fe3c717526a68c8707633466b93a4187c2816691ce0a6dc.png",
+      "sha256": "c79f9c76f5b7a8d679137a9379e0f36308d57d1dc7158ac2a5a4bf5a05f04ff8",
+      "bytes": 4503,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Caulfield%27s_Warhammer_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.731Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/pickaxe.png": {
+      "file": "./item-art/9a03d5bb0bfbb9795d5782837c2897e5979d3670c2c66bdbce228bb5f6c26ec6.png",
+      "sha256": "f58ef3d1ec2d85965d50f55ed66832ed19a9625914a880c7869b8705245ed03f",
+      "bytes": 22226,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/pickaxe.png",
+      "retrievalAt": "2026-10-19T00:09:48.735Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/hearthbound-axe.png": {
+      "file": "./item-art/65ed41f367b2c6429524a8a34690cecf8abb87d40a835bdf9b7358e4054145cb.png",
+      "sha256": "44d31febeb1292d746da1986f9a6d3fdb87b0ee5382d9fbe1ad50f5de1960fba",
+      "bytes": 35320,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/hearthbound-axe.png",
+      "retrievalAt": "2026-10-19T00:09:48.754Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Tear_of_the_Goddess_item.png": {
+      "file": "./item-art/0434020331b4b58ef43651b0b7b5a80d50f8f3811e2d883d5481e972c3ce5e37.png",
+      "sha256": "3b65d35f2c2c91ff5dc82995d78efd721bba1248ab68be55858e6384ea30acbf",
+      "bytes": 3538,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Tear_of_the_Goddess_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.755Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Aether_Wisp_item.png": {
+      "file": "./item-art/fa1a2cfe9ac3a5658d027369afa1dadd6bb37c056704cb0076893819f17e5aa0.png",
+      "sha256": "3b03e4203a727caa336e07e26be6d4c43fb59c9175eb4d9a8c7488751d807d64",
+      "bytes": 4205,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Aether_Wisp_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.756Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Jaurim%27s_Fist_WR_item.png/80px-Jaurim%27s_Fist_WR_item.png?528bf": {
+      "file": "./item-art/3d04d2260b9d710a540b99ce655cf2ab62d9fcbfac5e0e2e9c49697f634df3de.png",
+      "sha256": "5782fbc2c22ae0055d071f6f1c090399534cc148cb8bbd22cb4434dfd2b7a6cb",
+      "bytes": 11956,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Jaurim%27s_Fist_WR_item.png/80px-Jaurim%27s_Fist_WR_item.png?528bf",
+      "retrievalAt": "2026-10-19T00:09:48.761Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Fiendish_Codex_item.png": {
+      "file": "./item-art/b31a63837b752148faecf3c8afd50a2fe6fa1e43c041cd92bdcd26526e162209.png",
+      "sha256": "8bacf29a5e9e37008277f3f65694d2596ee602634a261d4e96aa03f599353082",
+      "bytes": 4502,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Fiendish_Codex_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.779Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Needlessly_Large_Rod_item_old2.png": {
+      "file": "./item-art/db2392ae64f41b9df453948749fcc50adb268e2354758a41d01da51dfd16c3fb.png",
+      "sha256": "0dcbaafb7f7dfd132d69f870e907dd5fa81027c0c1f01658c10216f8989e6f61",
+      "bytes": 3971,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Needlessly_Large_Rod_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:48.780Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Lost_Chapter_item.png": {
+      "file": "./item-art/2ff30d2c7b81ffea3754aaa35bbe4adadbf4ed02e03b7ca9f035ddce44e2cf82.png",
+      "sha256": "faeebdfa587241703b90cdf9d032e643758965f9b5f96ebb6a9273fc97cc6f37",
+      "bytes": 9117,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Lost_Chapter_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.782Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Blasting_Wand_item.png": {
+      "file": "./item-art/e0b92989e2af74eb7b6ea132ada35872ba7becff1ce3439ae19cf2d85d603f04.png",
+      "sha256": "c9b98b1bc12cfa5f3e8128a9c5ba8b1144f1e7a21ed5e4a6cfd1d779263cd29a",
+      "bytes": 3210,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Blasting_Wand_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.791Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Haunting_Guise_WR_item.png/80px-Haunting_Guise_WR_item.png?20f7b": {
+      "file": "./item-art/d2935341fa501c79e7502310c248f466d732fecd03254fc8923d6100b7c2fbbe.png",
+      "sha256": "66d00947998eb97122dbf4f557a467b90e85c4a838d8de8e1a652a983a8a5099",
+      "bytes": 13988,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Haunting_Guise_WR_item.png/80px-Haunting_Guise_WR_item.png?20f7b",
+      "retrievalAt": "2026-10-19T00:09:48.809Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Sheen_item.png": {
+      "file": "./item-art/621a116912214c6dbb1713be69f2ef147c18001488b3d1126cf6847c3294cfb9.png",
+      "sha256": "a374d7cdc78bd01496e6574a24adac704ddc54122e31afa02fe8eabe5cd0703c",
+      "bytes": 4587,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Sheen_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.810Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Oblivion_Orb_item.png": {
+      "file": "./item-art/5c3ea6a6ef60165ecb7115d3bbb15a54291d2772ba0f5400e4736558a6747138.png",
+      "sha256": "0323d3e27a57bf60a0ed4c6e68ffbbe9da8f69fc54dcf38b683d014184c627e3",
+      "bytes": 4466,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Oblivion_Orb_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.813Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Bami%27s_Cinder_item.png": {
+      "file": "./item-art/e785db60a3a41c07e4eede9731fdc856baf23aad35b7be6fa6736bd74359e76a.png",
+      "sha256": "65535834e73c423f8e3155c5c0b28ebe86c7828f68fe31a1f88cfe34e47e62d6",
+      "bytes": 4535,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Bami%27s_Cinder_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.814Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Kindlegem_item.png": {
+      "file": "./item-art/7bcc31e00c1e0e3754076e7c49d0eab75ad07ac34d026774c05be31a98aee0f5.png",
+      "sha256": "5af576851b2db7f00f08503530e3a333933e08110d368caeb0a82c821d4e2284",
+      "bytes": 4514,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Kindlegem_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.832Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Spectre%27s_Cowl_item.png": {
+      "file": "./item-art/8c99ae5933e3cc3296d3db995046a8c86884a84f78a6d860007dab50650aef86.png",
+      "sha256": "9fff317c2fdc8a155b8510929e25b5c6d97b0169eabcf7e618fb2f1ebb8f9019",
+      "bytes": 4418,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Spectre%27s_Cowl_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.835Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Warden%27s_Mail_item.png": {
+      "file": "./item-art/19af665f1b360914ebf40f9806b0f8db6f5bc7f0f4ee3aa082dcb6795ae0dfd2.png",
+      "sha256": "c852cb6087e46750c2b7b298ab28d6f618635fae109353341603e8824526ea80",
+      "bytes": 4398,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Warden%27s_Mail_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.842Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Giant%27s_Belt_item.png": {
+      "file": "./item-art/91c41b84510eb8cd0266c40cb1c71fd394dfa74d84137823533e711b80bd8374.png",
+      "sha256": "236cfbc8e080699c00077d868c81087091241873aa005546b78011d9a78eabae",
+      "bytes": 4268,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Giant%27s_Belt_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.843Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Catalyst_of_Aeons_WR_item.png/80px-Catalyst_of_Aeons_WR_item.png?1f6ba": {
+      "file": "./item-art/041e7a1a4d489b22db903101a02d078dffc281482fc1b0ba78ec9885b9288bb8.png",
+      "sha256": "82bc23b4ec64611acfda1200aa0abc1befa8c393bc78229c9191846ce4394871",
+      "bytes": 12432,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Catalyst_of_Aeons_WR_item.png/80px-Catalyst_of_Aeons_WR_item.png?1f6ba",
+      "retrievalAt": "2026-10-19T00:09:48.856Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Chain_Vest_item.png": {
+      "file": "./item-art/c971196cb01de7b1f87be2dd41066e05665b3efe60ae3f19c34fbb1ce50f59c3.png",
+      "sha256": "67fd69435ea0329d88d170b45703a154ce873c608d562584916d160d651d9007",
+      "bytes": 4338,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Chain_Vest_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.857Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Hexdrinker_item.png": {
+      "file": "./item-art/3ea6c90502eabad93e5113b293354fc30269f36232fb7e03ea0ad18585061743.png",
+      "sha256": "24c4c64e92cfa8c0fc706e3a2f59f3a78e41a7c6d765026aa25e334f8530b787",
+      "bytes": 3791,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Hexdrinker_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.864Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Bramble_Vest_item_old2.png": {
+      "file": "./item-art/17ca079eddfd6557657376bd035730ceac4be943d8c07fdb4afe2877843de0df.png",
+      "sha256": "85ca29d6d7d50804c6acca5c2fc56d4d6e9daa05a353bf91f0d87590ed1a03c5",
+      "bytes": 4858,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Bramble_Vest_item_old2.png",
+      "retrievalAt": "2026-10-19T00:09:48.865Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Negatron_Cloak_item.png": {
+      "file": "./item-art/3654d96dc5fd89118688eef08e30e9dfffd63322671bcbdedc348e42ffef7efb.png",
+      "sha256": "2aceb82355ea579a7638770d7a42cf74d649321f6226983c4498c0a56fcbbe1a",
+      "bytes": 4303,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Negatron_Cloak_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.876Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Glacial_Buckler_item.png": {
+      "file": "./item-art/7edef463b722c11be3041e77c096070883ad0f69da468c957ebb014730274482.png",
+      "sha256": "2376661329b57fe1026b1659d51fa36b6ea8127855735aa461e82534ccc2d1a3",
+      "bytes": 4186,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Glacial_Buckler_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.884Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Winged_Moonplate_item.png": {
+      "file": "./item-art/7b01c045abba33d94d028a2ae66a74dd890081d534421bc5f45c8d7918b642b2.png",
+      "sha256": "7fa82d42e67a04902e1ef54c3829c0b3d937a61c19471844fbdd4e44d0f17f5f",
+      "bytes": 4597,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Winged_Moonplate_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.885Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Seeker%27s_Armguard_item.png": {
+      "file": "./item-art/63ca9066457f8caca4884fcdbfc5ed748226ca9c4f9c5684851959940da714bd.png",
+      "sha256": "15101573d01a86029a0ac073ddfdc0ef2598319bbd63f442c2aedba0657c9749",
+      "bytes": 4508,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Seeker%27s_Armguard_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.885Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Noonquiver_item.png": {
+      "file": "./item-art/ca0e31c14394ba4fece7bdab5258b71bb440d431bf2debecacde0f6f5f462fa9.png",
+      "sha256": "ebc466abc107956a3cdf62a6c859f3f69502202b7839049c5fb890fd50921404",
+      "bytes": 4781,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Noonquiver_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.893Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Hextech_Alternator_item.png?ab00d": {
+      "file": "./item-art/a6084d264ec9961ce0fd8ea998df2dcc9db91cf29546beadb4d8911b9ed03a8f.png",
+      "sha256": "ccb45decc9327b4b56fa071251ec25744ec9c1304fbd537d67a58d8b31ecdbab",
+      "bytes": 4294,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Hextech_Alternator_item.png?ab00d",
+      "retrievalAt": "2026-10-19T00:09:48.904Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Mejai%27s_Soulstealer_item.png?4abeb": {
+      "file": "./item-art/1326a18b7feed63cf9b933b07a23dead9ba3b679c2c268910acb7f62563a8a6b.png",
+      "sha256": "6f4b49004cde48ea4c445ed6c14b6dd80279de93da880cef0d59afe8f16c63f7",
+      "bytes": 4732,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Mejai%27s_Soulstealer_item.png?4abeb",
+      "retrievalAt": "2026-10-19T00:09:48.906Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Boots_item.png?d4ef5": {
+      "file": "./item-art/01efdcb3948d2b686027c2723221f0d8e74f05b1f40ce34369da5f50fcf2f5fb.png",
+      "sha256": "d87ae55c4b3fcf98bfccf7c8f414f25842538f3ea10bc54461655f1cfe443765",
+      "bytes": 3167,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Boots_item.png?d4ef5",
+      "retrievalAt": "2026-10-19T00:09:48.907Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Long_Sword_item.png?8bb79": {
+      "file": "./item-art/b83c5cfbd96032decb41df4401a7f5caba1b221dfc2e80ed323592f334554b7e.png",
+      "sha256": "20d38acce2aa3fa67c496a62e36edc3e7afc7c3b7064e0df007c4a8c6f98bc32",
+      "bytes": 3665,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Long_Sword_item.png?8bb79",
+      "retrievalAt": "2026-10-19T00:09:48.912Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Dagger_item.png?660f1": {
+      "file": "./item-art/ca3f68b18178d32f097e324ac749235600681e62907eb324d782fffef6686f3b.png",
+      "sha256": "cc88205feefb864920406bea3e076b527449b0d0a88232fdd68ca96757579660",
+      "bytes": 2921,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Dagger_item.png?660f1",
+      "retrievalAt": "2026-10-19T00:09:48.927Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Brawler%27s_Gloves_item.png?bd80a": {
+      "file": "./item-art/45856a9aa518231b6927378d5cfdd5f0e6ea50640edd4acb22dca0618971d5ac.png",
+      "sha256": "3b32f9d608da0e82f0ba5190cefeae6f2a478917962a97f43d27e3c85f885bdc",
+      "bytes": 3550,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Brawler%27s_Gloves_item.png?bd80a",
+      "retrievalAt": "2026-10-19T00:09:48.928Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Amplifying_Tome_item.png?91d93": {
+      "file": "./item-art/0c52659a259db18fea44d2d02c5bb76ec15656efe6bd8b62f3d3afbc3b6a5dcf.png",
+      "sha256": "d8d16842239d2d63d0f0cfcacee3633b62b374f1be0b19b999f2972bf923bddc",
+      "bytes": 3660,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Amplifying_Tome_item.png?91d93",
+      "retrievalAt": "2026-10-19T00:09:48.932Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Ruby_Crystal_item.png?bf858": {
+      "file": "./item-art/79dd6e73d18b51e84db1dea0e4277238504241280a8b68ac2c49036faa431395.png",
+      "sha256": "90f05f646a8b604d6cd5e586ba885050b9f9178e147e4cfafbcb4632d5a2f915",
+      "bytes": 2941,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Ruby_Crystal_item.png?bf858",
+      "retrievalAt": "2026-10-19T00:09:48.933Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Cloth_Armor_item.png?dcaab": {
+      "file": "./item-art/2beda335b9233402224acb14d43f29c0dd2d1bdb4259b314d67ac280b204a347.png",
+      "sha256": "b64db0440490182b03cf3301b04de71dff823c9bd5780ed56cc09d3ce17ed4f5",
+      "bytes": 3385,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Cloth_Armor_item.png?dcaab",
+      "retrievalAt": "2026-10-19T00:09:48.945Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Null-Magic_Mantle_item.png?e98f5": {
+      "file": "./item-art/e464a8f875236aeded0748cb8932f48d92808095dbf9ec407db9ef0140a0c8c5.png",
+      "sha256": "1a95a81ebbc6914bbc5a61cb41548195fdfadd3814b278bc00f6e9f9faf96b63",
+      "bytes": 3582,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Null-Magic_Mantle_item.png?e98f5",
+      "retrievalAt": "2026-10-19T00:09:48.950Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Ring_of_Revelation_WR_item.png/80px-Ring_of_Revelation_WR_item.png?cf71d": {
+      "file": "./item-art/eb4b4fec4b9475cf9b2147f1689d1da847cf1cd2c70cba7d38ff069246ec9fe3.png",
+      "sha256": "0ee5cda07032005353e3777e2bca1b9b6827a68afa38cee7d3226dfbe5145868",
+      "bytes": 12093,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ring_of_Revelation_WR_item.png/80px-Ring_of_Revelation_WR_item.png?cf71d",
+      "retrievalAt": "2026-10-19T00:09:48.956Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Forbidden_Idol_item.png?ba30f": {
+      "file": "./item-art/ba607ad222eb3122e77148883d264a29a789f13ed93d85767e94c4cd8c8adc37.png",
+      "sha256": "9b7e1999576817c779d1c279d00b8bfa61c2ff1e942b569170625c59e5fbdd9b",
+      "bytes": 4488,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Forbidden_Idol_item.png?ba30f",
+      "retrievalAt": "2026-10-19T00:09:48.960Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Kaenic_Rookern_item.png": {
+      "file": "./item-art/d6b02ba1ce4ab8f3028e32988a8626e846b4be4d7d61a9a1527aa10b2aba20a1.png",
+      "sha256": "a6755585e61c78fe1852b4758be5f60bf7f486a2af9cd55aa24317469760a1d0",
+      "bytes": 4596,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Kaenic_Rookern_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.972Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Yordle_Trap_WR_item.png/80px-Yordle_Trap_WR_item.png?13fad": {
+      "file": "./item-art/d6d8779a1b6a61e37782bf8cf6399eaebd58027151d8082b37c365389f4cc57a.png",
+      "sha256": "03d8c8f04a09a3bf70abe90410ebe8a2c3725e6d48bf6d42bcb4a6ea4f0e75fe",
+      "bytes": 13966,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Yordle_Trap_WR_item.png/80px-Yordle_Trap_WR_item.png?13fad",
+      "retrievalAt": "2026-10-19T00:09:48.978Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/bandleglass-mirror.png": {
+      "file": "./item-art/581f36729a36fcad6d700544c601e555144d488580e04fbeda331a1e7932afcc.png",
+      "sha256": "3825d0ba7a54b644a7e0ee3ce9f7e17c50f627484b1b4997dec2981b18179aa7",
+      "bytes": 33356,
+      "contentType": "image/png",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/items/bandleglass-mirror.png",
+      "retrievalAt": "2026-10-19T00:09:48.985Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/3/30/Abyssal_Mask_WR_item.png": {
+      "file": "./item-art/c4ed822ca497bf8dd97aea15c128391496e73c59cffa278b2646ec3806e595ee.webp",
+      "sha256": "9bd8377b3c186ba90248f6d6616f6ae206405d341a78a49c596cbb421541011f",
+      "bytes": 6656,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/3/30/Abyssal_Mask_WR_item.png",
+      "retrievalAt": "2026-10-19T00:09:48.993Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Kraken_Slayer_item.png?fec7c": {
+      "file": "./item-art/d39593e234d55f847c52589dac4cdeaff55e868e47276131dc1e774f2072793b.png",
+      "sha256": "bde38b78d7e8309643085898173c6eb1a85b75fdee54b2b9786e0c453b186596",
+      "bytes": 4678,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Kraken_Slayer_item.png?fec7c",
+      "retrievalAt": "2026-10-19T00:09:49.000Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Knight%27s_Vow_item.png?5a5a0": {
+      "file": "./item-art/9ba247310cfee4e681483df7afed400cd6d3d109be651113b7c386eb3e7ebd44.png",
+      "sha256": "85d1e49002936d9b8934347d7d6da1bc841a44fe7816e5c80bc67fcabb805266",
+      "bytes": 4841,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Knight%27s_Vow_item.png?5a5a0",
+      "retrievalAt": "2026-10-19T00:09:49.004Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://static.wikia.nocookie.net/leagueoflegends/images/e/e7/Hollow_Radiance_item_HD.png": {
+      "file": "./item-art/9d0372c5566bd84f73c2f5f9e0091025f2706b30b14bc0724b77fdea1d908c41.webp",
+      "sha256": "642c7cf68d371956ba96a3af1d581711e96da6f45e1aaddaa738cbaf39516dc4",
+      "bytes": 52196,
+      "contentType": "image/webp",
+      "finalUrl": "https://static.wikia.nocookie.net/leagueoflegends/images/e/e7/Hollow_Radiance_item_HD.png",
+      "retrievalAt": "2026-10-19T00:09:49.012Z",
+      "retrievalHeaders": "browser user-agent + wiki referer"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Overlord%27s_Bloodmail_item.png?a10db": {
+      "file": "./item-art/65400bdf35ff1545681ddba95dc344b504fef67cae4169ba98352202a6f4f8a0.png",
+      "sha256": "8da7654dd2a17636e5d580e81d53f097cc7a40d54f195c7321264aca4fa19611",
+      "bytes": 4648,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Overlord%27s_Bloodmail_item.png?a10db",
+      "retrievalAt": "2026-10-19T00:09:49.013Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Unending_Despair_item.png?cfe73": {
+      "file": "./item-art/2e7ded6150081b721fa5d3d36bccfdb117c0013878da3bded599ce56335d8dbf.png",
+      "sha256": "1ac08bc85d6a0f3d88d0b7bc2942cba6241a914228ee3836b3b36b4f6d0b754a",
+      "bytes": 4977,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Unending_Despair_item.png?cfe73",
+      "retrievalAt": "2026-10-19T00:09:49.022Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Experimental_Hexplate_item.png?3908f": {
+      "file": "./item-art/3728abc7f24b7571c4694b21ab23f2e15eed26e103269090ef7f109144bb8903.png",
+      "sha256": "af2030fc679a0b2ad58f4e9c0d35709092c7cff983500a6d5733f8c71a81231f",
+      "bytes": 10483,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Experimental_Hexplate_item.png?3908f",
+      "retrievalAt": "2026-10-19T00:09:49.026Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/Stridebreaker_item.png?7ad27": {
+      "file": "./item-art/dc8fbaed9c3ad1d3fee7e7dc7e95f35bc0cddb37b71eb3d2e2029b8a55519f81.png",
+      "sha256": "ebb36eba0293cb2e634aae96f1b77d68a894a94d8185ddf5df21e576addf3091",
+      "bytes": 4757,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/Stridebreaker_item.png?7ad27",
+      "retrievalAt": "2026-10-19T00:09:49.035Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Goredrinker_WR_item.png/64px-Goredrinker_WR_item.png?c3fbf": {
+      "file": "./item-art/123224896573514c58414c24d58a556d0e7289c21ba9e352926570bcfd8961cb.png",
+      "sha256": "3861f4a2196463d5adbababd6d872577d1834f4c21c0e0af0e22510327e5a4d1",
+      "bytes": 9685,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Goredrinker_WR_item.png/64px-Goredrinker_WR_item.png?c3fbf",
+      "retrievalAt": "2026-10-19T00:09:49.037Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Quicksilver_Sash_item.png/40px-Quicksilver_Sash_item.png?b37e2": {
+      "file": "./item-art/0451d8dd0ef4e27b7f7b11eee446ccf62834f89593633a01a6be2a0919d8c222.png",
+      "sha256": "227da39930c37cfc69ae9c8d5bf9d41acb0d8827015526bffae32105c5c3f2cd",
+      "bytes": 3644,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Quicksilver_Sash_item.png/40px-Quicksilver_Sash_item.png?b37e2",
+      "retrievalAt": "2026-10-19T00:09:49.042Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Mercurial_Scimitar_item.png/40px-Mercurial_Scimitar_item.png?29dbc": {
+      "file": "./item-art/47c7bd6a4803c4d1a7fcf6abe6817ac64c4c590485d3e1b1a98c31ea329a5372.png",
+      "sha256": "0c73deb173a2e91ec2c3a1c046758e9b896fdeccbe78dc66485cb1ec8ee7d843",
+      "bytes": 4091,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Mercurial_Scimitar_item.png/40px-Mercurial_Scimitar_item.png?29dbc",
+      "retrievalAt": "2026-10-19T00:09:49.046Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Galeforce_WR_item.png/64px-Galeforce_WR_item.png?cc757": {
+      "file": "./item-art/e37bfa6a9cf3b74f277c2a8dfe3b60b041ad07d371fd5b3e7e658b6a3c0dd0b7.png",
+      "sha256": "02df31229abcc71f9376168f19977448e0ae7b70e1f89c0e763a37ddc84ecd7d",
+      "bytes": 9887,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Galeforce_WR_item.png/64px-Galeforce_WR_item.png?cc757",
+      "retrievalAt": "2026-10-19T00:09:49.056Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Hextech_Rocketbelt_item.png/40px-Hextech_Rocketbelt_item.png?32609": {
+      "file": "./item-art/1b2a8375113f53d5868ce2a422da906b518df035d36c081d5a1a0ee259c52864.png",
+      "sha256": "c413eed6ca62c98e78c89cf037a7ba7c0efae75ca2630013dc4be07b6f815217",
+      "bytes": 4313,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Hextech_Rocketbelt_item.png/40px-Hextech_Rocketbelt_item.png?32609",
+      "retrievalAt": "2026-10-19T00:09:49.056Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Zhonya%27s_Hourglass_item.png/40px-Zhonya%27s_Hourglass_item.png?8a884": {
+      "file": "./item-art/987bd02070be7c3166738ba53cf01e8eaf0b83c997b20ce92739b4261c1e5b07.png",
+      "sha256": "9c6940ec60ec40c6adffa8eec6694b64ed2634a788559e0bba0355caa3bd81f5",
+      "bytes": 4362,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Zhonya%27s_Hourglass_item.png/40px-Zhonya%27s_Hourglass_item.png?8a884",
+      "retrievalAt": "2026-10-19T00:09:49.065Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Gargoyle_Stoneplate_item.png/40px-Gargoyle_Stoneplate_item.png?29656": {
+      "file": "./item-art/fdf58fce83123e378481e8448f564c9833d80caa56f8d0ee17d5db83a00f427e.png",
+      "sha256": "807b311460e6e605113a3b2eebbc6cfcd5b4165710c6e517e8fec7a0f7e9fe8f",
+      "bytes": 4214,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Gargoyle_Stoneplate_item.png/40px-Gargoyle_Stoneplate_item.png?29656",
+      "retrievalAt": "2026-10-19T00:09:49.066Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Locket_of_the_Iron_Solari_item.png/40px-Locket_of_the_Iron_Solari_item.png?25e7b": {
+      "file": "./item-art/e8b9c7ac17dcc0f278cf7353c65c647b5d4edc2f1fcb77a2e8c3c416b372da95.png",
+      "sha256": "e2dbaff8038ca7b3ecc9d768c1abf3893742624628c57a8b3e3c00f5a2e52404",
+      "bytes": 4497,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Locket_of_the_Iron_Solari_item.png/40px-Locket_of_the_Iron_Solari_item.png?25e7b",
+      "retrievalAt": "2026-10-19T00:09:49.078Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Shurelya%27s_Battlesong_item.png/40px-Shurelya%27s_Battlesong_item.png?27906": {
+      "file": "./item-art/bc876686a0137d07c8425a931e78a22c880b183c911aa4e1a4dc7e55bc8325d2.png",
+      "sha256": "506f3b7fde9a94b0a7b33ec33e1eddeacbf88b401ab251549da8227befabea67",
+      "bytes": 4027,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Shurelya%27s_Battlesong_item.png/40px-Shurelya%27s_Battlesong_item.png?27906",
+      "retrievalAt": "2026-10-19T00:09:49.080Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Mikael%27s_Blessing_item.png/40px-Mikael%27s_Blessing_item.png?0706d": {
+      "file": "./item-art/fa85408e9853884c36110968926c50c36cc16688a1ffc634a6d5ad22ca9feca4.png",
+      "sha256": "11b175ee095e5f561c9cf2c5e593a7f5763aa15baf80618e47353ca31520b91f",
+      "bytes": 4287,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Mikael%27s_Blessing_item.png/40px-Mikael%27s_Blessing_item.png?0706d",
+      "retrievalAt": "2026-10-19T00:09:49.086Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Dusk_and_Dawn_item.png/40px-Dusk_and_Dawn_item.png?be79a": {
+      "file": "./item-art/2d175d3337aec36ea1cf40421a214c95afc32ca15c25c07bec0df5c99f0d4890.png",
+      "sha256": "d534c1ed3508685722f89dc74fd1b4dfd6e71510fa1a4a32ad7e2ddf43ead041",
+      "bytes": 4201,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Dusk_and_Dawn_item.png/40px-Dusk_and_Dawn_item.png?be79a",
+      "retrievalAt": "2026-10-19T00:09:49.089Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Blackfire_Torch_WR_item.png/64px-Blackfire_Torch_WR_item.png?69bb7": {
+      "file": "./item-art/1d3777ef4f3f7b64dde4dde01371c799a1afc2ba9f6e77b0a1de77d54360bd81.png",
+      "sha256": "fbdd401cb083bd6aacc10e0008957a76e178b0bbea2a8f182c014280e511ead1",
+      "bytes": 9773,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Blackfire_Torch_WR_item.png/64px-Blackfire_Torch_WR_item.png?69bb7",
+      "retrievalAt": "2026-10-19T00:09:49.099Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Void_Amethyst_WR_item.png/64px-Void_Amethyst_WR_item.png?a2b95": {
+      "file": "./item-art/9687805c6d99f20286bd40c6ddbd462e20017f3c2cfa33abef168edacdf956f1.png",
+      "sha256": "7cee4c1e6da3d64c6766e654ff8323aa2a28c7bace07277af223a739c41932e8",
+      "bytes": 8470,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Void_Amethyst_WR_item.png/64px-Void_Amethyst_WR_item.png?a2b95",
+      "retrievalAt": "2026-10-19T00:09:49.104Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Cryptbloom_item.png/40px-Cryptbloom_item.png?dc96d": {
+      "file": "./item-art/492fdb6617ff0aa9c023267b2159ba4796bd81047ae5eaac3f28164845a65989.png",
+      "sha256": "183d75975a31e9ba879306df8c2238726fd6be94425824a0bb4e3618be115990",
+      "bytes": 4202,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Cryptbloom_item.png/40px-Cryptbloom_item.png?dc96d",
+      "retrievalAt": "2026-10-19T00:09:49.109Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Void_Staff_item.png/40px-Void_Staff_item.png": {
+      "file": "./item-art/f929a86628ba1dfe9500acbc27d2eda468fc554a6151ea32914c536242c4c86f.png",
+      "sha256": "cac2848b3e1c6dd313710aa1134148a7642692c99a488a5739d20ac870727108",
+      "bytes": 4104,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Void_Staff_item.png/40px-Void_Staff_item.png",
+      "retrievalAt": "2026-10-19T00:09:49.111Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Bloodletter%27s_Curse_item.png/40px-Bloodletter%27s_Curse_item.png?c79ca": {
+      "file": "./item-art/20925ca9d5d587a98ad786133bfe8f768328bc349aed2edb9577f47adc3fe44a.png",
+      "sha256": "69930f15e39d1ce8e82545140189e6eecadc9e98bd66d5b18a2469ea715ab3d7",
+      "bytes": 4046,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Bloodletter%27s_Curse_item.png/40px-Bloodletter%27s_Curse_item.png?c79ca",
+      "retrievalAt": "2026-10-19T00:09:49.119Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Verdant_Barrier_item.png/40px-Verdant_Barrier_item.png?5a308": {
+      "file": "./item-art/235e6e719343134d4d2206db2e37b93916890d3ce4498b737e11704675c32e10.png",
+      "sha256": "c4e4b414dbed599a151ac5c1809303dc2ff923a9f6713c32a72fe5dfe1b491cb",
+      "bytes": 3680,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Verdant_Barrier_item.png/40px-Verdant_Barrier_item.png?5a308",
+      "retrievalAt": "2026-10-19T00:09:49.125Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Stormsurge_WR_item.png/64px-Stormsurge_WR_item.png?ed5e8": {
+      "file": "./item-art/400b63cd1e10d43f53075810af03d6afedc690495f7229fa248a735bb4eda24a.png",
+      "sha256": "2609a47d31a0960e6d3034ecb50bf3b9339a0f19d01db046e8db94f99a91f698",
+      "bytes": 9459,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Stormsurge_WR_item.png/64px-Stormsurge_WR_item.png?ed5e8",
+      "retrievalAt": "2026-10-19T00:09:49.137Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Banshee%27s_Veil_WR_item.png/64px-Banshee%27s_Veil_WR_item.png?4cf8b": {
+      "file": "./item-art/c23b6a0ff4b5e41d407124b72c13fc5a677cf2e23ab5662ddd5f31f77170495e.png",
+      "sha256": "6456a4d3b88d2ab0eaced48f5b591d5bb8afdc1f3ba77cc71180bcaacc6a3340",
+      "bytes": 8738,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Banshee%27s_Veil_WR_item.png/64px-Banshee%27s_Veil_WR_item.png?4cf8b",
+      "retrievalAt": "2026-10-19T00:09:49.141Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Fated_Ashes_item.png/40px-Fated_Ashes_item.png?c18bb": {
+      "file": "./item-art/632599b7bc30fec267ca9c09dc0bb39cc3a95ea1c06bb48a6146a086df4f7593.png",
+      "sha256": "754f42b9b40b9c58b5093438e9f2c376d35f624c8e95d8a11ba4f7fffb71decc",
+      "bytes": 4131,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Fated_Ashes_item.png/40px-Fated_Ashes_item.png?c18bb",
+      "retrievalAt": "2026-10-19T00:09:49.145Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Spellslinger%27s_Shoes_item.png/40px-Spellslinger%27s_Shoes_item.png?34992": {
+      "file": "./item-art/5b51f56479e9a21599ab00740b6045f839ff8cf7b89a86d3381ab6d38c7b59c5.png",
+      "sha256": "9c52dc5f125beb0afb0e25f5a06a7c0e11f931bd7ffe6378e1382dd25c3e6bd0",
+      "bytes": 4070,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Spellslinger%27s_Shoes_item.png/40px-Spellslinger%27s_Shoes_item.png?34992",
+      "retrievalAt": "2026-10-19T00:09:49.150Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Chainlaced_Crushers_item.png/40px-Chainlaced_Crushers_item.png?c0063": {
+      "file": "./item-art/b3ee4ad12689758b6b34d0990543020dee94a2be8ee502fda6e98e5f921a43bd.png",
+      "sha256": "9d0eafac9fa37ae93e043ee57b77b997e68be4abb73a5e93ded77f7ad960ec8d",
+      "bytes": 4158,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Chainlaced_Crushers_item.png/40px-Chainlaced_Crushers_item.png?c0063",
+      "retrievalAt": "2026-10-19T00:09:49.158Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Gunmetal_Greaves_item.png/40px-Gunmetal_Greaves_item.png?f5849": {
+      "file": "./item-art/b9188155b9120af54b5f3e092b0fb3a140a240376e5c0c06447522974d28a878.png",
+      "sha256": "dcc23e148c41b441585213e4ac579822aa0a79d2e883bba215609f8d09187104",
+      "bytes": 4097,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Gunmetal_Greaves_item.png/40px-Gunmetal_Greaves_item.png?f5849",
+      "retrievalAt": "2026-10-19T00:09:49.162Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Armored_Advance_item.png/40px-Armored_Advance_item.png?3d928": {
+      "file": "./item-art/a0074e576b1c9ae1bd0aaa193bc47a0c4982e20bdd6d4ae53d2f9a97543110e8.png",
+      "sha256": "fe18d8f8a8168fcc6f2a5272ac5a1f54920a3080b4828e5febf9b0124f830869",
+      "bytes": 4278,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Armored_Advance_item.png/40px-Armored_Advance_item.png?3d928",
+      "retrievalAt": "2026-10-19T00:09:49.165Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wiki.leagueoflegends.com/en-us/images/thumb/Crimson_Lucidity_item.png/40px-Crimson_Lucidity_item.png?ff157": {
+      "file": "./item-art/01f584615b71ed736c066e81866a789d9952a756fac9634901149dc23aaada37.png",
+      "sha256": "0ba4f9f63cbda9132b77d16560ae24792be9c635102d8841e6e9be1b3bb4a044",
+      "bytes": 4289,
+      "contentType": "image/png",
+      "finalUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Crimson_Lucidity_item.png/40px-Crimson_Lucidity_item.png?ff157",
+      "retrievalAt": "2026-10-19T00:09:49.184Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.webp": {
+      "file": "./item-art/a71ab3d763b8beb3b88679a38627055d599e49a418bf65fe586a250c7a04f572.webp",
+      "sha256": "3e7dfa39d95081a171160d2d4f69786deb176c694528f2e3315d8c376ef0d1d7",
+      "bytes": 9002,
+      "contentType": "image/webp",
+      "finalUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561651_armorbreaker-boots.webp",
+      "retrievalAt": "2026-10-19T00:09:49.801Z",
+      "retrievalHeaders": "default fetch headers"
+    },
+    "https://wr-meta.com/uploads/posts/2026-07/1783561637_immortal-treds.webp": {
+      "file": "./item-art/7408fdadc2089b29af2055634b16f0b01e523d4a677428f8e0222dd7f3aefc49.webp",
+      "sha256": "72d3d0cdfb0ab2ba3b43df39a097a94f90ca05998512d9d95e8711367cf2d00a",
+      "bytes": 8752,
+      "contentType": "image/webp",
+      "finalUrl": "https://wr-meta.com/uploads/posts/2026-07/1783561637_immortal-treds.webp",
+      "retrievalAt": "2026-10-19T00:09:49.805Z",
+      "retrievalHeaders": "default fetch headers"
+    }
+  }
+}

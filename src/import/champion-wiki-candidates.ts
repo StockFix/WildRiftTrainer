@@ -12,6 +12,8 @@ type ImportMetadata = {
   sourceId?: string;
   artifactHash?: string;
   patchId?: string;
+  sourceRevision?: string;
+  includeRosterIcon?: boolean;
 };
 
 export type ChampionImportResult = {
@@ -69,7 +71,7 @@ function extractStats(body: string): { baseStats: Record<string, number>; growth
     if (!mapping) continue;
     const value = Number(match[2]);
     (mapping.growth ? growthStats : baseStats)[mapping.name] = value;
-    if (mapping.growth) growthRules[mapping.name] = 'linear';
+    if (mapping.growth) growthRules[mapping.name] = 'unknown';
   }
   return { baseStats, growthStats, growthRules };
 }
@@ -83,12 +85,14 @@ export function importWildRiftChampionCandidates(
   const rosterBySlug = new Map(officialRoster.map((champion) => [slugify(champion.slug), champion]));
   const unmatched: string[] = [];
   const seen = new Set<string>();
+  const artifactHash = metadata.artifactHash ?? createHash('sha256').update(raw).digest('hex');
   const provenance = {
     sourceId: metadata.sourceId ?? SOURCE_ID,
     sourceUrl: metadata.sourceUrl ?? WILD_RIFT_CHAMPION_DATA_SOURCE_URL,
     capturedAt: metadata.capturedAt,
-    ...(metadata.patchId ? { patchId: metadata.patchId } : {}),
-    artifactHash: metadata.artifactHash ?? createHash('sha256').update(raw).digest('hex'),
+    patchId: metadata.patchId ?? null,
+    sourceRevision: metadata.sourceRevision ?? `artifact-sha256:${artifactHash}`,
+    artifactHash,
     status: 'candidate' as const,
     reason: 'Captured League Wiki data requires independent verification.',
   };
@@ -103,12 +107,12 @@ export function importWildRiftChampionCandidates(
     const stats = extractStats(rawRecord.body);
     candidates.push(championCandidateSchema.parse({
       id: official.id,
-      name: official.name,
+      name: rawRecord.name,
       slug: official.slug,
       roles,
       resourceType: fieldString(rawRecord.body, 'resource'),
       ...stats,
-      iconUrl: official.iconUrl,
+      ...(metadata.includeRosterIcon === false ? {} : { iconUrl: official.iconUrl }),
       provenance,
     }));
   }

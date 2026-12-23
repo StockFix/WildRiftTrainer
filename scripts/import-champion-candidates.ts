@@ -11,10 +11,14 @@ const rosterPath = join(root, 'operator/candidates/official-roster.json');
 const outputPath = process.argv[2] ?? join(root, 'operator/candidates/champion-wiki-candidates.json');
 const raw = await readFile(rawPath, 'utf8');
 const roster = JSON.parse(await readFile(rosterPath, 'utf8')) as RosterArtifact;
-const capturedAt = new Date().toISOString();
+// Exact capture metadata from the reviewed local source audit.
+const capturedAt = '2026-10-18T22:42:16Z';
 const result = importWildRiftChampionCandidates(raw, roster.champions, {
   capturedAt,
-  patchId: process.env.PATCH_ID,
+  sourceUrl: 'https://wiki.leagueoflegends.com/en-us/Module:ChampionDataWR/data?action=raw',
+  artifactHash: '97efb0b0bd10fb9367ecb65fba234805ebd401f94c6989bbd962628844aa0c6c',
+  sourceRevision: 'artifact-sha256:97efb0b0bd10fb9367ecb65fba234805ebd401f94c6989bbd962628844aa0c6c',
+  includeRosterIcon: false,
 });
 const artifact = {
   schemaVersion: 1,

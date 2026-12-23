@@ -44,7 +44,7 @@ describe('Wild Rift champion wiki candidate importer', () => {
       resourceType: 'Mana', iconUrl: 'https://example.com/ahri.png',
       baseStats: { health: 630, mana: 435, armor: 34, attackDamage: 53 },
       growthStats: { health: 120, mana: 49, armor: 4.5, attackDamage: 4 },
-      growthRules: { health: 'linear', mana: 'linear', armor: 'linear', attackDamage: 'linear' },
+      growthRules: { health: 'unknown', mana: 'unknown', armor: 'unknown', attackDamage: 'unknown' },
     });
   });
 
@@ -62,7 +62,7 @@ describe('Wild Rift champion wiki candidate importer', () => {
     expect(result.candidates[0].provenance).toEqual({
       sourceId: 'league-wiki-wild-rift-champion-data',
       sourceUrl: WILD_RIFT_CHAMPION_DATA_SOURCE_URL,
-      capturedAt: '2026-09-27T00:00:00Z', patchId: '7.3',
+      capturedAt: '2026-09-27T00:00:00Z', patchId: '7.3', sourceRevision: 'artifact-sha256:' + createHash('sha256').update(raw).digest('hex'),
       artifactHash: createHash('sha256').update(raw).digest('hex'),
       status: 'candidate', reason: 'Captured League Wiki data requires independent verification.',
     });

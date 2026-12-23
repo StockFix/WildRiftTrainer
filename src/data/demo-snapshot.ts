@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import championCandidates from '../../operator/candidates/champion-wiki-candidates.json';
-import itemCandidates from '../../operator/candidates/items_7_3.json';
+import itemCandidates from './demo-items-candidates.json';
 import { canonicalRoleSchema, championCandidateSchema, itemCandidateSchema, type ChampionCandidate, type ItemCandidate } from '../import/candidate-schemas';
+import { ITEMS_7_3A_SOURCE_PAGE_URL } from './items-7-3-source';
 import type { Item } from '../domain/schemas';
 
 const candidateEnvelopeSchema = z.object({
@@ -35,20 +36,22 @@ export type DemoCategory = 'Botas' | 'Daño mágico' | 'Daño físico' | 'Defens
 export const DEMO_CATEGORIES: readonly DemoCategory[] = ['Botas', 'Daño mágico', 'Daño físico', 'Defensa'];
 
 /** Map source labels to the deliberately small, Spanish-first demo taxonomy. */
+export function mapSourceCategories(sourceCategories: readonly string[] | undefined): DemoCategory {
+  const normalized = new Set((sourceCategories ?? []).map((category) => category.trim().replace(/\s+/g, ' ').toUpperCase()).filter(Boolean));
+  if (normalized.has('BOOTS')) return 'Botas';
+  if (normalized.has('PHYSICAL DAMAGE ITEMS')) return 'Daño físico';
+  if (normalized.has('MAGIC DAMAGE ITEMS')) return 'Daño mágico';
+  return 'Defensa';
+}
+
 export function mapSourceCategory(sourceCategory: string | undefined): DemoCategory {
-  switch ((sourceCategory ?? '').trim().toUpperCase()) {
-    case 'BOOTS': return 'Botas';
-    case 'MAGIC DAMAGE ITEMS': return 'Daño mágico';
-    case 'PHYSICAL DAMAGE ITEMS': return 'Daño físico';
-    case 'DEFENSE ITEMS':
-    case 'SUPPORT ITEMS':
-    default: return 'Defensa';
-  }
+  return mapSourceCategories(sourceCategory?.split(','));
 }
 
 export type DemoItem = Item & {
   category: DemoCategory;
   sourceCategory: string;
+  sourceCategories: string[];
   image?: string;
   candidateProvenance: ItemCandidate['provenance'];
 };
@@ -61,6 +64,13 @@ export type CandidateDemoDataset = {
   rulesVersion: 'candidate-completed-items-only-v2';
   champions: DemoChampion[];
   items: DemoItem[];
+  itemSource: {
+    patchId: '7.3a';
+    sourceUrl: typeof ITEMS_7_3A_SOURCE_PAGE_URL;
+    status: 'candidate';
+    localArtifact: 'operator/raw/items_7_3.yml';
+    caveat: string;
+  };
   provenance: [ChampionCandidate['provenance'], ItemCandidate['provenance']];
   limitations: readonly string[];
 };
@@ -125,13 +135,14 @@ function toDemoItem(candidate: ItemCandidate): DemoItem {
     buildsInto: [],
     tags: [
       ...candidate.tags,
-      ...(candidate.category === 'BOOTS' ? ['boots'] : []),
+      ...(candidate.sourceCategories.includes('BOOTS') ? ['boots'] : []),
     ],
     patchId: '7.3',
-    iconUrl: candidate.assetUrl,
-    image: candidate.assetUrl,
-    category: mapSourceCategory(candidate.category),
+    iconUrl: '/assets/item-placeholder.svg',
+    image: '/assets/item-placeholder.svg',
+    category: mapSourceCategories(candidate.sourceCategories),
     sourceCategory: candidate.category ?? 'UNKNOWN',
+    sourceCategories: candidate.sourceCategories,
     candidateProvenance: candidate.provenance,
   };
 }
@@ -153,13 +164,15 @@ export function createCandidateDemoDataset(): CandidateDemoDataset {
     sourceId: championsEnvelope.sourceId,
     sourceUrl: championsEnvelope.sourceUrl,
     capturedAt: championsEnvelope.capturedAt,
-    patchId: '7.3',
+    patchId: null,
+    sourceRevision: championsEnvelope.records[0]?.provenance.sourceRevision ?? `artifact-sha256:${championsEnvelope.records[0]?.provenance.artifactHash ?? 'unknown'}`,
+    artifactHash: championsEnvelope.records[0]?.provenance.artifactHash,
     status: 'candidate' as const,
     reason: 'Candidato de campeón; requiere verificación independiente.',
   };
   const itemProvenance = items[0]?.candidateProvenance ?? {
     sourceId: 'changchiyou-wild-rift-gold-efficiency-items-7.3',
-    sourceUrl: 'https://raw.githubusercontent.com/changchiyou/wildrift-gold-efficiency/main/_data/items_7_3.yml',
+    sourceUrl: 'https://raw.githubusercontent.com/changchiyou/wildrift-gold-efficiency/afe82ba7168ae2d049a1ac6e8b60a2f6fae2524d/_data/items_7_3.yml',
     capturedAt: '2026-09-27T17:52:32.226Z',
     patchId: '7.3',
     status: 'candidate' as const,
@@ -173,9 +186,17 @@ export function createCandidateDemoDataset(): CandidateDemoDataset {
     rulesVersion: 'candidate-completed-items-only-v2',
     champions,
     items,
+    itemSource: {
+      patchId: '7.3a',
+      sourceUrl: ITEMS_7_3A_SOURCE_PAGE_URL,
+      status: 'candidate',
+      localArtifact: 'operator/raw/items_7_3.yml',
+      caveat: 'La página de auditoría declara Patch 7.3a; el artefacto local congelado conserva etiqueta 7.3 y no demuestra por sí solo un delta 7.3a. No se inventa ese delta: cualquier campo no substanciado queda parcial, desconocido o en conflicto; no se hace scraping.',
+    },
     provenance: [championProvenance, itemProvenance],
     limitations: [
       'Datos candidatos: no constituyen una verificación oficial.',
+      'El crecimiento por nivel del campeón usa una fórmula candidata revisada y documentada; los deltas y el patch de los campeones siguen sin verificación oficial.',
       'Solo se muestran objetos completos clasificados por categoría; no se infieren recetas.',
       'La eficiencia se muestra por paso: los estados parcial/no disponible indican qué valor de oro verificado falta.',
     ],

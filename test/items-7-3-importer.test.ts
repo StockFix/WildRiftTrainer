@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { importItems73Candidates, ITEMS_7_3_SOURCE_URL } from '../src/import/items-7-3-candidates';
+import { importItems73Candidates, ITEMS_7_3_SOURCE_URL, sourceCategoryTokens } from '../src/import/items-7-3-candidates';
 
 const raw = `- amount: 120.00%
   category: PHYSICAL DAMAGE ITEMS
@@ -36,7 +36,13 @@ describe('7.3 item candidate importer', () => {
       name: 'Test Blade',
       cost: 3000,
       category: 'PHYSICAL DAMAGE ITEMS',
+      sourceCategories: ['PHYSICAL DAMAGE ITEMS'],
       stats: { attackDamage: 40, attackSpeedPercent: 20 },
+      baseStats: expect.arrayContaining([
+        expect.objectContaining({ sourceType: 'Attack Damage', value: 40, status: 'recognized' }),
+        expect.objectContaining({ sourceType: '% Attack Speed', value: 20, status: 'recognized' }),
+      ]),
+      conditionalPassives: expect.arrayContaining([expect.objectContaining({ sourceType: 'Armor Penetration', passive: 'Conditional Edge' })]),
       referenceAmountPercent: 120,
       referenceFormula: '(40*41.67)/3000',
       buildsFrom: [],
@@ -56,6 +62,7 @@ describe('7.3 item candidate importer', () => {
       status: 'candidate',
       reason: 'Requires independent item and recipe verification.',
       patchId: '7.3',
+      sourceRevision: 'afe82ba7168ae2d049a1ac6e8b60a2f6fae2524d',
       artifactHash,
     });
   });
@@ -69,5 +76,13 @@ describe('7.3 item candidate importer', () => {
 
     expect(candidates[1].id).toBe('item.long-sword');
     expect(candidates[1].buildsFrom).toEqual(['item.test-blade']);
+  });
+
+  it('tokenizes combined source categories without collapsing the raw label', () => {
+    expect(sourceCategoryTokens(' MAGIC DAMAGE ITEMS,   SUPPORT ITEMS ')).toEqual(['MAGIC DAMAGE ITEMS', 'SUPPORT ITEMS']);
+    const [combined] = importItems73Candidates(raw.replace('PHYSICAL DAMAGE ITEMS', 'MAGIC DAMAGE ITEMS, SUPPORT ITEMS'), { capturedAt: '2026-09-27T00:00:00Z' });
+    expect(combined.category).toBe('MAGIC DAMAGE ITEMS, SUPPORT ITEMS');
+    expect(combined.sourceCategories).toEqual(['MAGIC DAMAGE ITEMS', 'SUPPORT ITEMS']);
+    expect(combined.tags).toEqual(['magic-damage-items', 'support-items']);
   });
 });
