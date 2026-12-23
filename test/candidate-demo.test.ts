@@ -15,7 +15,9 @@ const provenance = {
 };
 const candidate = (overrides: Partial<ItemCandidate> = {}): ItemCandidate => ({
   id: 'item.test', name: 'Test item', cost: 1000, stats: { attackDamage: 10 },
-  category: 'PHYSICAL DAMAGE ITEMS', buildsFrom: [], tags: [], provenance, ...overrides,
+  category: 'PHYSICAL DAMAGE ITEMS', sourceCategories: ['PHYSICAL DAMAGE ITEMS'],
+  baseStats: [{ sourceType: 'Attack Damage', value: 10, mappedStat: 'attackDamage', status: 'recognized' }],
+  permanentPassives: [], conditionalPassives: [], evaluatedVariants: [], buildsFrom: [], tags: [], provenance, ...overrides,
 });
 
 describe('candidate demo adapter', () => {
@@ -24,8 +26,20 @@ describe('candidate demo adapter', () => {
     expect(source).toContain('aria-label={`Seleccionar ${step.item.name}`}');
     expect(source).toContain('aria-label={`Subir ${step.item.name}`}');
     expect(source).toContain('aria-label={`Bajar ${step.item.name}`}');
+    expect(source).toContain('aria-label={`Quitar ${step.item.name}`}');
+    expect(source).toContain('aria-label={`Reemplazar ${step.item.name}`}');
+    expect(source).toContain('disabled={used && !currentReplacement}');
+    expect(source).toContain('setReplacementPosition');
     expect(source).toContain('<small>{money(step.spend)}</small>');
     expect(source).not.toContain('<div className="timeline-stats">');
+  });
+
+  it('keeps checkpoint edits transactional and save failures user-visible', () => {
+    const source = readFileSync(new URL('../src/DemoApp.tsx', import.meta.url), 'utf8');
+    expect(source).toContain('updatePassiveCheckpoint');
+    expect(source).toContain('Checkpoint rechazado');
+    expect(source).toContain('try { encoded = encodeTimeline(payload); } catch');
+    expect(source).toContain('se conserva el último valor');
   });
 
   it('retains candidate gold-value coverage without presenting it as verified', () => {
@@ -33,12 +47,39 @@ describe('candidate demo adapter', () => {
     expect(candidateGoldValueTable.status).toBe('candidate');
     expect(candidateGoldValueTable.patchId).toBe('7.3');
     expect(coverage.priced.length).toBeGreaterThan(0);
-    expect(coverage.unpriced.length).toBeGreaterThan(0);
+    expect(coverage.unknown).toEqual(expect.arrayContaining(['healthRegenerationPercent', 'magicPenetration']));
+    expect(coverage.unpriced).toEqual([]);
+    expect(candidateGoldValueTable.unknownStats).toEqual(['healthRegenerationPercent', 'magicPenetration']);
+    expect(candidateGoldValueTable.unpricedStats).toEqual([]);
+    const bucketNames = ['priced', 'derivedCandidate', 'partial', 'excluded', 'unpriced', 'unknown', 'conflict'] as const;
+    for (const left of bucketNames) {
+      for (const right of bucketNames) {
+        if (left >= right) continue;
+        expect(coverage[left].filter((stat) => coverage[right].includes(stat))).toEqual([]);
+      }
+    }
+    for (const stat of ['healthRegenerationPercent', 'magicPenetration']) {
+      expect(coverage.byStat[stat]).toBe('unknown');
+      expect(coverage.unknown).toContain(stat);
+      for (const bucket of bucketNames.filter((name) => name !== 'unknown')) expect(coverage[bucket]).not.toContain(stat);
+    }
     expect(candidateGoldValueTable.sourceUrl).toContain('stats_7_3.yml');
     const values = candidateGoldValueTable.values as Record<string, number>;
     for (const [stat, entry] of Object.entries(candidateGoldValueTable.entries)) {
       if (entry.status === 'excluded') expect(values[stat]).toBeUndefined();
     }
+    expect(candidateGoldValueTable.entries.armorPenetration.status).toBe('derived-candidate');
+    expect(candidateGoldValueTable.entries.moveSpeedPercent.status).toBe('derived-candidate');
+    expect(candidateGoldValueTable.entries.healAndShieldStrengthPercent.status).toBe('partial');
+    expect(candidateGoldValueTable.entries.healAndShieldStrengthPercent.goldPerPoint).toBeNull();
+    expect(values.healAndShieldStrengthPercent).toBeUndefined();
+    expect(candidateGoldValueTable.entries.tenacityPercent.status).toBe('conflict');
+    expect(candidateGoldValueTable.entries.maxMana.status).toBe('conflict');
+    expect(candidateGoldValueTable.entries.maxMana.goldPerPoint).toBeNull();
+    expect(values.maxMana).toBeUndefined();
+    expect(values.tenacityPercent).toBeUndefined();
+    expect(candidateGoldValueCoverage(candidateDemoDataset.items).conflict).toContain('tenacityPercent');
+    expect(candidateGoldValueCoverage(candidateDemoDataset.items).partial).toContain('healAndShieldStrengthPercent');
   });
 
   it('renders partial efficiency detail instead of only a status badge', () => {
@@ -47,8 +88,15 @@ describe('candidate demo adapter', () => {
     expect(source).toContain('Mínimo conocido:');
     expect(source).toContain('Cobertura:');
     expect(source).toContain('Aporte por estadística');
+    expect(source).toContain('conflicto de derivación');
+    expect(source).toContain('intervalo parcial');
+    expect(source).toContain('dependencias sin resolver');
+    expect(source).toContain('fórmula:');
+    expect(source).toContain('confianza:');
     expect(source).toContain('excluido de eficiencia');
     expect(source).toContain('sin precio');
+    expect(source).toContain('desconocidos');
+    expect(source).toContain('candidateGoldCoverage.unknown.length');
     expect(source).toContain('EfficiencyBreakdown label="Independiente"');
     expect(source).toContain('EfficiencyBreakdown label="Marginal"');
     expect(source).toContain('EfficiencyBreakdown label="Acumulada"');
@@ -80,20 +128,50 @@ describe('candidate demo adapter', () => {
     expect(candidateDemoDataset.items.every((item) => item.buildsFrom.length === 0)).toBe(true);
     expect(candidateDemoDataset.items.every((item) => !/\(|\)/u.test(item.name))).toBe(true);
     expect(candidateDemoDataset.provenance.every((source) => source.status === 'candidate')).toBe(true);
+    expect(candidateDemoDataset.provenance.find((source) => source.sourceId === 'league-wiki-wild-rift-champion-data')).toMatchObject({ patchId: null, sourceRevision: expect.stringContaining('artifact-sha256:'), artifactHash: expect.stringMatching(/^[a-f0-9]{64}$/u) });
+    expect(candidateDemoDataset.provenance.find((source) => source.sourceId === 'changchiyou-wildrift-gold-efficiency-items-7.3')).toMatchObject({ patchId: '7.3', sourceRevision: 'afe82ba7168ae2d049a1ac6e8b60a2f6fae2524d', artifactHash: expect.stringMatching(/^[a-f0-9]{64}$/u) });
     const blackMist = candidateDemoDataset.items.find((item) => item.name === 'Black Mist Scythe');
     expect(blackMist?.cost).toBe(500);
     expect(blackMist?.buildsFrom).toEqual([]);
-    expect(blackMist?.image).toContain('Black_Mist_Scythe_item.png');
+    expect(blackMist?.image).toBe('/assets/item-placeholder.svg');
+  });
+
+  it('keeps the Patch 7.3a item source contextual and local-only', () => {
+    expect(candidateDemoDataset.itemSource).toMatchObject({
+      patchId: '7.3a',
+      sourceUrl: 'https://changchiyou.github.io/wildrift-gold-efficiency/en-US/7.3a/',
+      status: 'candidate',
+      localArtifact: 'operator/raw/items_7_3.yml',
+    });
+    const source = readFileSync(new URL('../src/DemoApp.tsx', import.meta.url), 'utf8');
+    expect(source).toContain('candidateDemoDataset.itemSource.sourceUrl');
+    expect(source).toContain('No se hace scraping');
   });
 
   it('maps every source category into exactly four user-facing groups and keeps Spectral Sickle searchable', () => {
     expect(['BOOTS', 'MAGIC DAMAGE ITEMS', 'PHYSICAL DAMAGE ITEMS', 'DEFENSE ITEMS', 'SUPPORT ITEMS'].map(mapSourceCategory)).toEqual(['Botas', 'Daño mágico', 'Daño físico', 'Defensa', 'Defensa']);
+    expect(mapSourceCategory('MAGIC DAMAGE ITEMS, SUPPORT ITEMS')).toBe('Daño mágico');
+    expect(mapSourceCategory('PHYSICAL DAMAGE ITEMS, ACTIVE ITEMS')).toBe('Daño físico');
     expect(new Set(candidateDemoDataset.items.map((item) => item.category))).toEqual(new Set(['Botas', 'Daño mágico', 'Daño físico', 'Defensa']));
     const sickle = candidateDemoDataset.items.find((item) => item.name === 'Spectral Sickle');
-    expect(sickle).toMatchObject({ category: 'Defensa', cost: 500, image: 'https://wiki.leagueoflegends.com/en-us/images/Spectral_Sickle_item.png' });
+    expect(sickle).toMatchObject({ category: 'Defensa', cost: 500, image: '/assets/item-placeholder.svg', sourceCategories: ['SUPPORT ITEMS'] });
     expect(filterDemoItems(candidateDemoDataset.items, 'Spectral Sickle', [], true)).toContainEqual(sickle);
     const purchase = sickle && purchaseItem(createEmptyTimeline(), candidateDemoDataset.items, sickle.id);
     expect(purchase?.ok).toBe(true);
+  });
+
+  it('keeps candidate assets out of runtime markup and preserves observation channels', () => {
+    expect(candidateDemoDataset.items.every((item) => item.image === '/assets/item-placeholder.svg' && item.iconUrl === '/assets/item-placeholder.svg')).toBe(true);
+    expect(candidateDemoDataset.items.some((item) => item.sourceCategories.length > 1)).toBe(true);
+    const source = readFileSync(new URL('../src/DemoApp.tsx', import.meta.url), 'utf8');
+    expect(source).not.toContain('src={item.image}');
+    expect(source).toContain("item.image?.startsWith('/')");
+    const sourceItems = JSON.parse(readFileSync(new URL('../operator/candidates/items_7_3.json', import.meta.url), 'utf8')).records as ItemCandidate[];
+    expect(sourceItems).toHaveLength(243);
+    expect(sourceItems.reduce((count: number, item: ItemCandidate) => count + item.permanentPassives.length + item.conditionalPassives.length, 0)).toBe(152);
+    const ultimate = sourceItems.flatMap((item: ItemCandidate) => [...item.permanentPassives, ...item.conditionalPassives]).filter((entry) => entry.sourceType === 'Ultimate Ability Haste');
+    expect(ultimate).toHaveLength(4);
+    expect(ultimate.every((entry) => entry.status === 'unknown' && entry.mappedStat === undefined)).toBe(true);
   });
 
   it('keeps Senna souls deterministic and candidate-only at threshold boundaries', () => {
@@ -135,7 +213,8 @@ describe('candidate demo adapter', () => {
     expect(purchase.state).toEqual(before);
     expect(switchedDerived).not.toEqual(firstDerived);
     expect(switchedDerived).not.toEqual(switchedAtLevelOne);
-    expect(switchedDerived.health).not.toBe(switchedAtLevelOne.health);
+    expect(switchedDerived.health).toBeGreaterThan(switchedAtLevelOne.health);
+    expect(switchedDerived.health % 1).not.toBe(0);
     expect(purchase.state.inventory.map((entry) => entry.itemId)).toEqual([longSword!.id]);
     expect(purchase.state.events).toHaveLength(1);
   });

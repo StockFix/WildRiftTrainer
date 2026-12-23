@@ -2,5 +2,15 @@ node_modules/
 .DS_Store
 coverage/
 dist/
+dist-demo/
 operator/
+!operator/
+operator/raw/
+!operator/raw/
+!operator/raw/items_7_3b.yml
+!operator/raw/items_7_3.yml
+!operator/raw/champion-data-wr.lua
+operator/candidates/
+!operator/candidates/
+!operator/candidates/champion-wiki-candidates.json
 .vercel

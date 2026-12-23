@@ -14,11 +14,22 @@ Persistence must support four separate concerns:
 
 The MVP uses content-hashed JSON files for public snapshots, a versioned publication manifest, and a private ignored operator workspace for candidates and permitted raw artifacts. No runtime database is used.
 
+## Artifact boundary
+
+The build/packaging contract is defined in `scripts/packaging-contract.mjs` and has two independent output roots:
+
+- `dist/` is the public production artifact. Its complete allowlist is `index.html`, `data/publication-manifest.json`, `assets/item-placeholder.svg`, and generated public `.js`/`.css` assets. It must not contain a demo HTML entry, candidate identifiers or hashes, candidate records, operator snapshots, or demo-only modules.
+- `dist-demo/` is the local candidate artifact. Its complete allowlist is `demo.html`, the blocked publication manifest, the local placeholder, and generated demo `.js`/`.css` assets. It is not the deployment output and does not change publication status.
+
+`npm run test:packaging` enumerates every file in both roots, checks the allowlists and required entries, scans public HTML/JS/CSS/SVG assets for candidate and demo markers, proves candidate identifiers occur only in the demo artifact, validates the blocked manifest, and exercises `/`, `/demo.html`, `/demo`, and the local placeholder through Vite preview. The public and demo composition roots remain `src/main.tsx` and `src/demo-main.tsx`; they are built independently so candidate imports cannot enter the public bundle through a multi-entry build.
+
 ## Logical aggregates
 
 ### Dataset snapshot
 
 A snapshot has an immutable identity, source, patch, capture time, context, content hash, adapter version and lifecycle status. Its records refer to the snapshot rather than being updated in place.
+
+The identity contract is implemented once in `src/domain/snapshot-identity.ts` and reused by operator validation, publication restore, and browser/demo state validation. `snapshot-identity-v1` hashes the UTF-8 bytes of `canonical-json-utf8` using SHA-256. Canonical object keys use code-unit ordering; arrays retain order; JSON number, string, boolean and null semantics are retained. Only reserved identity declaration carriers (`patch.snapshotId`, top-level declaration aliases, and the optional `snapshotIdentity` descriptor) are removed before hashing; conflicting carriers and algorithm/version aliases are rejected. The digest therefore covers all snapshot calculation inputs, including patch/rules declarations, the exact complete candidate catalog and champion record, provenance, gold valuation values/statuses, frozen exclusions and relevant candidate metadata. Missing/unsupported values are unavailable rather than silently omitted. A loaded snapshot must match both its declared digest and the expected manifest digest; mismatches return typed `snapshot-integrity-mismatch`/`snapshot-integrity-unavailable` evidence and cannot enter calculation or publication. Domain comparison reads, mutations, prefix selection and option exploration repeat this validation so cached derived evidence cannot survive runtime tamper.
 
 ### Import run
 
@@ -66,6 +77,14 @@ Retain published snapshots, validation reports, manifests and provenance referen
 ## Read models and caching
 
 Public read files may be denormalized for search. Their filenames include content hashes and may be cached as immutable. The small publication manifest is revalidated and identifies active and previous snapshots. A cache miss never changes domain results.
+
+## Demo DraftComparison schema v4
+
+The local candidate A/B lab uses an explicit, independent persistence boundary in `src/application/draft-comparison-persistence.ts`. Its discriminated payload is schema version `4`, mode `candidate-draft-comparison`, dataset `candidate-demo:patch-7.3:v2`, timeline model `purchase-position-level-v1`, and rules `candidate-completed-items-only-v2`. It carries the champion/role, a complete context descriptor, the `sha256`/`snapshot-identity-v1` descriptor, selected UI side, selected A/B prefixes, and each side's ordered canonical item IDs plus optional position-indexed passive checkpoints. It deliberately excludes derived projections/results, catalogs, gold maps, credentials, and other recomputable or unverified data.
+
+Encoding uses sorted-key canonical JSON UTF-8 and base64url. The canonical JSON limit is 8,192 bytes and the encoded URL value limit is 12,000 characters. Decoding is strict: unknown or legacy versions/modes, malformed JSON/base64/UTF-8, unknown keys, missing or conflicting context carriers, invalid prefixes/checkpoints, duplicate or illegal IDs, non-finite values, oversized data, and mismatched identity descriptors are rejected. Restore revalidates the local candidate identity and context, then replays both timelines before projections are rebuilt; failures return typed `share-integrity-mismatch` or `restore-unavailable` and never replace the current comparison.
+
+Autosave occurs only after accepted transactional A/B edits and selection changes. Writes are read back and compared byte-for-byte; failed storage is reported as unavailable, and rejected edits are not written. Invalid stored state is ignored/quarantined without mutating in-memory state. Share preparation reports a prepared URL separately from clipboard success and clears all input query parameters and fragments before adding the allowlisted `draft` parameter. A verified storage-origin restore may report saved state; URL-origin restore does not claim a storage write, and every encoded-link failure is surfaced. Context changes preserve the user-owned A/B timelines; clearing remains an explicit action.
 
 ## Acceptance criteria
 

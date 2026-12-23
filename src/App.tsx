@@ -4,7 +4,7 @@ import { loadLocalPublication, type PublicationLoadResult } from './application/
 async function fetchPublication(): Promise<PublicationLoadResult> {
   try {
     const response = await fetch('/data/publication-manifest.json');
-    if (!response.ok) return { ok: false, manifest: null, message: `No se pudo cargar el manifiesto (${response.status}).` };
+    if (!response.ok) return { ok: false, manifest: null, code: 'publication-unavailable', message: `No se pudo cargar el manifiesto (${response.status}).` };
     const manifest = await response.json();
     if (manifest.status !== 'published' || !manifest.activePatchId) return loadLocalPublication(manifest);
 
@@ -14,16 +14,16 @@ async function fetchPublication(): Promise<PublicationLoadResult> {
       fetch(`/data/snapshots/${activeHash}.json`),
       previousHash ? fetch(`/data/snapshots/${previousHash}.json`) : Promise.resolve(null),
     ]);
-    if (!activeResponse.ok) return { ok: false, manifest, message: 'El snapshot activo no está disponible.' };
-    if (previousHash && !previousResponse?.ok) return { ok: false, manifest, message: 'El snapshot anterior declarado no está disponible.' };
+    if (!activeResponse.ok) return { ok: false, manifest, code: 'snapshot-integrity-unavailable', message: 'El snapshot activo no está disponible.' };
+    if (previousHash && !previousResponse?.ok) return { ok: false, manifest, code: 'snapshot-integrity-unavailable', message: 'El snapshot anterior declarado no está disponible.' };
     return loadLocalPublication(manifest, await activeResponse.json(), previousResponse?.ok ? await previousResponse.json() : undefined);
   } catch (error) {
-    return { ok: false, manifest: null, message: error instanceof Error ? error.message : 'Error de publicación.' };
+    return { ok: false, manifest: null, code: 'publication-unavailable', message: error instanceof Error ? error.message : 'Error de publicación.' };
   }
 }
 
 function BlockedPublication({ result }: { result: Extract<PublicationLoadResult, { ok: false }> }) {
-  return <main className="shell"><section className="notice publication-blocked"><strong>Publicación detenida</strong><h1>No hay datos disponibles.</h1><p>{result.message}</p><p>El constructor público solo puede cargar snapshots que hayan pasado la validación.</p><small>Estado: {result.manifest?.status ?? 'manifiesto inválido'}</small><p>Para probar la interfaz local de forma explícita, ejecuta <code>npm run dev:demo</code>.</p></section></main>;
+  return <main className="shell"><section className="notice publication-blocked"><strong>Publicación detenida</strong><h1>No hay datos disponibles.</h1><p>{result.message}</p><p>El constructor público solo puede cargar snapshots que hayan pasado la validación.</p><small>Estado: {result.manifest?.status ?? 'manifiesto inválido'}</small></section></main>;
 }
 
 export function App() {

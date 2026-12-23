@@ -4,7 +4,12 @@ import { DEMO_CATEGORIES } from './data/demo-snapshot';
 export const MAX_SOULS = 10000;
 export const PASSIVE_RULESET_ID = 'candidate-passives:patch-7.3:v1';
 
-export const APPROXIMATE_LEVELS = [1, 6, 9, 12, 15] as const;
+/**
+ * Deterministic candidate-demo level checkpoints. The first two purchases are
+ * deliberately close to the requested early-game comparison (levels 1 and 3),
+ * then follow the existing sensible milestones and clamp at level 15.
+ */
+export const APPROXIMATE_LEVELS = [1, 3, 6, 9, 12, 15] as const;
 
 /** Empty timelines have no level; positions six and later clamp to level 15. */
 export function levelAtStep(stepNumber: number): number | null {
@@ -15,6 +20,58 @@ export function levelAtStep(stepNumber: number): number | null {
 export type PassiveAvailability = 'supported' | 'unavailable';
 export type PassiveChampionId = string;
 export type PassiveCheckpoint = { afterEventCount: number; counterValue: number };
+export const SENNA_CHECKPOINT_INCREMENT = 20;
+
+/** Candidate-only, position-indexed Senna checkpoints used by the local demo. */
+export function defaultSennaCheckpointAt(position: number): PassiveCheckpoint | null {
+  if (!Number.isInteger(position) || position < 1) return null;
+  return { afterEventCount: position, counterValue: (position - 1) * SENNA_CHECKPOINT_INCREMENT };
+}
+
+/**
+ * Fill only missing positions. Explicit user/restored checkpoints always win;
+ * this prevents a final counter from being copied into every prefix while still
+ * making the Senna demo useful on first load.
+ */
+export function materializeSennaCheckpoints(itemCount: number, existing: readonly PassiveCheckpoint[] = []): PassiveCheckpoint[] {
+  if (!Number.isInteger(itemCount) || itemCount < 1) return [];
+  const byPosition = new Map(existing.map((checkpoint) => [checkpoint.afterEventCount, checkpoint]));
+  return Array.from({ length: itemCount }, (_, index) => byPosition.get(index + 1) ?? defaultSennaCheckpointAt(index + 1)!)
+    .map((checkpoint) => ({ ...checkpoint }));
+}
+
+export type PassiveCheckpointEditResult =
+  | { ok: true; checkpoints: PassiveCheckpoint[] }
+  | { ok: false; checkpoints: PassiveCheckpoint[]; reason: string };
+
+/**
+ * Apply a position-indexed counter edit only when the resulting sequence is
+ * valid. Senna's omitted positions are filled from the deterministic demo
+ * defaults before checking adjacent bounds; a rejected edit returns an exact
+ * copy of the previous valid input and never leaks a partial sequence.
+ */
+export function updatePassiveCheckpoint(
+  checkpoints: readonly PassiveCheckpoint[],
+  position: number,
+  counterValue: number,
+  itemCount: number,
+  fillSennaDefaults = false,
+): PassiveCheckpointEditResult {
+  const previous = checkpoints.map((checkpoint) => ({ ...checkpoint }));
+  if (!Number.isInteger(position) || position < 1 || position > itemCount) return { ok: false, checkpoints: previous, reason: 'La posición del checkpoint no existe.' };
+  if (!Number.isInteger(counterValue) || counterValue < 0 || counterValue > MAX_SOULS) return { ok: false, checkpoints: previous, reason: `El contador debe ser un entero entre 0 y ${MAX_SOULS}.` };
+
+  const baseline = fillSennaDefaults ? materializeSennaCheckpoints(itemCount, checkpoints) : previous;
+  const candidate = [...baseline.filter((checkpoint) => checkpoint.afterEventCount !== position), { afterEventCount: position, counterValue }]
+    .sort((left, right) => left.afterEventCount - right.afterEventCount);
+  const previousCheckpoint = candidate.find((checkpoint) => checkpoint.afterEventCount === position - 1);
+  const nextCheckpoint = candidate.find((checkpoint) => checkpoint.afterEventCount === position + 1);
+  if (previousCheckpoint && counterValue < previousCheckpoint.counterValue) return { ok: false, checkpoints: previous, reason: `El checkpoint debe ser igual o mayor que ${previousCheckpoint.counterValue}, el valor de la posición anterior.` };
+  if (nextCheckpoint && counterValue > nextCheckpoint.counterValue) return { ok: false, checkpoints: previous, reason: `El checkpoint debe ser igual o menor que ${nextCheckpoint.counterValue}, el valor de la posición siguiente.` };
+  if (!validatePassiveCheckpoints(candidate)) return { ok: false, checkpoints: previous, reason: 'La secuencia de checkpoints resultante no es válida.' };
+  return { ok: true, checkpoints: candidate.map((checkpoint) => ({ ...checkpoint })) };
+}
+
 export type PassiveEvaluator = 'senna-absolution:v1' | 'thresh-damnation:v1' | 'bard-chimes:unavailable:v1' | 'unsupported:v1';
 export type PassiveTimelineState = {
   schemaVersion: 1;
