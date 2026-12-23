@@ -20,9 +20,9 @@ describe('base-stat gold efficiency', () => {
     const result = calculateItemEfficiency(item('item.test', 1000, { attackDamage: 30 }), { attackDamage: 50 });
     expect(result.statValue).toBe(1500);
     expect(result.value).toBe(150);
-    expect(result.breakdown).toEqual([{ stat: 'attackDamage', quantity: 30, goldPerPoint: 50, value: 1500, status: 'priced' }]);
+    expect(result.breakdown[0]).toMatchObject({ stat: 'attackDamage', quantity: 30, goldPerPoint: 50, value: 1500, status: 'priced', estimateKind: 'point', evidence: { estimateKind: 'point', lowerBound: 50, upperBound: 50, derivationStatus: 'direct' } });
     expect(result.knownMinimumPercentage).toBe(150);
-    expect(result.coverage).toEqual({ priced: 1, unpriced: 0, excluded: 0, total: 1, percentage: 100 });
+    expect(result.coverage).toEqual({ priced: 1, derivedCandidate: 0, partial: 0, unpriced: 0, excluded: 0, unknown: 0, conflict: 0, total: 1, percentage: 100, candidatePercentage: 100 });
   });
 
   it('derives the value of a stat from a verified base component, not a passive or active', () => {
@@ -42,17 +42,17 @@ describe('base-stat gold efficiency', () => {
   it('keeps excluded prices out of the known subtotal and marks their provenance', () => {
     const result = calculateItemEfficiency(
       item('item.excluded', 1000, { attackDamage: 10, tenacityPercent: 20 }),
-      { attackDamage: 50, tenacityPercent: 10.33 },
-      { attackDamage: 'priced', tenacityPercent: 'excluded' },
+      { attackDamage: 50 },
+      { attackDamage: 'priced', tenacityPercent: 'conflict' },
     );
     expect(result.status).toBe('partial');
     expect(result.statValue).toBe(500);
     expect(result.value).toBeNull();
     expect(result.knownMinimumPercentage).toBe(50);
-    expect(result.coverage).toEqual({ priced: 1, unpriced: 0, excluded: 1, total: 2, percentage: 50 });
-    expect(result.breakdown).toEqual([
-      { stat: 'attackDamage', quantity: 10, goldPerPoint: 50, value: 500, status: 'priced' },
-      { stat: 'tenacityPercent', quantity: 20, goldPerPoint: null, value: null, status: 'excluded' },
+    expect(result.coverage).toEqual({ priced: 1, derivedCandidate: 0, partial: 0, unpriced: 0, excluded: 0, unknown: 0, conflict: 1, total: 2, percentage: 50, candidatePercentage: 50 });
+    expect(result.breakdown).toMatchObject([
+      { stat: 'attackDamage', quantity: 10, goldPerPoint: 50, value: 500, status: 'priced', estimateKind: 'point', evidence: { derivationStatus: 'direct' } },
+      { stat: 'tenacityPercent', quantity: 20, goldPerPoint: null, value: null, status: 'conflict', estimateKind: 'unknown', evidence: { derivationStatus: 'conflict' } },
     ]);
   });
 });

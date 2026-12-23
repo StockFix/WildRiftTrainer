@@ -1,18 +1,11 @@
-import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { snapshotSchema, publicationManifestSchema, type Snapshot } from '../domain/schemas';
 import { validateSnapshot } from '../domain/snapshot-validation';
+import { computeSnapshotIdentity, SNAPSHOT_IDENTITY_ALGORITHM, SNAPSHOT_IDENTITY_VERSION } from '../domain/snapshot-identity';
 
-const canonical = (value: unknown): string => {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
-  if (value && typeof value === 'object') return `{${Object.entries(value).sort(([left], [right]) => left.localeCompare(right)).map(([key, nested]) => `${JSON.stringify(key)}:${canonical(nested)}`).join(',')}}`;
-  return JSON.stringify(value);
-};
-export const snapshotContentHash = (snapshot: Snapshot): string => {
-  const identityFree = { ...snapshot, patch: { ...snapshot.patch, snapshotId: '' } };
-  return createHash('sha256').update(canonical(identityFree)).digest('hex');
-};
+/** Shared with browser publication validation; snapshotId is excluded by the identity contract. */
+export const snapshotContentHash = (snapshot: Snapshot): string => computeSnapshotIdentity(snapshot).digest;
 
 export type ValidationReport = { schemaVersion: 1; patchId: string | null; status: 'valid' | 'invalid'; candidateHash: string | null; blockingErrors: string[]; warnings: string[] };
 
@@ -27,7 +20,7 @@ export async function validateCandidate(candidatePath: string, reportPath: strin
     const report: ValidationReport = { schemaVersion: 1, patchId: null, status: 'invalid', candidateHash: null, blockingErrors: parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`), warnings: [] };
     await writeJson(reportPath, report); return report;
   }
-  const validation = validateSnapshot(parsed.data);
+  const validation = validateSnapshot(input, { requireIdentity: false });
   const blockingErrors = validation.ok ? [] : validation.issues.map((issue) => `${issue.path}: ${issue.message}`);
   const candidateHash = validation.ok ? snapshotContentHash(validation.snapshot) : null;
   const report: ValidationReport = { schemaVersion: 1, patchId: parsed.data.patch.id, status: blockingErrors.length ? 'invalid' : 'valid', candidateHash, blockingErrors, warnings: parsed.data.provenance.some((entry) => entry.verificationStatus !== 'verified') ? ['Not all provenance entries are verified; publication approval must reject this candidate.'] : [] };
@@ -41,15 +34,18 @@ export async function approveCandidate(reportPath: string, approvalPath: string,
 }
 
 export async function publishCandidate(candidatePath: string, approvalPath: string, manifestPath: string): Promise<void> {
-  const snapshot = snapshotSchema.parse(JSON.parse(await readFile(candidatePath, 'utf8')));
+  const input = JSON.parse(await readFile(candidatePath, 'utf8')) as unknown;
+  const snapshot = snapshotSchema.parse(input);
+  const validation = validateSnapshot(input, { requireIdentity: false });
+  if (!validation.ok) throw new Error(validation.issues.map((issue) => issue.message).join(' '));
   const approval = JSON.parse(await readFile(approvalPath, 'utf8')) as { candidateHash: string; patchId: string; actor?: string; approvedAt?: string; reason?: string };
   const hash = snapshotContentHash(snapshot);
   if (hash !== approval.candidateHash || snapshot.patch.id !== approval.patchId) throw new Error('Approval does not match candidate content.');
   if (snapshot.provenance.some((entry) => entry.verificationStatus !== 'verified')) throw new Error('Only verified provenance may be published.');
-  const publishedSnapshot = { ...snapshot, patch: { ...snapshot.patch, snapshotId: hash, status: 'active' as const } };
+  const publishedSnapshot = { ...snapshot, snapshotIdentity: { algorithm: SNAPSHOT_IDENTITY_ALGORITHM, version: SNAPSHOT_IDENTITY_VERSION, digest: hash }, patch: { ...snapshot.patch, snapshotId: hash, status: 'active' as const } };
   const existing = await readOptionalJson(manifestPath);
   const previous = existing?.activePatchId && existing.activePatchId !== snapshot.patch.id ? existing.activePatchId : existing?.previousPatchId;
-  const manifest = publicationManifestSchema.parse({ schemaVersion: 1, status: 'published', activePatchId: snapshot.patch.id, previousPatchId: previous, snapshotHashes: { ...(existing?.snapshotHashes ?? {}), [snapshot.patch.id]: hash }, publishedAt: new Date().toISOString(), approval: { actor: approval.actor ?? 'unknown-operator', approvedAt: approval.approvedAt ?? new Date().toISOString(), candidateHash: hash, reason: approval.reason ?? 'Approved candidate' } });
+  const manifest = publicationManifestSchema.parse({ schemaVersion: 1, status: 'published', activePatchId: snapshot.patch.id, previousPatchId: previous, snapshotHashes: { ...(existing?.snapshotHashes ?? {}), [snapshot.patch.id]: hash }, snapshotIdentity: { algorithm: SNAPSHOT_IDENTITY_ALGORITHM, version: SNAPSHOT_IDENTITY_VERSION }, publishedAt: new Date().toISOString(), approval: { actor: approval.actor ?? 'unknown-operator', approvedAt: approval.approvedAt ?? new Date().toISOString(), candidateHash: hash, reason: approval.reason ?? 'Approved candidate' } });
   const snapshotPath = `${dirname(manifestPath)}/snapshots/${hash}.json`;
   await writeJson(snapshotPath, publishedSnapshot);
   await writeJson(manifestPath, manifest);

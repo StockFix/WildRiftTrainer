@@ -1,7 +1,8 @@
 import { snapshotSchema, type Snapshot } from './schemas';
+import { verifySnapshotIdentity } from './snapshot-identity';
 
 export type SnapshotValidationIssue = {
-  code: 'DUPLICATE_ID' | 'PATCH_MISMATCH' | 'UNKNOWN_REFERENCE' | 'MISSING_PROVENANCE';
+  code: 'DUPLICATE_ID' | 'PATCH_MISMATCH' | 'UNKNOWN_REFERENCE' | 'MISSING_PROVENANCE' | 'snapshot-integrity-mismatch' | 'snapshot-integrity-unavailable';
   path: string;
   message: string;
 };
@@ -10,13 +11,19 @@ export type SnapshotValidationResult =
   | { ok: true; snapshot: Snapshot }
   | { ok: false; issues: SnapshotValidationIssue[] };
 
-export function validateSnapshot(input: unknown): SnapshotValidationResult {
+export type SnapshotValidationOptions = {
+  /** Candidate import validation may calculate a new identity before publication. */
+  requireIdentity?: boolean;
+  expectedIdentity?: string;
+};
+
+export function validateSnapshot(input: unknown, options: SnapshotValidationOptions = {}): SnapshotValidationResult {
   const parsed = snapshotSchema.safeParse(input);
   if (!parsed.success) {
     return {
       ok: false,
       issues: parsed.error.issues.map((issue) => ({
-        code: 'UNKNOWN_REFERENCE',
+        code: 'snapshot-integrity-unavailable',
         path: issue.path.join('.') || '$',
         message: issue.message,
       })),
@@ -49,6 +56,11 @@ export function validateSnapshot(input: unknown): SnapshotValidationResult {
   for (const value of snapshot.goldValues) {
     if (value.patchId !== snapshot.patch.id) issues.push({ code: 'PATCH_MISMATCH', path: `goldValues.${value.id}.patchId`, message: `Gold value belongs to ${value.patchId}, snapshot is ${snapshot.patch.id}.` });
     if (!provenanceIds.has(value.source)) issues.push({ code: 'MISSING_PROVENANCE', path: `goldValues.${value.id}.source`, message: `Missing provenance for source: ${value.source}.` });
+  }
+
+  if (options.requireIdentity !== false && issues.length === 0) {
+    const identity = verifySnapshotIdentity(input, options.expectedIdentity);
+    if (!identity.ok) issues.push({ code: identity.code, path: 'patch.snapshotId', message: identity.reason });
   }
 
   return issues.length ? { ok: false, issues } : { ok: true, snapshot };

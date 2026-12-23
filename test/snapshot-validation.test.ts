@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { validateSnapshot } from '../src/domain/snapshot-validation';
+import { computeSnapshotIdentity } from '../src/domain/snapshot-identity';
 
-const validSnapshot = () => ({
+const validSnapshot = () => {
+  const content = {
   schemaVersion: 1,
-  patch: { id: '7.2e', displayName: '7.2e', status: 'active', snapshotId: 'snapshot-7-2e', rulesVersion: 'rules-1' },
+  patch: { id: '7.2e', displayName: '7.2e', status: 'active', snapshotId: '', rulesVersion: 'rules-1' },
   champions: [{
     id: 'champion.ahri', name: 'Ahri', roles: ['mid'], resourceType: 'mana', baseStats: { attackDamage: 53 },
     growthRules: { attackDamage: 'linear' }, forms: ['base'], patchId: '7.2e',
@@ -17,7 +19,9 @@ const validSnapshot = () => ({
     complete: true, derivation: 'isolating basic component', confidence: 'verified',
   }],
   provenance: [{ sourceId: 'riot-review', capturedAt: '2026-09-27T00:00:00Z', verificationStatus: 'verified' }],
-});
+  };
+  return { ...content, patch: { ...content.patch, snapshotId: computeSnapshotIdentity(content).digest } };
+};
 
 describe('validateSnapshot', () => {
   it('accepts a patch-consistent snapshot with provenance', () => {

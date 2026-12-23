@@ -29,7 +29,7 @@ export const championSchema = z.object({
 export const itemSchema = z.object({
   id: nonEmptyId,
   name: z.string().trim().min(1),
-  cost: z.number().int().nonnegative(),
+  cost: z.number().int().positive(),
   stats: statValueSchema,
   passives: z.array(nonEmptyId),
   actives: z.array(nonEmptyId),
@@ -61,6 +61,7 @@ export const provenanceSchema = z.object({
 
 export const snapshotSchema = z.object({
   schemaVersion: z.literal(1),
+  snapshotIdentity: z.object({ algorithm: z.string().trim().min(1), version: z.string().trim().min(1), digest: z.string().regex(/^[a-f0-9]{64}$/) }).optional(),
   patch: patchSchema,
   champions: z.array(championSchema).min(1),
   items: z.array(itemSchema).min(1),
@@ -74,6 +75,9 @@ export const publicationManifestSchema = z.object({
   activePatchId: patchId.nullable(),
   previousPatchId: patchId.optional(),
   snapshotHashes: z.record(patchId, z.string().regex(/^[a-f0-9]{64}$/)),
+  // Parsed as data first so the publication loader can report an explicit
+  // unsupported algorithm/version instead of silently dropping the gate.
+  snapshotIdentity: z.object({ algorithm: z.string().trim().min(1), version: z.string().trim().min(1) }).optional(),
   publishedAt: z.string().datetime({ offset: true }),
   reason: z.string().trim().min(1).optional(),
   approval: z.object({ actor: nonEmptyId, approvedAt: z.string().datetime({ offset: true }), candidateHash: z.string().regex(/^[a-f0-9]{64}$/), reason: nonEmptyId }).optional(),

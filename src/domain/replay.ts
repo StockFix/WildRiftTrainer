@@ -1,5 +1,5 @@
 import type { Item } from './schemas';
-import { purchaseItem, type PurchaseEvent, type TimelineState } from './timeline';
+import { purchaseItem, type PurchaseEvent, type PurchaseRejection, type TimelineState } from './timeline';
 
 export type ReplayStep = {
   index: number;
@@ -15,6 +15,11 @@ export type ReplayResult = {
   status: 'complete' | 'partial';
   steps: ReplayStep[];
   comparisonState: TimelineState;
+  failure?: {
+    code: PurchaseRejection['code'];
+    affectedEvent: { index: number; itemId: string };
+    reason: string;
+  };
 };
 
 export function replayTimeline(
@@ -24,28 +29,30 @@ export function replayTimeline(
 ): ReplayResult {
   let comparisonState = { inventory: [], events: [], cumulativeSpend: 0 } as TimelineState;
   const steps: ReplayStep[] = [];
-  let blockedReason: string | undefined;
+  let failure: ReplayResult['failure'];
 
   for (const [index, event] of events.entries()) {
     const activeItem = activeItems.find((item) => item.id === event.itemId);
     const comparisonItem = comparisonItems.find((item) => item.id === event.itemId);
-    if (blockedReason) {
-      steps.push({ index, itemId: event.itemId, status: 'not-reproducible', activeCost: activeItem?.cost ?? 0, comparisonCost: null, costDelta: null, reason: blockedReason });
+    if (failure) {
+      steps.push({ index, itemId: event.itemId, status: 'not-reproducible', activeCost: activeItem?.cost ?? 0, comparisonCost: null, costDelta: null, reason: failure.reason });
       continue;
     }
     if (!activeItem) {
-      blockedReason = 'Active snapshot does not contain the event item.';
-      steps.push({ index, itemId: event.itemId, status: 'not-reproducible', activeCost: 0, comparisonCost: null, costDelta: null, reason: 'Active snapshot does not contain the event item.' });
+      const reason = 'Active snapshot does not contain the event item.';
+      failure = { code: 'UNKNOWN_ITEM', affectedEvent: { index, itemId: event.itemId }, reason };
+      steps.push({ index, itemId: event.itemId, status: 'not-reproducible', activeCost: 0, comparisonCost: null, costDelta: null, reason });
       continue;
     }
     if (!comparisonItem) {
-      blockedReason = 'Comparison snapshot does not contain this item.';
-      steps.push({ index, itemId: event.itemId, status: 'not-reproducible', activeCost: activeItem.cost, comparisonCost: null, costDelta: null, reason: 'Comparison snapshot does not contain this item.' });
+      const reason = 'Comparison snapshot does not contain this item.';
+      failure = { code: 'UNKNOWN_ITEM', affectedEvent: { index, itemId: event.itemId }, reason };
+      steps.push({ index, itemId: event.itemId, status: 'not-reproducible', activeCost: activeItem.cost, comparisonCost: null, costDelta: null, reason });
       continue;
     }
     const result = purchaseItem(comparisonState, comparisonItems, event.itemId);
     if (!result.ok) {
-      blockedReason = result.message;
+      failure = { code: result.code, affectedEvent: result.affectedEvent, reason: result.reason };
       steps.push({ index, itemId: event.itemId, status: 'not-reproducible', activeCost: activeItem.cost, comparisonCost: null, costDelta: null, reason: result.message });
       continue;
     }
@@ -53,5 +60,5 @@ export function replayTimeline(
     steps.push({ index, itemId: event.itemId, status: 'replayed', activeCost: activeItem.cost, comparisonCost: comparisonItem.cost, costDelta: comparisonItem.cost - activeItem.cost });
   }
 
-  return { status: steps.every((step) => step.status === 'replayed') ? 'complete' : 'partial', steps, comparisonState };
+  return { status: steps.every((step) => step.status === 'replayed') ? 'complete' : 'partial', steps, comparisonState, ...(failure ? { failure } : {}) };
 }
