@@ -1,11 +1,43 @@
 {
   "name": "wildrift-trainer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A deterministic, patch-aware Wild Rift build trainer.",
+  "description": "A deterministic, patch-aware Wild Rift build constructor.",
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "check": "node --check src/domain.js && node --check src/app.js"
+    "dev": "vite --host 127.0.0.1",
+    "dev:demo": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && npm run build:public && npm run build:demo",
+    "build:public": "vite build --mode public",
+    "build:demo": "vite build --mode demo --outDir dist-demo",
+    "capture:official-roster": "tsx scripts/capture-official-roster.ts",
+    "import:champions": "tsx scripts/import-champion-candidates.ts",
+    "import:items-7-3": "tsx scripts/import-items-7-3.ts",
+    "import:items-7-3b": "tsx scripts/import-items-7-3b.ts",
+    "cache:items-7-3b-art": "tsx scripts/cache-7-3b-art.ts",
+    "cache:champion-art": "tsx scripts/cache-7-3b-champion-art.ts",
+    "audit:items-7-3-to-7-3b": "tsx scripts/audit-items-7-3-vs-7-3b.ts",
+    "operator": "tsx src/operator/publication-cli.ts",
+    "test": "vitest run test/*.test.ts && node --test test/domain.test.js && npm run test:packaging",
+    "test:packaging": "npm run build && node scripts/check-packaging.mjs",
+    "test:watch": "vitest test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "yaml": "^2.9.1",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
   }
 }

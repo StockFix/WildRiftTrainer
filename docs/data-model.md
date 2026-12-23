@@ -104,11 +104,13 @@ Represents a version of the game.
 
 ## PublicationManifest
 
-- `activePatchId`: current authoring patch.
+- `status`: `published` or `blocked`. A blocked manifest is valid operational state while no candidate is approved.
+- `activePatchId`: current authoring patch, or `null` while publication is blocked.
 - `previousPatchId`: optional replay patch.
 - `snapshotHashes`: content-addressed public files.
 - `approval`: non-sensitive actor, timestamp, report hash, warnings and reason.
 - `publishedAt`: atomic publication time.
+- `reason`: human-readable blocker when status is `blocked`.
 
 ## PatchUpdateRun
 

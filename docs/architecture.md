@@ -79,6 +79,8 @@ Guided UI
 
 The MVP has no public API server, runtime database, account service, or server-side build storage.
 
+The checked-in public manifest may be `blocked` when no complete verified snapshot exists. In that state the SPA fails closed and does not import development fixtures or legacy catalogs. Operator publication writes content-addressed files and rotates the manifest only after validation and approval.
+
 ## Expected evolution
 
 1. Replace the invalid legacy catalog with verified active and previous snapshots.

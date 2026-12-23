@@ -1,0 +1,1368 @@
+{
+  "source": "https://wiki.leagueoflegends.com/en-us",
+  "capturedAt": "2026-10-18T23:26:14.567Z",
+  "localOnly": true,
+  "noRuntimeFetch": true,
+  "champions": {
+    "champion.aatrox": {
+      "name": "Aatrox",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAatrox",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Aatrox_Render_WR.mp4/300px--Aatrox_Render_WR.mp4.jpg?ccbe5",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/9f33f51b84aff8c3ee5081111b515000a266709fcf98174b11d4c0a59f7ba124.jpg",
+      "bytes": 38830,
+      "mimeType": "image/jpeg",
+      "sha256": "6491b0fd3bfbcbe7f68e22d19811dfb2910f6c293497987de95926e98dbf896e"
+    },
+    "champion.ahri": {
+      "name": "Ahri",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAhri",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ahri_Render_WR.mp4/300px--Ahri_Render_WR.mp4.jpg?7da06",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e8f6bc40f73b86d8b2374e7e491ad13f33a53ab664a1a1410ed927b816e2e83c.jpg",
+      "bytes": 43578,
+      "mimeType": "image/jpeg",
+      "sha256": "3a743bc4bc717a37347f5d4bb9899d08284ca973a41c4929242bdbf85d11c75e"
+    },
+    "champion.akali": {
+      "name": "Akali",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAkali",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Akali_Render_WR.mp4/300px--Akali_Render_WR.mp4.jpg?ffc08",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/5b1efc31ea25543514264d2308fd125401f44842c1c10ff58a7c8df58b3a6cc3.jpg",
+      "bytes": 47414,
+      "mimeType": "image/jpeg",
+      "sha256": "1a84353480cee572b77bf7e23e923a4bbea6460a39a3bf4a09782c9e1a50dc37"
+    },
+    "champion.akshan": {
+      "name": "Akshan",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAkshan",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Akshan_Render_WR.mp4/300px--Akshan_Render_WR.mp4.jpg?33829",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/0d527ddd6f5a31779c5856f977255c471e1492f481584e16b9fbcb802c28aeda.jpg",
+      "bytes": 38152,
+      "mimeType": "image/jpeg",
+      "sha256": "45047bfac939900be5181ed784d61fae32302f956599a9bcc04ef15ad203d1c7"
+    },
+    "champion.alistar": {
+      "name": "Alistar",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAlistar",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Alistar_Render_WR.mp4/300px--Alistar_Render_WR.mp4.jpg?74fb4",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/6d2619c75afb9d1898ddc6010a3ccbe5165224bf873d2bb65453abf98623394b.jpg",
+      "bytes": 33225,
+      "mimeType": "image/jpeg",
+      "sha256": "2b8c68a0aba89e602b03e08ae9e673e26b939a17c425a45c24dfe0611615574c"
+    },
+    "champion.ambessa": {
+      "name": "Ambessa",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAmbessa",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ambessa_Render_WR.mp4/300px--Ambessa_Render_WR.mp4.jpg?3fdf2",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7af0a14e2c1456178cac8dfcc7fa8818d3857f6be1bd12d455ee6ffd661b2756.jpg",
+      "bytes": 42491,
+      "mimeType": "image/jpeg",
+      "sha256": "4959d49db302f6935b848a505b4f501f5c28696c8db7cec052cd4ee5f743ff6f"
+    },
+    "champion.amumu": {
+      "name": "Amumu",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAmumu",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Amumu_Render_WR.mp4/300px--Amumu_Render_WR.mp4.jpg?11d86",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/cd9899d1e493aba14395c41b0f3862f437bb7d2c6d69aadb0325723a2dd71b65.jpg",
+      "bytes": 40973,
+      "mimeType": "image/jpeg",
+      "sha256": "33bbe167c1afbe26e22bef1e9362d80a993c98b885ef10cc2906b6dc5b9f2dc4"
+    },
+    "champion.annie": {
+      "name": "Annie",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAnnie",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Annie_Render_WR.mp4/300px--Annie_Render_WR.mp4.jpg?b5bd2",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/f0f52aeeef186a9246cb8937d40f75a1080eac13a626f65bd0208e0f0332b44d.jpg",
+      "bytes": 44611,
+      "mimeType": "image/jpeg",
+      "sha256": "5f8163f092b8f37b34561d8641ebea1293ae75d5b027c2056570464dfe795d07"
+    },
+    "champion.ashe": {
+      "name": "Ashe",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAshe",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ashe_Render_WR.mp4/300px--Ashe_Render_WR.mp4.jpg?ce7d3",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/4ad10ac52897b598fc6dcee9735e586f2f46ce1212c4895922048039a7eddf02.jpg",
+      "bytes": 41671,
+      "mimeType": "image/jpeg",
+      "sha256": "a22c3e8f7900faf52aa3c8ac662512550e187d578a1b3a6f49b153124f92c5bc"
+    },
+    "champion.aurelion-sol": {
+      "name": "Aurelion Sol",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAurelion_Sol",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Aurelion_Sol_Render_WR.mp4/300px--Aurelion_Sol_Render_WR.mp4.jpg?a6bdf",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/08c333d61b18ab9ffe530663263aeb5992da1e0492b701a1363dc2ffa1fb4c0f.jpg",
+      "bytes": 56963,
+      "mimeType": "image/jpeg",
+      "sha256": "d96aedd30bab47e92fb767c18f5681634b2e9146ac7f8e54169d16827a28d707"
+    },
+    "champion.aurora": {
+      "name": "Aurora",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AAurora",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Aurora_Render_WR.mp4/300px--Aurora_Render_WR.mp4.jpg?6d48e",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/b4a7603f1c2c713fa9db151efe790210b5a2a20407528997752627e3a1fc5f0f.jpg",
+      "bytes": 45738,
+      "mimeType": "image/jpeg",
+      "sha256": "5381c13d55ef38d8673fb833e75989b8bcdd08220a5d1ec5ef8df16b68922749"
+    },
+    "champion.bard": {
+      "name": "Bard",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ABard",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Bard_Render_WR.mp4/300px--Bard_Render_WR.mp4.jpg?5efbc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/f4f5a0b829efbcc5b55ca64570e988d9825f6b5d75632cad8e88eac63be9851e.jpg",
+      "bytes": 38344,
+      "mimeType": "image/jpeg",
+      "sha256": "2a2b32b818e6027318a6c8050515479974666a563318bb5bec213b1ca0650deb"
+    },
+    "champion.blitzcrank": {
+      "name": "Blitzcrank",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ABlitzcrank",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Blitzcrank_Render_WR.mp4/300px--Blitzcrank_Render_WR.mp4.jpg?fc1e2",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/5b168d47e779654ad034386368cb19c6f94982571bbaf23cc2706486784285d4.jpg",
+      "bytes": 43820,
+      "mimeType": "image/jpeg",
+      "sha256": "adff39e6e9a6ce2eaf4a7b674df0c846fdcbc5e573ea713f8d6814abade5c185"
+    },
+    "champion.brand": {
+      "name": "Brand",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ABrand",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Brand_Render_WR.mp4/300px--Brand_Render_WR.mp4.jpg?6b143",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/457cbc176b75826a99986794e538410226c2673d9398f302e3c072c92a4414da.jpg",
+      "bytes": 43629,
+      "mimeType": "image/jpeg",
+      "sha256": "db50df7170f61060daafec6dd7bea5bc7250afe1846e32e697f0aee48e9ae0b9"
+    },
+    "champion.braum": {
+      "name": "Braum",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ABraum",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Braum_Render_WR.mp4/300px--Braum_Render_WR.mp4.jpg?4a983",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/80b261cc47016da8eb671405956f146cd7876d1dc0db4c3426954a9b80b20707.jpg",
+      "bytes": 42678,
+      "mimeType": "image/jpeg",
+      "sha256": "71eaafcb428171e2d1f0f7106f61277423d90daa9004929f62ccac1c503abc6f"
+    },
+    "champion.caitlyn": {
+      "name": "Caitlyn",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ACaitlyn",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Caitlyn_Render_WR.mp4/300px--Caitlyn_Render_WR.mp4.jpg?4eb98",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/1966a88b8805a88a2e7b38c28f3c37ffc29aec4be898c91536b3f03ef57eb095.jpg",
+      "bytes": 61600,
+      "mimeType": "image/jpeg",
+      "sha256": "a8a7cf7eb7655bfe0ccbe94a2a982a889b6144d0fc5f9a5171ab2f5eed31bd31"
+    },
+    "champion.camille": {
+      "name": "Camille",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ACamille",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Camille_Render_WR.mp4/264px--Camille_Render_WR.mp4.jpg?cfe16",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/da65e3ce591155949e5b05e611f16b22e102985d683ff72705ec9cc1785e029e.jpg",
+      "bytes": 23437,
+      "mimeType": "image/jpeg",
+      "sha256": "6e891c4af1dd48e03618c304dbd63bd001b75a1428b4ac2fe7b38871441ac367"
+    },
+    "champion.chogath": {
+      "name": "Cho'Gath",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Cho'Gath",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.corki": {
+      "name": "Corki",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ACorki",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Corki_Render_WR.mp4/300px--Corki_Render_WR.mp4.jpg?25a0c",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/69b57b2138c3630d9c93f846445340ce51492c42090638202f8b081322667ad0.jpg",
+      "bytes": 42156,
+      "mimeType": "image/jpeg",
+      "sha256": "365a524c02c568bee7ade399c53bdb61b7693b6c1ff01104a91b9b99be38579f"
+    },
+    "champion.darius": {
+      "name": "Darius",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ADarius",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Darius_Render_WR.mp4/300px--Darius_Render_WR.mp4.jpg?9037d",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7770b8440ec726b4d1e2e6ad7def0b015bbcce51eda39217eec2d834f4358e23.jpg",
+      "bytes": 34844,
+      "mimeType": "image/jpeg",
+      "sha256": "4ea8b75edef5b1f015e535bc606af18e3d3058d5cb1acd3c2dced234ca558bfd"
+    },
+    "champion.diana": {
+      "name": "Diana",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ADiana",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Diana_Render_WR.mp4/300px--Diana_Render_WR.mp4.jpg?0ff4d",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/99f45b83423132948ba5523588cf57211de0a5f999f34c8e2598c7a2264cbccc.jpg",
+      "bytes": 43188,
+      "mimeType": "image/jpeg",
+      "sha256": "8204004137764ae9d09e15af132ff6cbe8cbb7f48d0465a92181e97b9fa35ada"
+    },
+    "champion.dr-mundo": {
+      "name": "Dr. Mundo",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ADr._Mundo",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Dr._Mundo_Render_WR.mp4/300px--Dr._Mundo_Render_WR.mp4.jpg?1ca66",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/aa99963af6b9ca49a1343e0ec6aa7d054d55f6b69e0bf626fd6507b7eb540204.jpg",
+      "bytes": 37045,
+      "mimeType": "image/jpeg",
+      "sha256": "1c90731a092178c6f952b61e78a26bca8cb6fb7e0857d3015a5ba71813524c10"
+    },
+    "champion.draven": {
+      "name": "Draven",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ADraven",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Draven_Render_WR.mp4/300px--Draven_Render_WR.mp4.jpg?a84dc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/32b8265f9ddf23312887d906cc5fb5a04d06d7507d84c054b9488ec2522e2a8a.jpg",
+      "bytes": 41845,
+      "mimeType": "image/jpeg",
+      "sha256": "23559c4d88d312a595d07881fb7beb327b37c7f76b69aca5b8aabcbc1c855536"
+    },
+    "champion.ekko": {
+      "name": "Ekko",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AEkko",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ekko_Render_WR.mp4/300px--Ekko_Render_WR.mp4.jpg?f1a34",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/4bc1fc1637d7e6d92ac24823761d750cf2cf0b367a512a32ea2e47096cc2823c.jpg",
+      "bytes": 43251,
+      "mimeType": "image/jpeg",
+      "sha256": "068fdd4cb6a3767b7d69f2d22b5c7c892b45ef9c8a77147cb603885953d36024"
+    },
+    "champion.evelynn": {
+      "name": "Evelynn",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AEvelynn",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Evelynn_Render_WR.webm/288px--Evelynn_Render_WR.webm.jpg?9f781",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/942417b4e0b30591605f9fcb5c3df2c23d553b74dc9c65534ac62492dae78ad3.jpg",
+      "bytes": 35867,
+      "mimeType": "image/jpeg",
+      "sha256": "2e5f7107214c195a31df8835c73a9609958547fdabb3001446058d44ffc82ea3"
+    },
+    "champion.ezreal": {
+      "name": "Ezreal",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AEzreal",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ezreal_Render_WR.mp4/300px--Ezreal_Render_WR.mp4.jpg?e03af",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/05bcb202e1a8ef83a29b5de805a0d881032f4057c3d87d591d6200f0f9fcf969.jpg",
+      "bytes": 39624,
+      "mimeType": "image/jpeg",
+      "sha256": "09c9b518a024f8646fd77847aa516ae735676835e4793cb8a1cc6b2f0be9b51c"
+    },
+    "champion.fiddlesticks": {
+      "name": "Fiddlesticks",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AFiddlesticks",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Fiddlesticks_Render_WR.mp4/300px--Fiddlesticks_Render_WR.mp4.jpg?c2e7a",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7f0dea8774afad4711866787849a0a4a18d340eb066d8fc296bad5ad4ed16fed.jpg",
+      "bytes": 37254,
+      "mimeType": "image/jpeg",
+      "sha256": "8394819e65f4d72cbcf321fb3a49c12f4be2f551c576ea1dfda6b575354d9610"
+    },
+    "champion.fiora": {
+      "name": "Fiora",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AFiora",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Fiora_Render_WR.mp4/300px--Fiora_Render_WR.mp4.jpg?9fb5b",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/5cfea5a072ec26d0d315156cf009d65f8dc4ecdcd96a015888f0a67b01b4e27f.jpg",
+      "bytes": 37600,
+      "mimeType": "image/jpeg",
+      "sha256": "8c8c70e5340a68f5d03e37334eacd29b386fcf59b1220fc4cc49b1e7b4b96fd7"
+    },
+    "champion.fizz": {
+      "name": "Fizz",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AFizz",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Fizz_Render_WR.mp4/300px--Fizz_Render_WR.mp4.jpg?17f82",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e4873ae6b81217117ba53b6fea3f2ab8798b91618eb39b25a46df3abdae018c1.jpg",
+      "bytes": 42662,
+      "mimeType": "image/jpeg",
+      "sha256": "cb11aa04304eb30d0f86407c1f985a5a94aa96bda7c3510c114c29c7efa5c104"
+    },
+    "champion.galio": {
+      "name": "Galio",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AGalio",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Galio_Render_WR.mp4/300px--Galio_Render_WR.mp4.jpg?2a4d7",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/17d69d8f4c5d17bd20d2ad5fbaa0fbe251b2eb884df10e097de9698cf4c5fcf1.jpg",
+      "bytes": 33851,
+      "mimeType": "image/jpeg",
+      "sha256": "4ad5287b0946228f506c8599aea544c4cbec5ab68ce0819bc7b5ae27048eb4fe"
+    },
+    "champion.garen": {
+      "name": "Garen",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AGaren",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Garen_Render_WR.mp4/300px--Garen_Render_WR.mp4.jpg?32976",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/443131b6abb2aa5e51c711be26d683ac758e35844b99da94ef57b8de19eecd26.jpg",
+      "bytes": 49714,
+      "mimeType": "image/jpeg",
+      "sha256": "bc4b80531178f8cb942eea3e92e86ad51934fdf5f80884989110d9587c6522ab"
+    },
+    "champion.gnar": {
+      "name": "Gnar",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AGnar",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Gnar_Render_WR.mp4/300px--Gnar_Render_WR.mp4.jpg?d4ecc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/123758c9f74a761ee17f1179cb34b63286695a78696bfdcd53d097f938f6c123.jpg",
+      "bytes": 44726,
+      "mimeType": "image/jpeg",
+      "sha256": "ac717ea1a6c609b59c5cb14979cbd0c62e638536d92128cc675631690ab27912"
+    },
+    "champion.gragas": {
+      "name": "Gragas",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AGragas",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Gragas_Render_WR.mp4/300px--Gragas_Render_WR.mp4.jpg?81d41",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/1800d140448c11724e8d72935c1dc2b5945687122a52950466502a1785eeb9c8.jpg",
+      "bytes": 36037,
+      "mimeType": "image/jpeg",
+      "sha256": "825d34c35b344128630108e867b799f8cff56d201abaed20ae6f4c9d0ad5ea86"
+    },
+    "champion.graves": {
+      "name": "Graves",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AGraves",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Graves_Render_WR.mp4/300px--Graves_Render_WR.mp4.jpg?c5c66",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/a32ed1c1e4d8aab54f55ec8ea3e90347a003602edd490c1e4c8f2634b6a8b47b.jpg",
+      "bytes": 30912,
+      "mimeType": "image/jpeg",
+      "sha256": "f8bf28602af73ac848fdd312b60425e4fe4ea17b915653d1e8f1e5ad0be081ce"
+    },
+    "champion.gwen": {
+      "name": "Gwen",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AGwen",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Gwen_Render_WR.mp4/300px--Gwen_Render_WR.mp4.jpg?ab15f",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/b459747b4ee3e23bf4b73e29de862c571aa5dbec4ccda01234f71e5381dee365.jpg",
+      "bytes": 54883,
+      "mimeType": "image/jpeg",
+      "sha256": "f049a2583a0398354837f1f906f9c0292b6b6f7673b7d85ade7f63fc82ad5ddf"
+    },
+    "champion.hecarim": {
+      "name": "Hecarim",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AHecarim",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Hecarim_Render_WR.mp4/300px--Hecarim_Render_WR.mp4.jpg?fbed6",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/04cba242ecf92a263f6a5ef1964caad0653b086c7c3349de4db2a59c2f3b19d5.jpg",
+      "bytes": 36912,
+      "mimeType": "image/jpeg",
+      "sha256": "389fca4451d026e3bdc9a8afedee0443fed95dbd79624fe4126c5e11ab9ed28f"
+    },
+    "champion.heimerdinger": {
+      "name": "Heimerdinger",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AHeimerdinger",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Heimerdinger_Render_WR.mp4/300px--Heimerdinger_Render_WR.mp4.jpg?27b88",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/b63eed8ce42109390394b184e59832446029b0d6983f417c5b4cdbb325e3d744.jpg",
+      "bytes": 52190,
+      "mimeType": "image/jpeg",
+      "sha256": "519fe4dee5a8c048e7011ba929b09683111ddda3a761c60e87b2fc6af2f10d0d"
+    },
+    "champion.hwei": {
+      "name": "Hwei",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Hwei",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.irelia": {
+      "name": "Irelia",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AIrelia",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Irelia_Render_WR.mp4/300px--Irelia_Render_WR.mp4.jpg?751d1",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/d67417a16cd6ab1849ffdd2ad74cddbaecf55f88cc3a91281c844ceb5e590dbd.jpg",
+      "bytes": 45932,
+      "mimeType": "image/jpeg",
+      "sha256": "2487f31feb6de14ab7c09040498e8f1b3a460c9e5fcb3a5dbea3de42d2c12372"
+    },
+    "champion.janna": {
+      "name": "Janna",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AJanna",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Janna_Render_WR.mp4/300px--Janna_Render_WR.mp4.jpg?f7655",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/dba81672f32c065c94d518fefacc26a5cfab7f0a2cc28e9a5ae1603ac8c53ca5.jpg",
+      "bytes": 35703,
+      "mimeType": "image/jpeg",
+      "sha256": "f23bfb8a6036c831a8839f6154b9665d8e1de1389dfce5cb79e6fdd2356d018f"
+    },
+    "champion.jarvan-iv": {
+      "name": "Jarvan IV",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AJarvan_IV",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Jarvan_IV_Render_WR.mp4/300px--Jarvan_IV_Render_WR.mp4.jpg?25a93",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e6c2ca1204d23f4fe8b7c8bea5f1325c65c5ff2388ce0cc3af04494e7b198cd9.jpg",
+      "bytes": 40417,
+      "mimeType": "image/jpeg",
+      "sha256": "183271312170da506555900a0b389c4b8fc9e57ab1afaa449a48f2aec1d65e51"
+    },
+    "champion.jax": {
+      "name": "Jax",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AJax",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Jax_Render_WR.mp4/300px--Jax_Render_WR.mp4.jpg?bba6b",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/93555ad224175e7c48ca1198a541e1bd6ff5f23a524540bc65feaed41372a308.jpg",
+      "bytes": 32890,
+      "mimeType": "image/jpeg",
+      "sha256": "f6e0547faf1ce9265c79a8d94e132a4a0eec712fa31308ce77d8f9b991914937"
+    },
+    "champion.jayce": {
+      "name": "Jayce",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AJayce",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Jayce_Render_WR.mp4/300px--Jayce_Render_WR.mp4.jpg?628b7",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/19db031f6a6e5891999cc5b41f23021688f4cd65ebee55465873f6b3b78fd2d1.jpg",
+      "bytes": 36228,
+      "mimeType": "image/jpeg",
+      "sha256": "078a662fd19375207b2d859830e996e837d17c750f8fce241eed616f6ebf0264"
+    },
+    "champion.jhin": {
+      "name": "Jhin",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AJhin",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Jhin_Render_WR.mp4/300px--Jhin_Render_WR.mp4.jpg?c472e",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/af436d6c11872da3c641f25e2aafd122d74f55b0d137c3ff17b777dfeec8f2cb.jpg",
+      "bytes": 42795,
+      "mimeType": "image/jpeg",
+      "sha256": "7765e6948a9f1efcc85e4322964eaf403e48a61fb426e59f55936f81e2659e5e"
+    },
+    "champion.jinx": {
+      "name": "Jinx",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AJinx",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Jinx_Render_WR.mp4/300px--Jinx_Render_WR.mp4.jpg?343cc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/5d75401cff4a529f7a5f8c430a42e028c250586383664426c64a25e220acb2b5.jpg",
+      "bytes": 55925,
+      "mimeType": "image/jpeg",
+      "sha256": "18b82ba53e8aedcc394c15bbb3655e0974f95eaef9ad711cb487f0e467e065a4"
+    },
+    "champion.ksante": {
+      "name": "K'Sante",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:K'Sante",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.kaisa": {
+      "name": "Kai'Sa",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKai'Sa",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kai%27Sa_Render_WR.mp4/300px--Kai%27Sa_Render_WR.mp4.jpg?0cc74",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/bf2c0ba313767a40433edd5f1ca443b9e14ac16a40e6f2348f8d460e883c1bdf.jpg",
+      "bytes": 34740,
+      "mimeType": "image/jpeg",
+      "sha256": "c1052e06e44b656411422a9081516f26a2d713a37d701ec72fe2789e1ace0ad4"
+    },
+    "champion.kalista": {
+      "name": "Kalista",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKalista",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kalista_Render_WR.mp4/300px--Kalista_Render_WR.mp4.jpg?c622b",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e0693759e4e5a1e53c78d506d2c8d72bd39923a1f1b3c5648b03de574ac358e7.jpg",
+      "bytes": 43234,
+      "mimeType": "image/jpeg",
+      "sha256": "41d8c8128e132619d4b7fb99141add8970c093c2f404928303f5a97e85bff665"
+    },
+    "champion.karma": {
+      "name": "Karma",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKarma",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Karma_Render_WR.mp4/300px--Karma_Render_WR.mp4.jpg?d8f5f",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/4dd8e23637a4496394fec7b713a4b834f28382fc9c77c83b258f9edafd229454.jpg",
+      "bytes": 38704,
+      "mimeType": "image/jpeg",
+      "sha256": "2508edc48fb0b341203528dfe89c9024ffa3118bb2d5a950d6852ff5aea59d2b"
+    },
+    "champion.kassadin": {
+      "name": "Kassadin",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKassadin",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kassadin_Render_WR.mp4/300px--Kassadin_Render_WR.mp4.jpg?bab6e",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/a999e431fd42fd77d82f4635a5dbfefb97695e90a832ffd5d63cd3e895b5f40e.jpg",
+      "bytes": 35107,
+      "mimeType": "image/jpeg",
+      "sha256": "1a75117b9e5571b8e14576b1fe9fb63331ada72dd936c95c7ef6f5985c3b3b29"
+    },
+    "champion.katarina": {
+      "name": "Katarina",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKatarina",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Katarina_Render_WR.mp4/300px--Katarina_Render_WR.mp4.jpg?96b1e",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/2f55f243e030588dabc19714657e1350f0e2041df75e8c64f161c7f8880a898c.jpg",
+      "bytes": 45249,
+      "mimeType": "image/jpeg",
+      "sha256": "019d250b69be7d7874191896d06755d1b633fd9de5455a1ee99cca4ddfd1dde3"
+    },
+    "champion.kayle": {
+      "name": "Kayle",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKayle",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kayle_Render_WR.mp4/284px--Kayle_Render_WR.mp4.jpg?18dcc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/5bc3618a7cee10fcca7d915837179ccb5c919950839597ae46790476411d820e.jpg",
+      "bytes": 37045,
+      "mimeType": "image/jpeg",
+      "sha256": "b4970c20b56797312e2fabc8a999babe9f1cc5791e2c9e82d75d487e2e719fe9"
+    },
+    "champion.kayn": {
+      "name": "Kayn",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKayn",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kayn_Render_WR.mp4/300px--Kayn_Render_WR.mp4.jpg?380d0",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/ca67013341271e9beeb932ff018a5eedd8af2a249613aec295ebb8f4e5b81e64.jpg",
+      "bytes": 28070,
+      "mimeType": "image/jpeg",
+      "sha256": "145c4df5b791f08c330fe6c90c1f226e28da7e3509d1ba384b95067f4272d6f2"
+    },
+    "champion.kennen": {
+      "name": "Kennen",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKennen",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kennen_Render_WR.mp4/300px--Kennen_Render_WR.mp4.jpg?6fd1e",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/80a3a51c666713d5dda63af7a481f40871180cacf28b17b687dfb0e22c3a6b19.jpg",
+      "bytes": 33378,
+      "mimeType": "image/jpeg",
+      "sha256": "05613ead0edf319f70803e152869b4d65739e9f0597332fd78d37d4fe2376bb2"
+    },
+    "champion.khazix": {
+      "name": "Kha'Zix",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKha'Zix",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kha%27Zix_Render_WR.mp4/300px--Kha%27Zix_Render_WR.mp4.jpg?e36f4",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/34f161132afc10e09f1c778a306983bcf28ad7ebf5cec3579e06ad26e7608062.jpg",
+      "bytes": 43836,
+      "mimeType": "image/jpeg",
+      "sha256": "dd060c0b810ded4b0d7e471ab8379194120dc444a32f2e804bbeb06b24bb76fd"
+    },
+    "champion.kindred": {
+      "name": "Kindred",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AKindred",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Kindred_Render_WR.mp4/300px--Kindred_Render_WR.mp4.jpg?8edca",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/66de3536b20e3757f81bd027ad5f27f8999222a79e1069b1b6421499ba48f356.jpg",
+      "bytes": 42891,
+      "mimeType": "image/jpeg",
+      "sha256": "7addd0e07e14bc160c5222fa634529773e8091a96bc584e777e23e7ffe10e7e6"
+    },
+    "champion.kogmaw": {
+      "name": "Kog'Maw",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Kog'Maw",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.lee-sin": {
+      "name": "Lee Sin",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ALee_Sin",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Lee_Sin_Render_WR.mp4/300px--Lee_Sin_Render_WR.mp4.jpg?fb602",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7a24eda1538e6e6248b6b1f36e6ef1dca0947246ccec2d9268c3db6042789dcb.jpg",
+      "bytes": 28058,
+      "mimeType": "image/jpeg",
+      "sha256": "c3c5aad3be7fffa6c38ac0f5d0c26c51e95b648d04a55f1a05f843af1bc93921"
+    },
+    "champion.leona": {
+      "name": "Leona",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ALeona",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Leona_Render_WR.mp4/300px--Leona_Render_WR.mp4.jpg?e772d",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/9691a127707aa6d24716d45b446298ae8736da538ed4cb30b09525aa2e03f54a.jpg",
+      "bytes": 42535,
+      "mimeType": "image/jpeg",
+      "sha256": "93490c67951d0b75e5b4d9363a32691f19fee3c28961334a3f4f3bf13d0500c6"
+    },
+    "champion.lillia": {
+      "name": "Lillia",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ALillia",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Lillia_Render_WR.mp4/300px--Lillia_Render_WR.mp4.jpg?d5ccc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/2d746baa1365c2610d4ab346dc26d8c0521667f816031df0263f13490943a307.jpg",
+      "bytes": 41266,
+      "mimeType": "image/jpeg",
+      "sha256": "780428b0766704d2e731127b845e759bd29623ab0730f42fb088146e7f3daf16"
+    },
+    "champion.lissandra": {
+      "name": "Lissandra",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ALissandra",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Lissandra_Render_WR.mp4/300px--Lissandra_Render_WR.mp4.jpg?d14d9",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/a479e2c38301208938819edf85d198d6eed142b0bb7939c7965ec93b9aac8674.jpg",
+      "bytes": 34551,
+      "mimeType": "image/jpeg",
+      "sha256": "936bc000636dd2573207953454d42e35b4b2003c7fe97977c50c7edddf4e867c"
+    },
+    "champion.lucian": {
+      "name": "Lucian",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ALucian",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Lucian_Render_WR.mp4/264px--Lucian_Render_WR.mp4.jpg?15e53",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/022a3bdf2ef476687c694478ba18681f8893afa7f64c179a3b417726386ad9b6.jpg",
+      "bytes": 2612,
+      "mimeType": "image/jpeg",
+      "sha256": "dad15af317956705f69c39ae0ab27aa7304ef335ea01926d9a1107ede07d8b5c"
+    },
+    "champion.lulu": {
+      "name": "Lulu",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ALulu",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Lulu_Render_WR.mp4/300px--Lulu_Render_WR.mp4.jpg?d7325",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/b5733ef6900d33c1f1fc8711c67e5f74dc31eb1872639c83cf81e41606f827c8.jpg",
+      "bytes": 41361,
+      "mimeType": "image/jpeg",
+      "sha256": "c9fde462f3bc9793d3581a1705681150f0ff76fa5ee6600324bdda6505268cb2"
+    },
+    "champion.lux": {
+      "name": "Lux",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ALux",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Lux_Render_WR.mp4/300px--Lux_Render_WR.mp4.jpg?68323",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/0639a317b417f605ab8a93582bb81b181bb96ddb9baeb4ecdf3410e679e38d42.jpg",
+      "bytes": 47070,
+      "mimeType": "image/jpeg",
+      "sha256": "38ff672fd0bc76b3b788fb67346bd3ff16209df6acef86561bc67bcc4a2efe92"
+    },
+    "champion.malphite": {
+      "name": "Malphite",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMalphite",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Malphite_Render_WR.mp4/300px--Malphite_Render_WR.mp4.jpg?57d63",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/d80a47a390624041a602425724d3b7e1e767597ab0ae988f8d1a2674cccd3b16.jpg",
+      "bytes": 29482,
+      "mimeType": "image/jpeg",
+      "sha256": "721a9130abbcac4135c1f8474ba9c63355eae55a7d5c47a0f5062b4eca758327"
+    },
+    "champion.maokai": {
+      "name": "Maokai",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMaokai",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Maokai_Render_WR.mp4/300px--Maokai_Render_WR.mp4.jpg?beb7a",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/5c0f4dcf8ecc8099ba50f81d514a934790ed4ef4cd00ce7128f7117e708265b5.jpg",
+      "bytes": 38904,
+      "mimeType": "image/jpeg",
+      "sha256": "54823e1eaa1283d5ba174b6fbc700bae8f8e43065d7453f8a18d51cfb2db392c"
+    },
+    "champion.master-yi": {
+      "name": "Master Yi",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMaster_Yi",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Master_Yi_Render_WR.mp4/300px--Master_Yi_Render_WR.mp4.jpg?270ea",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/f082655b5f2c96420ff7a69d61e67f1d8b472b0c954af415747f989dba78faa4.jpg",
+      "bytes": 52616,
+      "mimeType": "image/jpeg",
+      "sha256": "626167bac0bebd57102bf28c780fd3b28c3edd8f9ea2891d47320210b65c1877"
+    },
+    "champion.mel": {
+      "name": "Mel",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMel",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Mel_Render_WR.webm/300px--Mel_Render_WR.webm.jpg?0bbf8",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/3cc3e4784e2b34529e643d2fca2b42d1d3131d8085e1b78b29164315fedd916a.jpg",
+      "bytes": 49304,
+      "mimeType": "image/jpeg",
+      "sha256": "4f3cc6be18ad3ab99a652ba574a07a8bd485f6694f232fbde033b10d97f056cf"
+    },
+    "champion.milio": {
+      "name": "Milio",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMilio",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Milio_Render_WR.mp4/300px--Milio_Render_WR.mp4.jpg?5e078",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/4f8e10fda96f45344fec98fbcb6d18b405d148e75010bb6e78802a5bb4513586.jpg",
+      "bytes": 64653,
+      "mimeType": "image/jpeg",
+      "sha256": "550fcb35fded79a8081f437f2457bd87ba360bb2cda6161bf584f577119b4b85"
+    },
+    "champion.miss-fortune": {
+      "name": "Miss Fortune",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMiss_Fortune",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Miss_Fortune_Render_WR.mp4/300px--Miss_Fortune_Render_WR.mp4.jpg?b32b3",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e8f7e3361796e13a3ef2de0cfea0ad77b89c04861b8c276c161ccd2c97064f83.jpg",
+      "bytes": 39211,
+      "mimeType": "image/jpeg",
+      "sha256": "836ed39cec35c42164babecae9c5e8273330d5b58543714286ea765700ddaeb4"
+    },
+    "champion.mordekaiser": {
+      "name": "Mordekaiser",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMordekaiser",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Mordekaiser_Render_WR.mp4/300px--Mordekaiser_Render_WR.mp4.jpg?27adf",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/60eadd83c62930083340d372a80b6c241a3f65ad58f903096d5f372d5f2facc7.jpg",
+      "bytes": 25459,
+      "mimeType": "image/jpeg",
+      "sha256": "5c0dc7a2330a150f24b88f6d6e3f06af2ce83a5e01f9d0ff95e321029c29cf3b"
+    },
+    "champion.morgana": {
+      "name": "Morgana",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AMorgana",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Morgana_Render_WR.mp4/300px--Morgana_Render_WR.mp4.jpg?9a5ac",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/b806e56e34579920871a454d6fb57581e2e2e22066cf1106be5d0ae4a6b50fb7.jpg",
+      "bytes": 32420,
+      "mimeType": "image/jpeg",
+      "sha256": "41ee42d60f9f961a146f586de1cc1f33c0ca0056a377e8e5963b199ae711ff87"
+    },
+    "champion.nami": {
+      "name": "Nami",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ANami",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Nami_Render_WR.mp4/294px--Nami_Render_WR.mp4.jpg?1b0e4",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/70107451ea452fdee5b391ebb6ca7639c871909cd3c67f39633b003402e9cdd7.jpg",
+      "bytes": 34994,
+      "mimeType": "image/jpeg",
+      "sha256": "09bd59aab2f9ea24216645f4d11785b12d493db73ec4d7c5ed4d6ebb8e789b1a"
+    },
+    "champion.nautilus": {
+      "name": "Nautilus",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ANautilus",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Nautilus_Render_WR.mp4/300px--Nautilus_Render_WR.mp4.jpg?2d5dc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/d6df34a7798899839f82c7f9518c4abcf99083f703e58c1ae7fb8c2504cf657f.jpg",
+      "bytes": 25395,
+      "mimeType": "image/jpeg",
+      "sha256": "9211bb1d48e1616e8c468823d33c4a54617b844bae23dcd22544c6dcd597a74d"
+    },
+    "champion.nasus": {
+      "name": "Nasus",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ANasus",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Nasus_Render_WR.mp4/300px--Nasus_Render_WR.mp4.jpg?d5e46",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/765468aa425004519c80271c8397cecc42317ed841aaeeb6db530db239d3b9b5.jpg",
+      "bytes": 41591,
+      "mimeType": "image/jpeg",
+      "sha256": "1f6f24d88cee937c1a01da0d1b296131fd4afddef3e2b344983a4e9d664b575f"
+    },
+    "champion.nidalee": {
+      "name": "Nidalee",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Nidalee",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.nilah": {
+      "name": "Nilah",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ANilah",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Nilah_Render_WR.mp4/300px--Nilah_Render_WR.mp4.jpg?b693d",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/744b1a47da389c1bda0fdf52daac61027f222dec5d40dd822810143cc66acde1.jpg",
+      "bytes": 64618,
+      "mimeType": "image/jpeg",
+      "sha256": "a8db954e124173ae51903a6a6b180ef7a3ac6d95286f0caaf57722d2b4f39723"
+    },
+    "champion.nocturne": {
+      "name": "Nocturne",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ANocturne",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Nocturne_Render_WR.mp4/300px--Nocturne_Render_WR.mp4.jpg?27224",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/61b76f4e458547ac874ebfd5a75bc9f7a6825aa318785051330ad719da91c5c1.jpg",
+      "bytes": 29427,
+      "mimeType": "image/jpeg",
+      "sha256": "d4fa305eb52d084341538cf063bf02b33dc769ec03bc14b6e0eae2eaa43755a4"
+    },
+    "champion.norra": {
+      "name": "Norra",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ANorra",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Norra_Render_WR.webm/288px--Norra_Render_WR.webm.jpg?d9442",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/0f697f57fdb1953b2245d45af2c9b8252ec043f256f0bc92fcb5dba0fc5f153a.jpg",
+      "bytes": 687,
+      "mimeType": "image/jpeg",
+      "sha256": "a3c79bd9b105035ea1f16aca4aaf612a23c56303dd407d1d573650003e97fa1b"
+    },
+    "champion.nunu-and-willump": {
+      "name": "Nunu & Willump",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Nunu%20%26%20Willump",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.olaf": {
+      "name": "Olaf",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AOlaf",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Olaf_Render_WR.mp4/300px--Olaf_Render_WR.mp4.jpg?da181",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/eb023953dfd32dd6416c7b24e7c2e56622099c23a387a86e23ac9abcb22e42d5.jpg",
+      "bytes": 43284,
+      "mimeType": "image/jpeg",
+      "sha256": "f4784aa7f00c49189b63e4ac5911d81f069c9547c606e9d820c6104c6736bd28"
+    },
+    "champion.orianna": {
+      "name": "Orianna",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AOrianna",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Orianna_Render_WR.mp4/300px--Orianna_Render_WR.mp4.jpg?e3cdb",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/6965c0b46a57de0a598c3e3d916e1e5e5ccdda5ca802338a1df3d51e746ebc8e.jpg",
+      "bytes": 39492,
+      "mimeType": "image/jpeg",
+      "sha256": "83105b5be859b0ebeb25a720862a7212803ec81b0e9e446df88e9f5b68520115"
+    },
+    "champion.ornn": {
+      "name": "Ornn",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AOrnn",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ornn_Render_WR.mp4/300px--Ornn_Render_WR.mp4.jpg?239d5",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/40a303ce064d37e44404dcd0d0226e90a2d857c71affbf390307ff4b80d0f1fe.jpg",
+      "bytes": 46009,
+      "mimeType": "image/jpeg",
+      "sha256": "e0b4cc017d3bb9dbcb9e4a3dae014b1bf2cf00fa72ee3701e2638e711ace8c1a"
+    },
+    "champion.pantheon": {
+      "name": "Pantheon",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Pantheon",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.poppy": {
+      "name": "Poppy",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3APoppy",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Poppy_Render_WR.mp4/300px--Poppy_Render_WR.mp4.jpg?28a40",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/5d9d5257b17013c4b97383435705eed6f3c7d593f19df7eb825c8d1b1b0e5e1d.jpg",
+      "bytes": 57804,
+      "mimeType": "image/jpeg",
+      "sha256": "cb631722a75d1611007c0f1f38ded99e6a92134f1960280a9d1e2d34cb3deb7e"
+    },
+    "champion.pyke": {
+      "name": "Pyke",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3APyke",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Pyke_Render_WR.mp4/300px--Pyke_Render_WR.mp4.jpg?e27b9",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/d21f48f13cfc0b43826e4d238db202d8dfb47c7d44ce877b2cff7c211c47fa4c.jpg",
+      "bytes": 60374,
+      "mimeType": "image/jpeg",
+      "sha256": "bae0d595804a20db3955be923eadb677b139d4afaa07e9330720affa563c3c2c"
+    },
+    "champion.rakan": {
+      "name": "Rakan",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ARakan",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Rakan_Render_WR.mp4/300px--Rakan_Render_WR.mp4.jpg?66272",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/0aad27e49e8298d08c8c0ff814ffa4cda83145ac745ca2de77afb586ffb9258b.jpg",
+      "bytes": 37038,
+      "mimeType": "image/jpeg",
+      "sha256": "0bd1e745d87321e8235c65a472249dcd9661ef500950546a927aaac9ace6ec5c"
+    },
+    "champion.rammus": {
+      "name": "Rammus",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ARammus",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Rammus_Render_WR.mp4/300px--Rammus_Render_WR.mp4.jpg?cece4",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e2b165a80b4bf34d4552649d1f881de65336d1fcff9e32185ba4f6484e334df7.jpg",
+      "bytes": 38811,
+      "mimeType": "image/jpeg",
+      "sha256": "d9688ed243fd38c2e8d58516e8e9111b183b92b07d18ee64712220ff1db9a7c0"
+    },
+    "champion.rell": {
+      "name": "Rell",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Rell",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.renekton": {
+      "name": "Renekton",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ARenekton",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Renekton_Render_WR.mp4/300px--Renekton_Render_WR.mp4.jpg?937e4",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/a70fdbbac5c8e89fd38be007b7dec097e6b0472880f170ce22ad65fe0bdcda7c.jpg",
+      "bytes": 51149,
+      "mimeType": "image/jpeg",
+      "sha256": "815265d5c305971a124da35f91a39e7e02fe545d76e44c15bd1c7d155e875268"
+    },
+    "champion.rengar": {
+      "name": "Rengar",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ARengar",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Rengar_Render_WR.mp4/300px--Rengar_Render_WR.mp4.jpg?3490e",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/61138f263128f3114fe6448a14759819299b294329dabceccf0a546380dbacd0.jpg",
+      "bytes": 39580,
+      "mimeType": "image/jpeg",
+      "sha256": "11695efbcb8194d25e2068454093cc55ca391606a8657372eef9ec92ff5393f2"
+    },
+    "champion.riven": {
+      "name": "Riven",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ARiven",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Riven_Render_WR.mp4/300px--Riven_Render_WR.mp4.jpg?73cfc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/337e18efa9d930aefefedf23c8e6015be84f6f517d7f05216bb42de4a0031aa0.jpg",
+      "bytes": 40779,
+      "mimeType": "image/jpeg",
+      "sha256": "dda43e23ca52eb27f471b650b6b026dc8f7731ab28de9e1fb9cf38683deb8683"
+    },
+    "champion.rumble": {
+      "name": "Rumble",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ARumble",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Rumble_Render_WR.mp4/300px--Rumble_Render_WR.mp4.jpg?73fa9",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/2fdccc40370dc247956111daeec13f6505e2ba984b500fae3e13038fbe61652b.jpg",
+      "bytes": 47871,
+      "mimeType": "image/jpeg",
+      "sha256": "4d394989e6d86665f90ce3d854c05ae0ef9bf7427b788c2104e21efc39205883"
+    },
+    "champion.ryze": {
+      "name": "Ryze",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ARyze",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ryze_Render_WR.mp4/300px--Ryze_Render_WR.mp4.jpg?44399",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/52e8276dd5fe5102899534e8e42830a8990aa8e814d9df604e9e950beb5dd817.jpg",
+      "bytes": 40228,
+      "mimeType": "image/jpeg",
+      "sha256": "b22294740ae71e07b1319bf45665522f29f9b83dddf205e1d9938c3db1504d26"
+    },
+    "champion.samira": {
+      "name": "Samira",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASamira",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Samira_Render_WR.mp4/300px--Samira_Render_WR.mp4.jpg?e5c60",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/98d5a2fd12513e9bb53136bfadc353a2114cf52f74802d890fe686bb7c72e31b.jpg",
+      "bytes": 40023,
+      "mimeType": "image/jpeg",
+      "sha256": "1ba5474f5d5abd448f2d704d7cba8fc0a984bac620b5002443a3f98a6996cc5f"
+    },
+    "champion.senna": {
+      "name": "Senna",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASenna",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Senna_Render_WR.mp4/300px--Senna_Render_WR.mp4.jpg?2e559",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7d5b29eae1d26532821287f1a3c552f1563047bddf67d103b5299e812e6c3e66.jpg",
+      "bytes": 41822,
+      "mimeType": "image/jpeg",
+      "sha256": "f6116bd22a5db99d96255df7b20416cbea6529ff8fac9f435d53078045190865"
+    },
+    "champion.seraphine": {
+      "name": "Seraphine",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASeraphine",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Seraphine_Render_WR.mp4/300px--Seraphine_Render_WR.mp4.jpg?b84e1",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/777bb37531a6bf2c819e589e904680a882f5f2adb10735f6616c22f85a65e7e5.jpg",
+      "bytes": 45282,
+      "mimeType": "image/jpeg",
+      "sha256": "f50787da02fcbefc933e140027ddb530a8df47c35e54629688debf1274e2378a"
+    },
+    "champion.sett": {
+      "name": "Sett",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Sett",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.shen": {
+      "name": "Shen",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AShen",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Shen_Render_WR.mp4/300px--Shen_Render_WR.mp4.jpg?d07f4",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e41b21833813cab0f7c857715bd0babed48589cb373f7c7fe7d05e11c28f2474.jpg",
+      "bytes": 34729,
+      "mimeType": "image/jpeg",
+      "sha256": "7383c114b773fcb4081c2a35d20a00db36e743e80ffb4d38434db1b1ce215bd6"
+    },
+    "champion.shyvana": {
+      "name": "Shyvana",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AShyvana",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Shyvana_Render_WR.mp4/300px--Shyvana_Render_WR.mp4.jpg?3a1ff",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/f28202ea3c0fd844a7d3f0002adaf94a0e985be146c4ff87b4d48873f324c234.jpg",
+      "bytes": 42737,
+      "mimeType": "image/jpeg",
+      "sha256": "c27e819e43c51999e117123eaed9194d58e84ba7d9379e207c4ecb5a48cdd188"
+    },
+    "champion.singed": {
+      "name": "Singed",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASinged",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Singed_Render_WR.mp4/300px--Singed_Render_WR.mp4.jpg?63d93",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7947e379df34a5d269f47709858013e8e8bd364889efe944c1a1c305523a184c.jpg",
+      "bytes": 41608,
+      "mimeType": "image/jpeg",
+      "sha256": "10b115161733a57147b026c54027ba93fb325fd0ef227bb2ce0f561dfc7486e2"
+    },
+    "champion.sion": {
+      "name": "Sion",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASion",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/Sion_OriginalLoading_WR.png?6599c",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/9cdeeb4afdb013f4e5627aaf31e0d648089a26b1a0b474d93e27a5adb3231629.png",
+      "bytes": 181316,
+      "mimeType": "image/png",
+      "sha256": "fa5d9e43b40d8bd8868c76dc41726d0e4517e869ec6e187d85aeb0bf97f321a1"
+    },
+    "champion.sivir": {
+      "name": "Sivir",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASivir",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Sivir_Render_WR.mp4/300px--Sivir_Render_WR.mp4.jpg?a4f49",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/aa9324f7fa0fcde1419f90dad9d639fc99dfa031e35a8f5eceeb352fe68e9df6.jpg",
+      "bytes": 39016,
+      "mimeType": "image/jpeg",
+      "sha256": "82b015118e66754e426306a86cb2fd22a9f7037e6e1dd0893dd1acf3244c4210"
+    },
+    "champion.skarner": {
+      "name": "Skarner",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Skarner",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.smolder": {
+      "name": "Smolder",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASmolder",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Smolder_Render_WR.mp4/300px--Smolder_Render_WR.mp4.jpg?c4dcc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/1071ed62210d2a9ea29037a29d4e8fd3c7cdb329cae7283cf696b3a706f119fd.jpg",
+      "bytes": 45766,
+      "mimeType": "image/jpeg",
+      "sha256": "ed2612eb74fea6e3bd6f82c2936881fc7d1bde2eef12549a6167c0790cb2c76a"
+    },
+    "champion.sona": {
+      "name": "Sona",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASona",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Sona_Render_WR.mp4/300px--Sona_Render_WR.mp4.jpg?da7bf",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/24723cb57daad1efb2225f841a0aa3a521110b30af544f9e6d487ff953227d21.jpg",
+      "bytes": 44554,
+      "mimeType": "image/jpeg",
+      "sha256": "210bdb730bb1d787e502f41861e244fc6d19da9debfe8a2a113ef501a827d31b"
+    },
+    "champion.soraka": {
+      "name": "Soraka",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASoraka",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Soraka_Render_WR.mp4/300px--Soraka_Render_WR.mp4.jpg?4c8dc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/abdc061ee5d3d636bef33201f68e828bbadbbd3d3f7c187059976dfb45aa0b60.jpg",
+      "bytes": 44592,
+      "mimeType": "image/jpeg",
+      "sha256": "a9bd3916ada1e994b8980a804c794ec90a8beeedbbe9c1b39cc3d0f91332173f"
+    },
+    "champion.swain": {
+      "name": "Swain",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASwain",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Swain_Render_WR.mp4/300px--Swain_Render_WR.mp4.jpg?57c87",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/63677ba5e69f0a7e0bb1bd786c1224d8e458ff269d79123d3604149bb11d8834.jpg",
+      "bytes": 38618,
+      "mimeType": "image/jpeg",
+      "sha256": "2c39765f631714c304d53c03738aba13919b89fa81de399fd6f97f92c23e9671"
+    },
+    "champion.syndra": {
+      "name": "Syndra",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ASyndra",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Syndra_Render_WR.mp4/300px--Syndra_Render_WR.mp4.jpg?9ecb6",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7dc6caae61457436f78b2c78604b4cb8c0574737e0ea710409441edfaff08772.jpg",
+      "bytes": 42653,
+      "mimeType": "image/jpeg",
+      "sha256": "a83a21e4a7b92a748c3ee880329d9dbbcfe8f41f1b47b95ccbc4ec913c8961ad"
+    },
+    "champion.taliyah": {
+      "name": "Taliyah",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Taliyah",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.talon": {
+      "name": "Talon",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ATalon",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Talon_Render_WR.mp4/300px--Talon_Render_WR.mp4.jpg?d453d",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/def2540415dc9ec8a59c5509d2f8f597bf1155e5f75f865a4737cb60cf8db923.jpg",
+      "bytes": 40627,
+      "mimeType": "image/jpeg",
+      "sha256": "33ca928b0564ecc0f0b884c9d0d114b1e5fb68e3fc9f3d14199723be0c502e17"
+    },
+    "champion.teemo": {
+      "name": "Teemo",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ATeemo",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Teemo_Render_WR.mp4/300px--Teemo_Render_WR.mp4.jpg?e5b27",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/6d833f9242ad770dda3698fe8cb8ccaaca6233e78bc8645493db3141b8014560.jpg",
+      "bytes": 52499,
+      "mimeType": "image/jpeg",
+      "sha256": "359725635a83caa5d84b79ac9498defc0b27bfedf0d668f3749e1160a1faec93"
+    },
+    "champion.thresh": {
+      "name": "Thresh",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AThresh",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Thresh_Render_WR.mp4/300px--Thresh_Render_WR.mp4.jpg?b2103",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/19a5ccaac9c40398c823637950b99db377e18a7eae9bd778ac1cb0c1a392d65a.jpg",
+      "bytes": 40972,
+      "mimeType": "image/jpeg",
+      "sha256": "ce9778ee6f403ba6ef9427565c7b9dfa6d124602c7fdcae1017461debcd25354"
+    },
+    "champion.tristana": {
+      "name": "Tristana",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ATristana",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Tristana_Render_WR.mp4/300px--Tristana_Render_WR.mp4.jpg?9cbdc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/f9314636d694e4e02d028f53617a8ce2ce60567c5a2c2c585fe618e210c328f2.jpg",
+      "bytes": 41713,
+      "mimeType": "image/jpeg",
+      "sha256": "ee5a1fd891a759162e4f49613f60f2750018a08e5456b1ceb535237597c698d8"
+    },
+    "champion.tryndamere": {
+      "name": "Tryndamere",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ATryndamere",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Tryndamere_Render_WR.mp4/300px--Tryndamere_Render_WR.mp4.jpg?33de7",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/76a34b51141f7ccc57c03d0eec7c364de057b3b5cbd625cea3696ce99acd4c64.jpg",
+      "bytes": 51685,
+      "mimeType": "image/jpeg",
+      "sha256": "77d20e25226dc50b9e6a5d00ecd11a793c254018ee259e73a016c52a43aca5c6"
+    },
+    "champion.twisted-fate": {
+      "name": "Twisted Fate",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ATwisted_Fate",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Twisted_Fate_Render_WR.mp4/300px--Twisted_Fate_Render_WR.mp4.jpg?fc51a",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/a57ded7df029239927e6f85acf03b2f449ffaf9b1ecfacedc18983c06d2d1515.jpg",
+      "bytes": 31677,
+      "mimeType": "image/jpeg",
+      "sha256": "78e2c525c5762891c842d5eaaadff0859d42ff6cce3a8feb9c63edc79ba74f7c"
+    },
+    "champion.twitch": {
+      "name": "Twitch",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3ATwitch",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Twitch_Render_WR.mp4/300px--Twitch_Render_WR.mp4.jpg?c5e80",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/6627ccd7cb4b57d53bd3e61d255c7ec5490cc6a6e60498241f38521acf3fb829.jpg",
+      "bytes": 40629,
+      "mimeType": "image/jpeg",
+      "sha256": "da8496eb6c0da7b96d08cc52218512d83120c8e488c05bdeea76aca514f1f087"
+    },
+    "champion.urgot": {
+      "name": "Urgot",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AUrgot",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Urgot_Render_WR.mp4/300px--Urgot_Render_WR.mp4.jpg?b5640",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/1862301bb5695547d27dafa9846c1c7e26f9d95345a15727b79784b5c4b7fd49.jpg",
+      "bytes": 34458,
+      "mimeType": "image/jpeg",
+      "sha256": "95f4a5b8784fc62be0dc59851969a0e527013ed5126303199eebbd01796dfcec"
+    },
+    "champion.varus": {
+      "name": "Varus",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVarus",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Varus_Render_WR.mp4/300px--Varus_Render_WR.mp4.jpg?08853",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/833a00b4f51c10f4b580617d9830504020e82fa43ee1eb8662b08df61f4e16bc.jpg",
+      "bytes": 41918,
+      "mimeType": "image/jpeg",
+      "sha256": "a163fd15bf88d8ba8657a8f206e1e481babb01be125a802d67fd13d94369344c"
+    },
+    "champion.vayne": {
+      "name": "Vayne",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVayne",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Vayne_Render_WR.mp4/300px--Vayne_Render_WR.mp4.jpg?84874",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/2b3d6ef309e674ae484379acbe1add3b1ed2930f72657af6cd7a8ff254f1fab7.jpg",
+      "bytes": 45146,
+      "mimeType": "image/jpeg",
+      "sha256": "2741783ed38fcf0c5c0b23c257c67304af669fb2e089c8aa06bda9a052f8c2f5"
+    },
+    "champion.veigar": {
+      "name": "Veigar",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVeigar",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Veigar_Render_WR.mp4/300px--Veigar_Render_WR.mp4.jpg?55039",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/0337d3ec76ce6291881b3459525a73467765e4f1bfd049919f9b3ed41a5be91b.jpg",
+      "bytes": 42078,
+      "mimeType": "image/jpeg",
+      "sha256": "2ec86e748d87702a9f2d6d8325d46ab242418f8167e6d3d09a660f94f6488fd1"
+    },
+    "champion.velkoz": {
+      "name": "Vel'Koz",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVel'Koz",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Vel%27Koz_Render_WR.mp4/300px--Vel%27Koz_Render_WR.mp4.jpg?1c797",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e2153e89f2dcfe554d7e087f9e5579d032db770cd2b12cdb2535eac94db0be52.jpg",
+      "bytes": 44333,
+      "mimeType": "image/jpeg",
+      "sha256": "b3cc49b7a9a6c953482941658bdce2b717139e139abd1318ffdccc7abfea5a49"
+    },
+    "champion.vex": {
+      "name": "Vex",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVex",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Vex_Render_WR.mp4/300px--Vex_Render_WR.mp4.jpg?9441d",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/d8afc2db0402c6c70c52351159ef6c9dfd8cf3243b8dd31e3de07e1f8da9fd5b.jpg",
+      "bytes": 40812,
+      "mimeType": "image/jpeg",
+      "sha256": "c1ba15b8ac8eeb44c6cf97e802b3e5d1cbb5e1e4276425078b5e0c94015a2a27"
+    },
+    "champion.vi": {
+      "name": "Vi",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVi",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Vi_Render_WR.mp4/300px--Vi_Render_WR.mp4.jpg?cc427",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/af4763a50afbf9ac5eb02dcb9355ddce3f607a0f5faf936c9f373655a2b2f77c.jpg",
+      "bytes": 51442,
+      "mimeType": "image/jpeg",
+      "sha256": "8d3f9105fa77b55d935db04752d39c4266f217e7cbf6b003efa4ad57aa914dbd"
+    },
+    "champion.viktor": {
+      "name": "Viktor",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AViktor",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Viktor_Render_WR.mp4/300px--Viktor_Render_WR.mp4.jpg?283dc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/c5eae132adfa20c0db893eadd389aae202a19ee48313347f4cdfb8787317e7a0.jpg",
+      "bytes": 42237,
+      "mimeType": "image/jpeg",
+      "sha256": "e62a97828f2b47ed298d1ddd61022bfbcf6119f9df8cb05a30a24cc0fe81ac1f"
+    },
+    "champion.viego": {
+      "name": "Viego",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AViego",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Viego_Render_WR.mp4/300px--Viego_Render_WR.mp4.jpg?37ead",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/bf6b7b15ca4a582057faa6b38fdddebdc9516ad578d2e59d5dcd59abd5bf51fb.jpg",
+      "bytes": 46042,
+      "mimeType": "image/jpeg",
+      "sha256": "1101976db41a8f6ba8fc2d44e301e0b72581297d4a3833dace8bdefd429c94d7"
+    },
+    "champion.vladimir": {
+      "name": "Vladimir",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVladimir",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Vladimir_Render_WR.mp4/300px--Vladimir_Render_WR.mp4.jpg?abdfa",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/065edf2d4188c3bd31de2f30d99ac875caa8b2049d65deb1120eb3d64d8bd8b0.jpg",
+      "bytes": 34837,
+      "mimeType": "image/jpeg",
+      "sha256": "2a0ff6f1ed2c90c15c9e2423df67d259b2f9086cb5ebba3c56647fba2f994720"
+    },
+    "champion.volibear": {
+      "name": "Volibear",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AVolibear",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Volibear_Render_WR.mp4/300px--Volibear_Render_WR.mp4.jpg?1cab7",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/9c51a0de6e471597b597cc5821b08737785d668497d99db83266238ba2a7e292.jpg",
+      "bytes": 36393,
+      "mimeType": "image/jpeg",
+      "sha256": "9ee4cfee6040b8232738947c87be1d9247504bdf29f7b9c1ae4d75987a8e01ab"
+    },
+    "champion.warwick": {
+      "name": "Warwick",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AWarwick",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Warwick_Render_WR.mp4/300px--Warwick_Render_WR.mp4.jpg?0214e",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/45f5e866e0da16e6ef9d9e43376ab24182c35f7e49ca7c70af47d64c6642fac2.jpg",
+      "bytes": 43234,
+      "mimeType": "image/jpeg",
+      "sha256": "7e9a7de4e37481fdefde8e1496cf20b61bb2b9d6fac4c20937edbf093eff8ed8"
+    },
+    "champion.wukong": {
+      "name": "Wukong",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AWukong",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Wukong_Render_WR.mp4/300px--Wukong_Render_WR.mp4.jpg?94d01",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/31e60768de6066603e97c2c13963e7e022f9cc6b1fbc53794b158807fade2c4a.jpg",
+      "bytes": 49717,
+      "mimeType": "image/jpeg",
+      "sha256": "b3f990ec47c134f165a398605c4bfbdfccb23ae944f542fbb4be354dbe3f7524"
+    },
+    "champion.xayah": {
+      "name": "Xayah",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AXayah",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Xayah_Render_WR.mp4/300px--Xayah_Render_WR.mp4.jpg?05d19",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/8a723d8e556bc4b8e76bff18ed647be188430e5b220c1ec8c00c834344adf3b0.jpg",
+      "bytes": 40066,
+      "mimeType": "image/jpeg",
+      "sha256": "33069d56b1b796df3092c4c63bc265434d38b44ac75309a4ef4fa76d32626578"
+    },
+    "champion.xin-zhao": {
+      "name": "Xin Zhao",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AXin_Zhao",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Xin_Zhao_Render_WR.mp4/300px--Xin_Zhao_Render_WR.mp4.jpg?8e5f8",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/ab506a5985a5291cd3c15440edd867ec1693f00ba522bfa55d11f51cf9770215.jpg",
+      "bytes": 47497,
+      "mimeType": "image/jpeg",
+      "sha256": "3125011d964f2bc4360e6ed2fe69f36c83d625909263fade003739c8f400fcf3"
+    },
+    "champion.yasuo": {
+      "name": "Yasuo",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AYasuo",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Yasuo_Render_WR.mp4/300px--Yasuo_Render_WR.mp4.jpg?20816",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/910313a64e3b3d19eaced72b237b9ee20c57778761de664c7a0d3d467d4590bb.jpg",
+      "bytes": 48539,
+      "mimeType": "image/jpeg",
+      "sha256": "b19f05eac30ec68eb10a7253c7c9411e7ccef4856101ae78db89092b65ab13c2"
+    },
+    "champion.yone": {
+      "name": "Yone",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AYone",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Yone_Render_WR.mp4/300px--Yone_Render_WR.mp4.jpg?f1194",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/7f37c0d1f0859ded76f2b661328773eb79c76d63fd452e1455b95af0d97aef44.jpg",
+      "bytes": 40120,
+      "mimeType": "image/jpeg",
+      "sha256": "f3172e357d67182fce2d1332767e24a853202d40a60ae6dce768d9aa26399c0a"
+    },
+    "champion.yunara": {
+      "name": "Yunara",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR:Yunara",
+      "unavailable": "No Wild Rift champion page image returned by MediaWiki pageimages."
+    },
+    "champion.yuumi": {
+      "name": "Yuumi",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AYuumi",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Yuumi_Render_WR.mp4/300px--Yuumi_Render_WR.mp4.jpg?fb701",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/b43d43dea8131bc55bb4d4411ebefb9051b78a445f9e9e19dd5ec558edb52b3c.jpg",
+      "bytes": 45021,
+      "mimeType": "image/jpeg",
+      "sha256": "02456e422aa7f0547eff979a09b5f38f10dab5c389ff8312759a75c47b8b4a6c"
+    },
+    "champion.zed": {
+      "name": "Zed",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AZed",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Zed_Render_WR.mp4/300px--Zed_Render_WR.mp4.jpg?cc8e5",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/fe3c2f2596e56baa9dda52bfe71f9a6cb029c157eab9b9915876bc8d8a4da5d0.jpg",
+      "bytes": 49416,
+      "mimeType": "image/jpeg",
+      "sha256": "a6905f625bbca8d277cd71b295fb91945b0f86d9ffb90f38753eac922ca429ea"
+    },
+    "champion.zeri": {
+      "name": "Zeri",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AZeri",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Zeri_Render_WR.mp4/300px--Zeri_Render_WR.mp4.jpg?b97ca",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/82dd8b8eb815468dcefb04292aed0908ac8a2cf943569f1ee7fb46a677f05238.jpg",
+      "bytes": 38451,
+      "mimeType": "image/jpeg",
+      "sha256": "195e6a65681807b733774be8099974448ccd72093479f791ad0a88e30b0e7980"
+    },
+    "champion.ziggs": {
+      "name": "Ziggs",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AZiggs",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Ziggs_Render_WR.mp4/300px--Ziggs_Render_WR.mp4.jpg?3cf78",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/0b9780274efc147810c32a80c41f1f51f6b0d0303c4bbced62faebbef8a55e9d.jpg",
+      "bytes": 39808,
+      "mimeType": "image/jpeg",
+      "sha256": "a95e6a2f486c0bb5745f5dff03b19fb286640238e1f0c3b580427a97ae82c1da"
+    },
+    "champion.zilean": {
+      "name": "Zilean",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AZilean",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Zilean_Render_WR.mp4/300px--Zilean_Render_WR.mp4.jpg?390cc",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/d5e8dc28537d619b8013f978fe4f5d9239ad6b7eefee4382836c0c0bc551c7e4.jpg",
+      "bytes": 47028,
+      "mimeType": "image/jpeg",
+      "sha256": "b0f45d1f8b44130e8daa0d6308edacd624adc80af89fa6b6ca372a4d7217b7e5"
+    },
+    "champion.zoe": {
+      "name": "Zoe",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AZoe",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Zoe_Render_WR.mp4/300px--Zoe_Render_WR.mp4.jpg?39a26",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/afeb2f64dae55edefe1f12086eb5bc8123b03e653be5646ef1238342a278cd9c.jpg",
+      "bytes": 61690,
+      "mimeType": "image/jpeg",
+      "sha256": "d636c7e28896859f6826428f0934d929891c32af356bf19c48e0ff44d31a48bd"
+    },
+    "champion.zyra": {
+      "name": "Zyra",
+      "sourcePage": "https://wiki.leagueoflegends.com/en-us/WR%3AZyra",
+      "sourceUrl": "https://wiki.leagueoflegends.com/en-us/images/thumb/Zyra_Render_WR.mp4/300px--Zyra_Render_WR.mp4.jpg?704e2",
+      "retrievedAt": "2026-10-18T23:26:14.567Z",
+      "file": "./champion-art/e74f2568faa6465eaffe05989ee77847db3cc7000af90c3be66420cf53e034f9.jpg",
+      "bytes": 48315,
+      "mimeType": "image/jpeg",
+      "sha256": "3b723a8e853cd1ada190176b66460d1b0e9daeb9f0f6226ce6f28f860629b396"
+    }
+  }
+}

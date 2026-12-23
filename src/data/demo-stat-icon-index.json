@@ -1,0 +1,167 @@
+{
+  "localOnly": true,
+  "noRuntimeFetch": true,
+  "sourceRevision": "d0ed4a1d13e655c11b2a0af5d25fdff34aa9d7bc",
+  "icons": {
+    "https://i.imgur.com/GtjMOA5.png": {
+      "file": "./stat-icons/9c5331140c7ae3e1ab2f07b2a059278301d1471c453ffdacc89df5a0c1b95aa0.png",
+      "mimeType": "image/png",
+      "bytes": 364,
+      "sha256": "15bef343c4ef557b0bdb1858b552dbf51606a74ed8d8459c6ecf6447591265f1",
+      "retrievedAt": "2026-10-19T00:23:41.890Z",
+      "finalUrl": "https://i.imgur.com/GtjMOA5.png"
+    },
+    "https://i.imgur.com/eBcRWuR.png": {
+      "file": "./stat-icons/0481a231dcfe507a6e88daee6bd1fed157d0b58c15f8f7ae2ccd2aa2dc6144bd.png",
+      "mimeType": "image/png",
+      "bytes": 333,
+      "sha256": "140dee5048871932af4b433b310d2e207ad5e6dc0106a1c54c179a873fb1e605",
+      "retrievedAt": "2026-10-19T00:23:41.903Z",
+      "finalUrl": "https://i.imgur.com/eBcRWuR.png"
+    },
+    "https://i.imgur.com/1yp9xVR.png": {
+      "file": "./stat-icons/6cc0beb3e18d8ba9a9ddccb4d7991c23e7f9b1b26fb8caa9ea82ae3e9efb2692.png",
+      "mimeType": "image/png",
+      "bytes": 396,
+      "sha256": "10e455e5ae490cdc5130da73bdddf684fb247871dc3d531136f863a9a7e699ba",
+      "retrievedAt": "2026-10-19T00:23:41.917Z",
+      "finalUrl": "https://i.imgur.com/1yp9xVR.png"
+    },
+    "https://i.imgur.com/l84en3c.png": {
+      "file": "./stat-icons/9c226725620db358c0e0abff105b8deaec1cae2aa65c5a75a9b61c22ea9cb2a6.png",
+      "mimeType": "image/png",
+      "bytes": 429,
+      "sha256": "a4ec9bdb97fed67e5ad75f516bdc0a581df29d4e5155511df5c5d172fd170b2b",
+      "retrievedAt": "2026-10-19T00:23:41.931Z",
+      "finalUrl": "https://i.imgur.com/l84en3c.png"
+    },
+    "https://i.imgur.com/OmZD1VH.png": {
+      "file": "./stat-icons/07c4f22e83e38b16f713e1af172bb10d37c4d2f1309b72fdb641c92d531cc2fb.png",
+      "mimeType": "image/png",
+      "bytes": 295,
+      "sha256": "0a27d1a9237266d957cfff4dda8f03839823e7d195848114e95506c76af8af34",
+      "retrievedAt": "2026-10-19T00:23:41.946Z",
+      "finalUrl": "https://i.imgur.com/OmZD1VH.png"
+    },
+    "https://i.imgur.com/42W7lqK.png": {
+      "file": "./stat-icons/959bc30bc4eeea211ec1800b9d258e685a6e1a99614cf17a1e4645edd684779c.png",
+      "mimeType": "image/png",
+      "bytes": 360,
+      "sha256": "6e3f80828a77c0900d5cf7c33673a6e2f84cb2bb70f8225f15a5626c0d24f891",
+      "retrievedAt": "2026-10-19T00:23:41.959Z",
+      "finalUrl": "https://i.imgur.com/42W7lqK.png"
+    },
+    "https://i.imgur.com/MfvVbxx.png": {
+      "file": "./stat-icons/3637c3842169f9feff054465c35e16b5f53268c4b3561fd6a77984560a74db4f.png",
+      "mimeType": "image/png",
+      "bytes": 410,
+      "sha256": "3d4d280f1cfe9e97f1a627b7689ab523dccd0cd04f43ffabe1046ab4230bf828",
+      "retrievedAt": "2026-10-19T00:23:41.971Z",
+      "finalUrl": "https://i.imgur.com/MfvVbxx.png"
+    },
+    "https://i.imgur.com/3kIsswA.png": {
+      "file": "./stat-icons/e837ed90fc9f7b1de08ac9ab67f4707df6b9134523d05d4d1fa48503d1354c57.png",
+      "mimeType": "image/png",
+      "bytes": 349,
+      "sha256": "ffc0e6a0eefaef2ee82af737ddc37b32ce10b507f264141b367eb381bae9fc4b",
+      "retrievedAt": "2026-10-19T00:23:41.986Z",
+      "finalUrl": "https://i.imgur.com/3kIsswA.png"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/stats/lifesteal.png": {
+      "file": "./stat-icons/51d49b97cd968a89821b425e74a8588b95502af0b210bd99d3f379a5e38a8175.png",
+      "mimeType": "image/png",
+      "bytes": 3358,
+      "sha256": "f01d984d7099d3dd6f57e10c30efc75055edbb9058089578f30778eedaea963e",
+      "retrievedAt": "2026-10-19T00:23:42.078Z",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/stats/lifesteal.png"
+    },
+    "https://i.imgur.com/Ftgugx0.png": {
+      "file": "./stat-icons/7bad47d2a82ea2e9433a0cad2d2b3ab70dfdc1ec27dc805cc73302679d0adc77.png",
+      "mimeType": "image/png",
+      "bytes": 468,
+      "sha256": "6f128da2257b6e7397e85a64fc9864425b24998ef589a29130efbc7fe3f85cbe",
+      "retrievedAt": "2026-10-19T00:23:42.091Z",
+      "finalUrl": "https://i.imgur.com/Ftgugx0.png"
+    },
+    "https://i.imgur.com/0w7HEMC.png": {
+      "file": "./stat-icons/d0f36402b803fa81e8798542a1f016c1074468291e34416c23fbf7ec08aa042c.png",
+      "mimeType": "image/png",
+      "bytes": 457,
+      "sha256": "2ac0b9695835364865a6a4533d053ddf861af734842c8935c062bc78e0fc0c41",
+      "retrievedAt": "2026-10-19T00:23:42.104Z",
+      "finalUrl": "https://i.imgur.com/0w7HEMC.png"
+    },
+    "https://i.imgur.com/AbD8Aub.png": {
+      "file": "./stat-icons/5504ae8331edaa50adfc7a4fef2b38344ef9b7310a970804421b0ccac92c1418.png",
+      "mimeType": "image/png",
+      "bytes": 420,
+      "sha256": "aedf144e0b46dda4ff468e0ef758caa5b5b88fcf3068db8737579d4303f416e0",
+      "retrievedAt": "2026-10-19T00:23:42.119Z",
+      "finalUrl": "https://i.imgur.com/AbD8Aub.png"
+    },
+    "https://i.imgur.com/92IctBz.png": {
+      "file": "./stat-icons/5174d16897c98fd997d4e223db23ba498dd900b81d327a5fc4d9fda947e7cace.png",
+      "mimeType": "image/png",
+      "bytes": 298,
+      "sha256": "af052eeb856d04adb11fbfb79580176a9ce40abfb7abea3b8a303786fac14b9a",
+      "retrievedAt": "2026-10-19T00:23:42.131Z",
+      "finalUrl": "https://i.imgur.com/92IctBz.png"
+    },
+    "https://i.imgur.com/mTFlXny.png": {
+      "file": "./stat-icons/1034322f4863ca6898eaa435580a6b22e95f1b4a10001451e2ac2b2708ba4527.png",
+      "mimeType": "image/png",
+      "bytes": 306,
+      "sha256": "9b606a0da74aa73319b587c5cea1763d7fd7cb1298fb48ed9e607ad456e0149e",
+      "retrievedAt": "2026-10-19T00:23:42.145Z",
+      "finalUrl": "https://i.imgur.com/mTFlXny.png"
+    },
+    "https://i.imgur.com/ERdwXW2.png": {
+      "file": "./stat-icons/58fe5420ef6b3ad8b6b5572ee018002ba214cddf473666fa30545fd7660ff78d.png",
+      "mimeType": "image/png",
+      "bytes": 401,
+      "sha256": "6c8f3078b9b934b9452324e471347685484a7140e4057faadc26b75fc5d46191",
+      "retrievedAt": "2026-10-19T00:23:42.157Z",
+      "finalUrl": "https://i.imgur.com/ERdwXW2.png"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/stats/percentage_tenacity.png": {
+      "file": "./stat-icons/1e24ba8b1a87229ef380923e2f6f9e271cb303842fdfffaf46df1113f2e2e31c.png",
+      "mimeType": "image/png",
+      "bytes": 428,
+      "sha256": "af89893c377079a12bf848ebe7232fff014d7234e14b6558e2b463ade58cf166",
+      "retrievedAt": "2026-10-19T00:23:42.170Z",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/stats/percentage_tenacity.png"
+    },
+    "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/stats/magic_vamp.png": {
+      "file": "./stat-icons/46b28eadcdb58613a8c5cc41c90f1cbcf69ccc4613ba0daff41d4d12073c2be8.png",
+      "mimeType": "image/png",
+      "bytes": 2177,
+      "sha256": "54b66c13beee4b848f06b1ac6a3bec9af62dc7344b8ef50f73cdfd2789f40192",
+      "retrievedAt": "2026-10-19T00:23:42.184Z",
+      "finalUrl": "https://cdn.jsdelivr.net/gh/changchiyou/Images/wildrift/stats/magic_vamp.png"
+    },
+    "https://i.imgur.com/l1LTDvw.png": {
+      "file": "./stat-icons/4918ab639a1a7d16031ccbe1fd4af6a8722d93c9817f605d4b5b32a4c8653d03.png",
+      "mimeType": "image/png",
+      "bytes": 313,
+      "sha256": "6e20b04c5f5485792a2b696e2fc46fa53fe28a43bf5b8efbdaea88f381304180",
+      "retrievedAt": "2026-10-19T00:23:42.197Z",
+      "finalUrl": "https://i.imgur.com/l1LTDvw.png"
+    },
+    "https://i.imgur.com/vtjQRD0.png": {
+      "file": "./stat-icons/e760f781f8830fa44361e64bfbd6d567d4903823b673baebe0b8cda90237b1ef.png",
+      "mimeType": "image/png",
+      "bytes": 362,
+      "sha256": "f8f8e02ae32db155f06bd44fdc957d120881c97ab6f1ed2315380525c9ff256a",
+      "retrievedAt": "2026-10-19T00:23:42.210Z",
+      "finalUrl": "https://i.imgur.com/vtjQRD0.png"
+    },
+    "https://i.imgur.com/N16nYJ1.png": {
+      "file": "./stat-icons/e7729db85cf618dcef16a1c65d9c57fe03204be93a9eec031ad2097ebb534697.png",
+      "mimeType": "image/png",
+      "bytes": 421,
+      "sha256": "2ac6b152e59419a9f047a7baf28921234774b0cdd97a61f32e8cfce702b27c59",
+      "retrievedAt": "2026-10-19T00:23:42.223Z",
+      "finalUrl": "https://i.imgur.com/N16nYJ1.png"
+    }
+  }
+}

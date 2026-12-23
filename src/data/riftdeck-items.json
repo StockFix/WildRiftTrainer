@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate",
+  "sourceId": "riftdeck-objects-capture-2026-09-28",
+  "sourceUrl": "https://www.riftdeck.com.ar/objetos",
+  "capturedAt": "2026-09-28T13:15:16Z",
+  "sourceDeclaredPatch": null,
+  "assumedPatch": null,
+  "context": "Frozen minimal isolator references from the unversioned embedded Rift Deck objects capture. Only explicit nonzero basic/intermediate stats required by the local candidate derivations are retained.",
+  "sourceCaptureSha256": "aa75703682f881ed859eb40ccea35c8d9d9e47f46ef4bb677102df10361dfe18",
+  "sourceEtag": "e4387503ad5f9686d01348a13b49deef",
+  "sourceLastModified": "Sat, 26 Sep 2026 09:15:58 GMT",
+  "recordCount": 173,
+  "positivePriceRecordCount": 169,
+  "zeroPriceRecordCount": 4,
+  "licenseStatus": "unknown",
+  "redistributionAllowed": "unknown",
+  "imageOrigin": "https://nhzyqyhgubsmvcsopvjb.supabase.co/storage/v1/object/public/riftdeck-assets/items/",
+  "imageLicenseStatus": "unknown",
+  "records": [
+    {
+      "sourceRecordId": "6a04bc1334f787bb5bb2e035",
+      "name": "Cetro Vampírico",
+      "sourceTier": "Nivel Medio",
+      "sourceTypes": ["Daño Fisico"],
+      "price": 1200,
+      "imageUrl": "https://nhzyqyhgubsmvcsopvjb.supabase.co/storage/v1/object/public/riftdeck-assets/items/6a04bc1334f787bb5bb2e035.webp",
+      "active": true,
+      "stats": { "attack_damage": 20, "physic_vamp": 8 },
+      "mappingNotes": ["physic_vamp maps generically to physicalVampPercent; Patch 7.3 Riot notes override this occurrence to lifestealPercent."]
+    },
+    {
+      "sourceRecordId": "riftdeck-tear-of-the-goddess",
+      "name": "Lágrima de la Diosa",
+      "sourceTier": "Básico",
+      "sourceTypes": ["Daño Fisico", "Daño Magico"],
+      "price": 500,
+      "imageUrl": "https://nhzyqyhgubsmvcsopvjb.supabase.co/storage/v1/object/public/riftdeck-assets/items/tear-of-the-goddess.webp",
+      "active": true,
+      "stats": { "mana": 200, "ability_haste": 5 },
+      "mappingNotes": []
+    },
+    {
+      "sourceRecordId": "riftdeck-amethyst-of-the-void",
+      "name": "Amatista del Vacío",
+      "sourceTier": "Básico",
+      "sourceTypes": ["Daño Magico"],
+      "price": 1000,
+      "imageUrl": "https://nhzyqyhgubsmvcsopvjb.supabase.co/storage/v1/object/public/riftdeck-assets/items/amethyst-of-the-void.webp",
+      "active": true,
+      "stats": { "ability_power": 20, "percentage_magic_penetration": 10 },
+      "mappingNotes": []
+    },
+    {
+      "sourceRecordId": "riftdeck-forbidden-idol",
+      "name": "Ídolo Prohibido",
+      "sourceTier": "Nivel Medio",
+      "sourceTypes": ["Soporte"],
+      "price": 900,
+      "imageUrl": "https://nhzyqyhgubsmvcsopvjb.supabase.co/storage/v1/object/public/riftdeck-assets/items/forbidden-idol.webp",
+      "active": true,
+      "stats": { "life": 100, "mana_reg": 25, "ability_haste": 5, "healing_and_shield": 4 },
+      "mappingNotes": ["mana_reg is retained as unresolved because the source unit is ambiguous."]
+    }
+  ]
+}

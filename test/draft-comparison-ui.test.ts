@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const source = readFileSync(new URL('../src/DraftComparisonDemo.tsx', import.meta.url), 'utf8').toLocaleLowerCase();
+
+describe('DraftComparison local UI language boundary', () => {
+  it('uses neutral A/B comparison language and exposes no recommendation labels', () => {
+    expect(source).toContain('draftcomparison');
+    expect(source).toContain('not comparable');
+    expect(source).toContain('difference');
+    expect(source).toContain('result.caveat');
+    for (const forbidden of ['better', 'winner', 'recommended', 'best']) expect(source).not.toContain(forbidden);
+  });
+
+  it('keeps the two side controls and explicit prefix/provenance surfaces', () => {
+    expect(source).toContain('adddraftpurchase(comparison, side, itemid)');
+    expect(source).toContain('selectdraftprefix(comparison, side, value)');
+    expect(source).toContain('prefix ${index} of ${draft.itemids.length}');
+    expect(source).toContain('candidate');
+    expect(source).toContain('publicationstatus');
+  });
+
+  it('does not report URL restores as saved and surfaces encoded-link failures', () => {
+    expect(source.match(/if \(!encoded\) setautosave\('saved'\)/gu)).toHaveLength(2);
+    expect(source).toContain("} else if (encoded) {");
+  });
+});
