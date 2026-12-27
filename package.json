@@ -32,9 +32,11 @@
     "zod": "latest"
   },
   "devDependencies": {
+    "@babel/parser": "^8.1.9",
     "@types/node": "^26.6.3",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "jsdom": "^31.3.0",
     "tsx": "latest",
     "typescript": "latest",
     "vite": "latest",
