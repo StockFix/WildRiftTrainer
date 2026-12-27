@@ -31,6 +31,12 @@ function click(element: Element) {
 }
 
 describe('Pages constructor', () => {
+  it('[t_d8931712] S1 identifies the hosted candidate preview in page metadata', () => {
+    const html = readFileSync('demo.html', 'utf8');
+    expect(html).toContain('<title>Wild Rift Trainer · Candidate preview</title>');
+    expect(html).toContain('content="Candidate preview of the Wild Rift build constructor; data is unverified."');
+  });
+
   it('[t_d8931712] S1 renders the real candidate constructor and adds a 7.3b item', () => {
     const page = mountConstructor('/WildRiftTrainer/');
     expect(page.querySelector('h1')?.textContent).toMatch(/Plan your six-slot build/i);

@@ -1,3 +1,4 @@
+import test from 'node:test';
 import { createServer } from 'node:http';
 import { access, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -49,6 +50,7 @@ const publicArtifact = await checkArtifact(PUBLIC_ARTIFACT);
 const demoArtifact = await checkArtifact(DEMO_ARTIFACT);
 const pagesArtifact = await checkArtifact(PAGES_ARTIFACT);
 assertNoPublicDemoEntry(publicArtifact.files);
+await test('[t_d8931712] S3 packaging keeps the verified snapshot gate blocked', async () => {
 const sourceManifest = JSON.parse(await readFile(join(root, 'public/data/publication-manifest.json'), 'utf8'));
 const pagesManifest = JSON.parse(await readFile(join(pagesArtifact.artifactRoot, 'data/publication-manifest.json'), 'utf8'));
 if (JSON.stringify(pagesManifest) !== JSON.stringify(sourceManifest)) fail('Pages artifact does not contain the exact checked-in publication manifest');
@@ -56,6 +58,7 @@ if (pagesManifest.status !== 'blocked' || pagesManifest.activePatchId !== null |
 const pagesText = [...pagesArtifact.texts.values()].join('\\n');
 if (!pagesText.includes('/WildRiftTrainer/assets/') || !pagesText.includes('7.3b') || !/candidate.*unverified/iu.test(pagesText)) fail('Pages artifact is missing the prefixed candidate preview contract');
 if (pagesArtifact.files.some((file) => /^(?:operator|data\/snapshots|reports|demo(?:\.html)?)\//iu.test(file))) fail('Pages artifact contains operator data, snapshots, reports, or an alternate entrypoint');
+});
 
 const statIconIndex = JSON.parse(await readFile(join(root, 'src/data/demo-stat-icon-index.json'), 'utf8'));
 const demoText = [...demoArtifact.texts.values()].join('\n');
@@ -161,6 +164,7 @@ await previewArtifact(DEMO_ARTIFACT, previewPorts.demo, async (baseUrl) => {
   }
 });
 
+await test('[t_d8931712] S1 Pages artifact serves prefixed constructor resources', async () => {
 const pagesBase = '/WildRiftTrainer/';
 const pagesServer = createServer(async (request, response) => {
   const requestPath = new URL(request.url ?? '/', 'http://localhost').pathname;
@@ -186,6 +190,7 @@ try {
   const indexResponse = await fetch(`${baseUrl}${pagesBase}`);
   if (indexResponse.status !== 200 || !(indexResponse.headers.get('content-type') ?? '').startsWith('text/html')) fail('Pages base index is not typed HTML');
   const html = await indexResponse.text();
+  if (!html.includes('<title>Wild Rift Trainer · Candidate preview</title>') || !html.includes('content="Candidate preview of the Wild Rift build constructor; data is unverified."')) fail('Pages index does not identify the hosted candidate preview');
   const entryUrls = [...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"[^>]*>/giu)].map((match) => match[1]).filter((url) => /\.(?:js|css)$/iu.test(url));
   if (entryUrls.length < 2 || entryUrls.some((url) => !url.startsWith(pagesBase))) fail('Pages index does not reference prefixed constructor JS and CSS');
   const runtimeFiles = new Set(['data/publication-manifest.json', 'assets/item-placeholder.svg']);
@@ -211,5 +216,6 @@ try {
 } finally {
   await new Promise((resolvePromise, reject) => pagesServer.close((error) => error ? reject(error) : resolvePromise()));
 }
+});
 
 console.log(`Packaging check passed: ${publicArtifact.files.length} public, ${demoArtifact.files.length} local-demo, and ${pagesArtifact.files.length} Pages files are isolated; all three previews verified.`);
