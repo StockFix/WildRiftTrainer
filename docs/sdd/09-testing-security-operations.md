@@ -29,7 +29,7 @@ Do not depend on scraping or external APIs in the main suite.
 
 ## Security
 
-- Exclude CLI, candidates, raw artifacts, and operator reports from the public bundle.
+- Exclude CLI, raw artifacts, and operator reports from every public artifact. The explicitly scoped Pages candidate preview may include only its bundled candidate records and cached art, never operator files.
 - Restrict local operator artifacts and approval credentials to the operator environment.
 - Validate size and type of image files.
 - Remove EXIF and apply OCR processing limits.
@@ -69,9 +69,9 @@ Structured logs should include correlation, operation, version and result, witho
 
 ## Deployment
 
-- Separate local, Vercel preview, and production environments.
-- Validate schemas, fixtures, tests, and production build before deploying.
-- Publish snapshots by an atomic manifest change.
+- Separate local, Vercel preview, and production environments; the Pages candidate preview is a separate static artifact and is not the verified Spec 002 application.
+- Validate schemas, fixtures, tests, and the target artifact before deploying it.
+- Publish verified snapshots by an atomic manifest change; Pages candidate-preview deployment cannot change snapshot publication state.
 - Roll back application commit and publication manifest independently.
 - Check static routes, hashed snapshots, and manifest references after deployment.
 - Do not allow an import to break the query for the last valid snapshot.

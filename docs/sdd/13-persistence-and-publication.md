@@ -16,12 +16,13 @@ The MVP uses content-hashed JSON files for public snapshots, a versioned publica
 
 ## Artifact boundary
 
-The build/packaging contract is defined in `scripts/packaging-contract.mjs` and has two independent output roots:
+The build/packaging contract is defined in `scripts/packaging-contract.mjs` and has three independent output roots:
 
-- `dist/` is the public production artifact. Its complete allowlist is `index.html`, `data/publication-manifest.json`, `assets/item-placeholder.svg`, and generated public `.js`/`.css` assets. It must not contain a demo HTML entry, candidate identifiers or hashes, candidate records, operator snapshots, or demo-only modules.
-- `dist-demo/` is the local candidate artifact. Its complete allowlist is `demo.html`, the blocked publication manifest, the local placeholder, and generated demo `.js`/`.css` assets. It is not the deployment output and does not change publication status.
+- `dist/` is the verified-snapshot application artifact. Its complete allowlist is `index.html`, `data/publication-manifest.json`, `assets/item-placeholder.svg`, and generated public `.js`/`.css` assets. It must not contain candidate identifiers or hashes, candidate records, operator snapshots, or demo-only modules.
+- `dist-demo/` is the local candidate artifact. Its complete allowlist is `demo.html`, the blocked publication manifest, the local placeholder, and generated candidate `.js`/`.css` and image assets.
+- `dist-pages/` is the separately deployed candidate preview. It uses the same constructor input as `dist-demo/`, renamed to `index.html`, with `/WildRiftTrainer/` as Vite base. Its allowlist is the index, exact blocked manifest, generated candidate `.js`/`.css`, and bundled cached images. It must not contain raw/operator files, validation reports, or snapshot payloads. This artifact is not a verified snapshot publication.
 
-`npm run test:packaging` enumerates every file in both roots, checks the allowlists and required entries, scans public HTML/JS/CSS/SVG assets for candidate and demo markers, proves candidate identifiers occur only in the demo artifact, validates the blocked manifest, and exercises `/`, `/demo.html`, `/demo`, and the local placeholder through Vite preview. The public and demo composition roots remain `src/main.tsx` and `src/demo-main.tsx`; they are built independently so candidate imports cannot enter the public bundle through a multi-entry build.
+`npm run test:packaging` enumerates every file in all three roots, checks the allowlists and required entries, scans the verified application for candidate/demo markers, proves candidate identifiers occur only in candidate artifacts, validates that the Pages manifest is byte-for-byte the checked-in blocked manifest, and exercises public, local-demo, and Pages-base preview routes. The verified and candidate composition roots remain isolated and the Pages artifact is built once by the packaging test; CI uploads that exact output.
 
 ## Logical aggregates
 

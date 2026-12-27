@@ -2,9 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
-  const demoBuild = mode === 'demo';
+  const pagesBuild = mode === 'pages';
+  const demoBuild = mode === 'demo' || pagesBuild;
 
   return {
+    base: pagesBuild ? '/WildRiftTrainer/' : '/',
     plugins: [
       react(),
       {
@@ -19,7 +21,7 @@ export default defineConfig(({ mode }) => {
       },
     ],
     build: {
-      outDir: demoBuild ? 'dist-demo' : 'dist',
+      outDir: pagesBuild ? 'dist-pages' : demoBuild ? 'dist-demo' : 'dist',
       modulePreload: false,
       rollupOptions: {
         input: demoBuild ? 'demo.html' : 'index.html',

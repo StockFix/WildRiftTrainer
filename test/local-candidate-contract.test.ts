@@ -21,7 +21,7 @@ describe('local candidate lab contract', () => {
     for (const claim of ['best', 'recommended', 'optimal', 'champion-fit', 'role-fit', 'verified', 'official', 'published', 'release-ready']) {
       expect(adr).toContain(`**${claim}**`);
     }
-    for (const boundary of ['no recipes', 'no new external sources', 'no runtime network fetches', 'no credentials', 'no publication/deployment', 'full-cost purchases of completed item candidates']) {
+    for (const boundary of ['no recipes', 'no new external sources', 'no runtime network fetches', 'no credentials', 'no verified-snapshot publication or deployment', 'full-cost purchases of completed item candidates']) {
       expect(adr.toLowerCase()).toContain(boundary);
     }
     expect(adr).toContain('source revisions or artifact hashes');
@@ -29,8 +29,11 @@ describe('local candidate lab contract', () => {
     expect(adr).toContain('unresolved inputs');
   });
 
-  it('keeps the public publication gate blocked and makes the ADR discoverable', () => {
+  it('[t_d8931712] S3 documents the preview without opening the snapshot gate', () => {
     expect(readme).toContain('docs/adr/0005-local-candidate-build-efficiency-lab.md');
-    expect(publicationManifest).toMatchObject({ status: 'blocked', activePatchId: null });
+    expect(readme).toContain('GitHub Pages');
+    expect(readme).toContain('candidate preview');
+    expect(adr).toContain('no verified-snapshot publication');
+    expect(publicationManifest).toMatchObject({ status: 'blocked', activePatchId: null, snapshotHashes: {} });
   });
 });

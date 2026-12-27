@@ -10,6 +10,7 @@
     "build": "tsc --noEmit && npm run build:public && npm run build:demo",
     "build:public": "vite build --mode public",
     "build:demo": "vite build --mode demo --outDir dist-demo",
+    "build:pages": "vite build --mode pages && node scripts/finalize-pages.mjs",
     "capture:official-roster": "tsx scripts/capture-official-roster.ts",
     "import:champions": "tsx scripts/import-champion-candidates.ts",
     "import:items-7-3": "tsx scripts/import-items-7-3.ts",
@@ -19,7 +20,7 @@
     "audit:items-7-3-to-7-3b": "tsx scripts/audit-items-7-3-vs-7-3b.ts",
     "operator": "tsx src/operator/publication-cli.ts",
     "test": "vitest run test/*.test.ts && node --test test/domain.test.js && npm run test:packaging",
-    "test:packaging": "npm run build && node scripts/check-packaging.mjs",
+    "test:packaging": "npm run build && npm run build:pages && node scripts/check-packaging.mjs",
     "test:watch": "vitest test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "check": "tsc --noEmit"
