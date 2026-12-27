@@ -14,7 +14,7 @@ Snapshot identity is `sha256` over UTF-8 bytes of the versioned `canonical-json-
 
 The declared digest and (when present) manifest identity descriptor must use exactly `sha256` and `snapshot-identity-v1`; the computed digest must match both the snapshot declaration and the expected manifest identity. Conflicting declaration carriers (`snapshotId`, `snapshotHash`, `contentHash`, `declaredHash`, or algorithm/version aliases) are rejected rather than ignored. Any changed value, missing schema field, unsupported algorithm/version, or unavailable content fails closed with typed `snapshot-integrity-mismatch` or `snapshot-integrity-unavailable` evidence. Canonicalization makes key order irrelevant, but it does not normalize numeric values, array order, Unicode, or omitted fields. The candidate demo extends the same identity contract across the exact complete records, champion record, provenance, valuation values/statuses, frozen exclusions, and calculation metadata consumed by evaluation. Every comparison read, timeline mutation, prefix selection, and raw-option exploration revalidates those inputs; cached numeric results are never trusted after runtime tamper. Share/local restore and publication return the same typed integrity codes and do not restore derived results.
 
-For interface and domain testing while publication is blocked, `demo.html` loads a separate local 7.3b source-backed candidate builder. It uses a frozen 7.3b item artifact and a separately frozen champion capture; neither is a published `Snapshot` or verified gameplay data. This demo is local-only and is not a release.
+For interface and domain testing while verified snapshot publication is blocked, `demo.html` loads a separate 7.3b source-backed candidate builder. The same constructor is published on GitHub Pages at `https://stockfix.github.io/WildRiftTrainer/` as an unverified candidate preview, using a distinct `dist-pages/` artifact. It uses a frozen 7.3b item artifact and a separately frozen champion capture; neither is a published `Snapshot` or verified gameplay data.
 
 ## Documentation
 
@@ -28,7 +28,7 @@ For interface and domain testing while publication is blocked, `demo.html` loads
 - [`docs/source-register.md`](./docs/source-register.md): accepted and excluded source roles.
 - [`docs/adr/0001-scope-and-data-provenance.md`](./docs/adr/0001-scope-and-data-provenance.md): decisions on scope and provenance.
 - [`docs/adr/0002-static-typed-mvp-and-verified-snapshots.md`](./docs/adr/0002-static-typed-mvp-and-verified-snapshots.md): accepted technical and publication architecture.
-- [`docs/adr/0005-local-candidate-build-efficiency-lab.md`](./docs/adr/0005-local-candidate-build-efficiency-lab.md): local Patch 7.3 candidate-demo use cases, language boundary, and publication limits.
+- [`docs/adr/0005-local-candidate-build-efficiency-lab.md`](./docs/adr/0005-local-candidate-build-efficiency-lab.md): candidate-demo use cases, language boundary, and verified-snapshot publication limits.
 - [`docs/adr/0007-frozen-patch-7-3b-source-build-maker.md`](./docs/adr/0007-frozen-patch-7-3b-source-build-maker.md): exact frozen source contract for the current local builder.
 - [`docs/migrations/001-replace-invalid-catalog.md`](./docs/migrations/001-replace-invalid-catalog.md): required legacy-catalog replacement.
 
@@ -54,9 +54,9 @@ npm run dev:demo
 # Open http://127.0.0.1:5173/demo.html
 ```
 
-`dev` and `dev:demo` use the same local Vite server; `/` is the fail-closed public application, while `/demo.html` is the separate candidate-data entry point. The demo is Spanish-first: its labels, warnings, status messages, and constructor flow are in Spanish. Canonical IDs, patch identifiers, formulas, and source values remain language-independent.
+`dev` and `dev:demo` use the same local Vite server; `/` is the fail-closed verified-snapshot application, while `/demo.html` is the separate candidate-data entry point. The constructor is also published as an unverified candidate preview on GitHub Pages; this does not change the snapshot gate. The demo is Spanish-first: its labels, warnings, status messages, and constructor flow are in Spanish. Canonical IDs, patch identifiers, formulas, and source values remain language-independent.
 
-The Vite build has two physically separate artifacts: `dist/` is the public fail-closed artifact and contains only `index.html`, the blocked publication manifest, the neutral placeholder, and public JS/CSS; `dist-demo/` is the local candidate artifact and contains `demo.html` plus its candidate JS/CSS and local placeholder. The public artifact never contains `dist/demo.html`, the demo chunk, candidate identifiers, candidate hashes, or DraftComparison code. `vercel.json` still maps `/demo` to the explicit demo entry for environments that provide the local demo artifact; the deployment output remains `dist/` only. `scripts/packaging-contract.mjs` defines both file sets and `scripts/check-packaging.mjs` enumerates every output file, scans public text assets, and verifies the live public and demo preview routes.
+The Vite build produces three isolated artifacts: `dist/` is the fail-closed verified-snapshot application; `dist-demo/` keeps the local `/demo.html` candidate entry; and `dist-pages/` contains the same candidate constructor as `index.html` with `/WildRiftTrainer/`-prefixed resources for GitHub Pages. The Pages artifact includes only bundled constructor resources and the exact blocked publication manifest, never operator files, raw data, validation reports, or snapshot payloads. The verified application in `dist/` never contains demo entries, candidate identifiers or hashes, or DraftComparison code. `vercel.json` still maps `/demo` to the explicit local demo entry. `scripts/packaging-contract.mjs` defines all three file sets; `scripts/check-packaging.mjs` checks isolation and preview routes.
 
 Run the tests and static checks:
 
@@ -70,6 +70,7 @@ Build the application:
 
 ```bash
 npm run build
+npm run build:pages
 ```
 
 The same verification sequence used for a local implementation check is therefore:
@@ -78,13 +79,13 @@ The same verification sequence used for a local implementation check is therefor
 npm test && npm run typecheck && npm run check && npm run build
 ```
 
-## Current local Patch 7.3b source builder
+## Current 7.3b candidate preview
 
 1. Run `npm run dev:demo` and open `http://127.0.0.1:5173/demo.html`.
 2. Select a champion, search the item catalog, and add/remove/reorder items. The build panel updates source cost and champion base + supported unconditional item stat totals immediately.
 3. Item amount/formula values are shown exactly as source reference evidence and are not executed or used to fabricate a multiplier. Conditional, formula/reference, unstable and unmapped stat rows remain visible but do not enter totals.
-4. Champion base and growth fields come from the captured ChampionDataWR module; growth is shown but not applied at a guessed level. Item, champion, and stat imagery used by the local demo is cached artwork bundled locally with source/hash provenance; there are no runtime network image or gameplay-data calls. The artwork remains isolated from public output and is not a public asset clearance or distribution claim.
-5. The builder visibly labels item data `7.3b`, candidate/unverified and local-only. It makes no runtime data/image requests; `public/data/publication-manifest.json` remains blocked.
+4. Champion base and growth fields come from the captured ChampionDataWR module; growth is shown but not applied at a guessed level. Cached item, champion, and stat artwork is bundled in the local and Pages candidate-preview artifacts with source/hash provenance; it is not included in the verified-snapshot application and is not a public asset clearance or distribution claim.
+5. The builder visibly labels item data `7.3b` as candidate/unverified. It makes no runtime data/image requests; `public/data/publication-manifest.json` remains blocked. The candidate preview is available at `https://stockfix.github.io/WildRiftTrainer/` after the Pages workflow deploys `main`.
 
 The immutable item source is `_data/items_7_3b.yml` at revision `d0ed4a1d13e655c11b2a0af5d25fdff34aa9d7bc`, captured `2026-10-18T22:45:06Z`, 95,255 bytes, SHA-256 `de2e37f400b4f5db3f0232901f0a286d43604b40db3359c71c7fc6e95ce237a6`. Raw capture is local-only at `operator/raw/items_7_3b.yml`; `src/data/demo-items-7-3b-candidates.json` is generated by `npm run import:items-7-3b`, which verifies exact bytes and hash first. The earlier `_data/items_7_3.yml` capture is historical audit material only and contributes no fallback fields.
 

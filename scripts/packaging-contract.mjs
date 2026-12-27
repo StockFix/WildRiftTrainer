@@ -31,6 +31,16 @@ export const DEMO_ARTIFACT = Object.freeze({
   ]),
 });
 
+export const PAGES_ARTIFACT = Object.freeze({
+  name: 'pages',
+  root: 'dist-pages',
+  requiredFiles: Object.freeze(['index.html', 'data/publication-manifest.json', 'assets/item-placeholder.svg']),
+  allowedFiles: Object.freeze([
+    /^index\.html$/u,
+    /^data\/publication-manifest\.json$/u,
+    /^assets\/[^/]+\.(?:css|js|svg|png|jpe?g|webp|gif|avif)$/u,
+  ]),
+});
 export const PUBLIC_FORBIDDEN_MARKERS = Object.freeze([
   /candidate-demo/iu,
   /DraftComparison/iu,

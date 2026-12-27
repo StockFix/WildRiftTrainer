@@ -14,12 +14,9 @@
 
 ## Public static resources
 
-- publication manifest with active and previous patch references;
-- content-hashed complete patch snapshots;
-- approved official assets and neutral placeholders;
-- public source and approval metadata.
+The verified Spec 002 application exposes only the publication manifest and content-hashed complete approved snapshots, with approved assets and public source/approval metadata. A separate Pages candidate preview may bundle its frozen candidate records and cached artwork; it is not a public snapshot query and does not change manifest status.
 
-Candidates, raw artifacts, detailed operator reports, and administrative commands are not shipped to the anonymous client.
+Candidates outside this explicitly bounded preview, raw artifacts, detailed operator reports, and administrative commands are not shipped to the anonymous client.
 
 ## Calculation response
 

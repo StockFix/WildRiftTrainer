@@ -1,6 +1,6 @@
 # ADR 0005: Local candidate build-efficiency lab and language boundary
 
-- **Status:** accepted for the local candidate demo only
+- **Status:** accepted for the local candidate demo and its unverified GitHub Pages preview
 - **Date:** 2026-09-28
 - **Scope:** Patch 7.3 candidate-only build-efficiency exploration
 - **Supersedes:** none
@@ -9,7 +9,7 @@
 
 Spec 002 remains incomplete. The public application has no approved active or previous Wild Rift snapshot, so `public/data/publication-manifest.json` remains intentionally `blocked` and the public route must continue to fail closed. The repository can still support deterministic local inspection of frozen Patch 7.3 candidate artifacts, provided that this work is kept separate from the public MVP contract and does not imply data approval.
 
-The next roadmap increment is therefore a local-only Candidate Build-Efficiency Lab. It is a bounded product contract, not an implementation of the later comparison or option features and not a relaxation of the publication gate.
+The next roadmap increment is therefore a bounded Candidate Build-Efficiency Lab, available in the local demo and as an unverified GitHub Pages preview. It is not an implementation of later comparison or option features and does not relax the verified-snapshot publication gate.
 
 ## Decision
 
@@ -59,15 +59,15 @@ The candidate lab must not use the following claims or labels for a candidate re
 
 ### Operational and publication boundaries
 
-This ADR authorizes no data-ingestion expansion or release activity. The candidate lab has:
+This ADR authorizes no data-ingestion expansion and no verified-snapshot publication or deployment. The candidate preview may be deployed from the Pages-specific static bundle, subject to all of these boundaries:
 
 - no recipes and no new external sources;
 - no runtime network fetches, remote gameplay-data requests, or remote assets;
 - no credentials, accounts, or secret material;
-- no publication/deployment or change to the public manifest;
+- no verified-snapshot publication or mutation of the public manifest;
 - no claim that the local candidate demo is the accepted public Spec 002 MVP.
 
-Only frozen local artifacts already admitted to the candidate demo may be used. Any future source, asset, formula, or publication change requires its own evidence and review under the existing source and publication boundaries.
+Only frozen artifacts already admitted to the candidate demo may be used in either local or Pages preview. Any future source, asset, formula, or verified-snapshot publication change requires its own evidence and review under the existing source and publication boundaries.
 
 ### Evaluation result contract
 
