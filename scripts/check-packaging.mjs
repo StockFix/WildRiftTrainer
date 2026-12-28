@@ -61,6 +61,9 @@ const demoCandidateText = [...demoArtifact.texts.values()].join('\\n');
 if (!pagesText.includes('/WildRiftTrainer/assets/') || !pagesText.includes('7.3i') || !/candidate.*unverified|datos candidatos.*sin verificar/iu.test(pagesText)) fail('Pages artifact is missing the prefixed 7.3i candidate preview contract');
 for (const [name, text] of [['Pages', pagesText], ['local demo', demoCandidateText]]) {
   if (!text.includes('MIT') || !text.includes('CC BY-SA') || !text.includes('557295e67e9627bb63eb1cd34dc34e2c26acfd63') || !text.includes('League of Legends Wiki')) fail(`${name} artifact is missing applicable candidate source attribution and license notices`);
+  for (const noticePart of ['Copyright (c) 2024 changchiyou', 'Permission is hereby granted, free of charge', 'The above copyright notice and this permission notice shall be included in all', 'copies or substantial portions of the Software.', 'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND']) {
+    if (!text.includes(noticePart)) fail(`${name} artifact is missing pinned MIT notice text: ${noticePart}`);
+  }
 }
 if ([...publicArtifact.texts.values()].some((text) => /CC BY-SA|wildrift-gold-efficiency.*MIT/iu.test(text))) fail('verified public artifact includes candidate-only license notices');
 for (const [artifact, artifactData] of [[DEMO_ARTIFACT, demoArtifact], [PAGES_ARTIFACT, pagesArtifact]]) {

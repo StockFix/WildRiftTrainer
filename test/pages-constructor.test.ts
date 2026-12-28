@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { SourceBuildMakerRedesign } from '../src/SourceBuildMakerRedesign';
 import { ITEMS_7_3I_ARTIFACT_HASH, ITEMS_7_3I_CAPTURED_AT, ITEMS_7_3I_PARSER_SCHEMA_VERSION, ITEMS_7_3I_SOURCE_REVISION, ITEMS_7_3I_SOURCE_URL } from '../src/data/items-7-3i-source';
+import { PINNED_ITEMS_MIT_LICENSE } from '../src/data/pinned-items-mit-license';
 import championEnvelope from '../operator/candidates/champion-wiki-candidates-7-3i.json';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -76,6 +77,7 @@ describe('Pages constructor', () => {
     expect(evidence).toContain('CC BY-SA');
     expect(evidence).toContain('Estos avisos no amplían la autorización');
     expect(page.querySelector('.evidence-disclosure a[href*="/LICENSE"]')?.getAttribute('href')).toContain('557295e67e9627bb63eb1cd34dc34e2c26acfd63/LICENSE');
+    expect(page.querySelector('.evidence-disclosure .license-text pre')?.textContent?.replace(/\s+/gu, ' ').trim()).toBe(PINNED_ITEMS_MIT_LICENSE.replace(/\s+/gu, ' ').trim());
     expect(page.querySelector('.evidence-disclosure a[href*="Copyrights"]')?.getAttribute('href')).toContain('League_of_Legends_Wiki:Copyrights');
   });
 
@@ -307,14 +309,22 @@ describe('Candidate build interactions', () => {
     expect(search.labels?.[0]?.textContent).toContain('Buscar objetos por nombre');
     expect(dialog.querySelector('.picker-search-help')?.textContent).toContain('usa el filtro de categoría');
     expect(document.activeElement).toBe(search);
-    const controls = [...dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
-    const first = dialog.querySelector<HTMLButtonElement>('.picker-close')!;
+    const controls = [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled), input, select, a[href]')];
+    const sourceLink = dialog.querySelector<HTMLAnchorElement>('.picker-candidate-note a')!;
+    const first = controls[0];
+    expect(first).toBe(sourceLink);
+    expect(controls.indexOf(sourceLink)).toBeLessThan(controls.indexOf(dialog.querySelector('.picker-close')!));
+    const last = controls.at(-1)!;
+    last.focus();
+    act(() => { last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true })); });
+    expect(document.activeElement).toBe(sourceLink);
     first.focus();
     act(() => { first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })); });
-    expect(document.activeElement).toBe(controls.at(-1));
-    const last = controls.at(-1)!;
-    act(() => { last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true })); });
-    expect(document.activeElement).toBe(first);
+    expect(document.activeElement).toBe(last);
+    const close = dialog.querySelector<HTMLButtonElement>('.picker-close')!;
+    close.focus();
+    act(() => { close.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })); });
+    expect(document.activeElement).toBe(sourceLink);
     act(() => { dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
     expect(page.querySelector('[role="dialog"]')).toBeNull();
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
