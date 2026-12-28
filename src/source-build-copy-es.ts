@@ -9,17 +9,21 @@ export function displayStatLabel(key: string): string {
     attackSpeed: 'Velocidad de ataque', attackSpeedRatio: 'Índice de velocidad de ataque', attackRange: 'Alcance de ataque',
     moveSpeed: 'Velocidad de movimiento', abilityPower: 'Poder de habilidad', abilityHaste: 'Aceleración de habilidad',
     attackSpeedPercent: 'Velocidad de ataque', criticalChancePercent: 'Probabilidad de crítico', moveSpeedPercent: 'Velocidad de movimiento',
+    armorPenetration: 'Penetración de armadura', armorPenetrationPercent: 'Penetración de armadura', magicPenetration: 'Penetración mágica',
+    magicPenetrationPercent: 'Penetración mágica', lifestealPercent: 'Robo de vida', omnivampPercent: 'Omnivampirismo',
+    magicVampPercent: 'Robo de magia', manaRegenerationPercent: 'Regeneración de maná', healthRegenerationPercent: 'Regeneración de salud',
+    healAndShieldStrengthPercent: 'Potencia de curación y escudos', tenacityPercent: 'Tenacidad',
   };
   return labels[key] ?? unavailable();
 }
 
 export function displayRole(value: string): string {
-  const roles: Record<string, string> = { Fighter: 'Luchador', Tank: 'Tanque', Mage: 'Mago', Assassin: 'Asesino', Marksman: 'Tirador', Support: 'Apoyo' };
+  const roles: Record<string, string> = { baron: 'Barón', jungle: 'Jungla', mid: 'Central', support: 'Apoyo', dragon: 'Dragón' };
   return roles[value] ?? unavailable();
 }
 
 export function displayResource(value?: string | null): string {
-  const resources: Record<string, string> = { Mana: 'Maná', Energy: 'Energía', 'Fury': 'Furia', 'None': 'Sin recurso' };
+  const resources: Record<string, string> = { Mana: 'Maná', Energy: 'Energía', Fury: 'Furia', None: 'Sin recurso', 'Blood Well': 'Pozo de sangre', Health: 'Salud', Shield: 'Escudo', Rage: 'Ira', Ferocity: 'Ferocidad', Heat: 'Calor', Grit: 'Temple', 'Crimson Rush': 'Impulso carmesí', Flow: 'Flujo', 'Soul Unbound': 'Alma liberada' };
   return value ? resources[value] ?? unavailable() : unavailable();
 }
 

@@ -21,8 +21,14 @@ describe('progressive source build-maker view contract', () => {
     expect(copyAst.program.body.filter((node) => node.type === 'ImportDeclaration')).toHaveLength(0);
     expect(readFileSync('src/source-build-model.ts', 'utf8')).not.toContain('source-build-copy-es');
     expect(displayStatLabel('attackDamage')).toBe('Daño de ataque');
-    expect(displayRole('Support')).toBe('Apoyo');
+    expect(displayRole('support')).toBe('Apoyo');
     expect(displayResource('Mana')).toBe('Maná');
+    expect(['baron', 'jungle', 'mid', 'support', 'dragon'].map(displayRole)).toEqual(['Barón', 'Jungla', 'Central', 'Apoyo', 'Dragón']);
+    expect(['Blood Well', 'Mana', 'Energy', 'Fury', 'Flow', 'Ferocity', 'Rage', 'Heat', 'Health', 'Shield', 'Grit', 'Crimson Rush', 'Soul Unbound', 'None'].every((value) => displayResource(value) !== 'No disponible')).toBe(true);
+    expect(displayStatLabel('armorPenetrationPercent')).toBe('Penetración de armadura');
+    expect(displayStatLabel('criticalChancePercent')).toBe('Probabilidad de crítico');
+    expect(['attackSpeedPercent', 'moveSpeedPercent', 'armorPenetration', 'magicPenetration', 'magicPenetrationPercent', 'lifestealPercent', 'omnivampPercent', 'magicVampPercent', 'manaRegenerationPercent', 'healthRegenerationPercent', 'healAndShieldStrengthPercent', 'tenacityPercent'].every((key) => displayStatLabel(key) !== 'No disponible')).toBe(true);
+    expect(displayStatLabel('unknownStat')).toBe('No disponible');
     expect(displayCategory('UNRECOGNIZED')).toBe('No disponible');
   });
 
@@ -50,6 +56,9 @@ describe('progressive source build-maker view contract', () => {
     expect(unavailable('PATCH 7.3b')).toBe('No disponible (PATCH 7.3b)');
     expect(displayStatState(null)).toBe('No disponible');
     expect(displayStatState(0)).toBe('0');
+    const youmuu = selectableCompletedCandidates(items).find((item) => item.name === "Youmuu's Ghostblade");
+    expect(youmuu).toBeTruthy();
+    expect(sourceRecordStats(youmuu!).some((row) => row.type === 'Armor Penetration' && row.excluded)).toBe(true);
   });
 
   it('renders the new champion/build workbench and keeps picker results unmounted until a slot opens', () => {
@@ -90,6 +99,10 @@ describe('progressive source build-maker view contract', () => {
     expect(css).toContain('.empty-build-slot { grid-template-columns: 32px minmax(0, 1fr) auto; }');
     expect(css).toContain('.empty-slot-copy { grid-column: 2; min-width: 0; }');
     expect(css).toContain('.empty-build-slot { grid-template-columns: 24px minmax(0, 1fr) auto; }');
+    expect(css).not.toContain('nav { display: none; }');
+    expect(css).toContain('.topbar nav { order: 3; flex-basis: 100%;');
+    expect(component).toContain('{championPanel}');
+    expect(css).toContain('.add-slot-next');
   });
 
   it('filters selectable completed candidates by exact source category and requires six selectable unique slots', () => {
@@ -240,8 +253,17 @@ describe('progressive source build-maker view contract', () => {
   it('uses a decorative recognizable item-plus icon with visible text, named control and touch target', () => {
     expect(component).toContain('className="add-item-icon"');
     expect(component).toContain('aria-hidden="true" focusable="false"');
-    expect(component).toContain('<span>Añadir objeto</span>');
-    expect(component).toContain('aria-label={`Añadir objeto a la posición ${index + 1}`}');
+    expect(component).toContain("index === build.length ? 'Añadir siguiente' : 'Añadir objeto'");
+    expect(component).toContain('se añadirá a la posición ${build.length + 1}');
     expect(css).toContain('.add-slot { min-width: 104px; min-height: 44px;');
+  });
+
+  it('[t_c213e376] S2 describes search and append behavior without duplicate result announcements', () => {
+    expect(component).toContain('Buscar objetos por nombre');
+    expect(component).toContain('usa el filtro de categoría');
+    expect(component).toContain('se añadirá a la posición');
+    expect(component).not.toContain('Añadir Berserker');
+    expect(component.match(/displayResultCount\(filteredResults\.length, results\.length\)/gu)).toHaveLength(1);
+    expect(component).toContain('aria-live="polite"');
   });
 });
