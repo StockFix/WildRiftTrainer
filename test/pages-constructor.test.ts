@@ -38,7 +38,7 @@ describe('Pages constructor', () => {
     expect(page.querySelector('h1')?.textContent).toContain('Planifica tu');
     expect(page.querySelector('#build-heading')?.textContent).toContain('Tu configuración');
     expect(page.querySelector('.build-slots')?.querySelectorAll('li')).toHaveLength(6);
-    expect(page.querySelector('[aria-label^="Añadir objeto desde la posición 1;"]')).toBeTruthy();
+    expect(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')).toBeTruthy();
     expect(page.querySelector('.build-title-row')?.textContent).toContain('0/6');
     expect(page.textContent).toContain('Datos candidatos · sin verificar');
     expect(page.textContent).toContain('Empieza tu configuración');
@@ -70,7 +70,7 @@ describe('Pages constructor', () => {
       championSelect.dispatchEvent(new Event('change', { bubbles: true }));
     });
     expect(page.querySelector<HTMLImageElement>("img[alt=\"Retrato de Cho'Gath\"]")?.getAttribute('src')).toBe('/WildRiftTrainer/assets/item-placeholder.svg');
-    click(page.querySelector('[aria-label^="Añadir objeto desde la posición 1;"]')!);
+    click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const eligibleItem = page.querySelector<HTMLElement>('.picker-item');
     const itemName = eligibleItem?.querySelector('b')?.textContent;
     expect(itemName).toBeTruthy();
@@ -81,7 +81,7 @@ describe('Pages constructor', () => {
 
   it('[t_c213e376] S3 keeps candidate status and provenance clear in the populated view', () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    click(page.querySelector('[aria-label^="Añadir objeto desde la posición 1;"]')!);
+    click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const selected = page.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!;
     click(selected.querySelector('button')!);
     expect(page.querySelector('.candidate-pill')?.textContent).toBe('Datos candidatos · sin verificar');
@@ -106,7 +106,7 @@ describe('Pages constructor', () => {
 
   it('[t_c213e376] S3 preserves the source passive name in excluded stat evidence', () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    click(page.querySelector('[aria-label="Añadir objeto desde la posición 1; se añadirá a la posición 1"]')!);
+    click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1; se añadirá a la posición 1"]')!);
     const search = page.querySelector<HTMLInputElement>('#item-search')!;
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(search, "Youmuu's Ghostblade");
@@ -122,7 +122,7 @@ describe('Pages constructor', () => {
 
   it('[t_c213e376] S1 labels Mortal Reminder armor penetration in Spanish', () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    click(page.querySelector('[aria-label^="Añadir objeto desde la posición 1;"]')!);
+    click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const search = page.querySelector<HTMLInputElement>('#item-search')!;
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(search, 'Mortal Reminder');
@@ -136,7 +136,7 @@ describe('Pages constructor', () => {
 
   it('[t_d8931712] S3 presents only candidate results while verified publication is blocked', () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    click(page.querySelector('[aria-label^="Añadir objeto desde la posición 1;"]')!);
+    click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const eligibleItem = page.querySelector<HTMLElement>('.picker-item');
     const itemName = eligibleItem?.querySelector('b')?.textContent;
     expect(itemName).toBeTruthy();
@@ -153,7 +153,7 @@ describe('Pages constructor', () => {
 describe('Candidate build interactions', () => {
   it('[t_c213e376] S2 filters and edits an ordered candidate build', async () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    click(page.querySelector('[aria-label^="Añadir objeto desde la posición 1;"]')!);
+    click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const dialog = page.querySelector<HTMLElement>('[role="dialog"]')!;
     const category = dialog.querySelector<HTMLSelectElement>('#item-category')!;
     const rawCategory = category.options[1].value;
@@ -199,7 +199,7 @@ describe('Candidate build interactions', () => {
     const secondName = secondItem.querySelector('b')!.textContent!;
     click(secondItem.querySelector('button')!);
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
-    expect(document.activeElement).toBe(page.querySelector('[aria-label^="Añadir objeto desde la posición 3;"]'));
+    expect(document.activeElement).toBe(page.querySelector('[aria-label*="Añadir objeto desde la posición 3;"]'));
     expect(page.querySelector('.sr-only')?.textContent).toContain('añadido a la posición 2');
     const completedScore = page.querySelector('.efficiency-summary strong')?.textContent;
     const firstPrefixBeforeMove = page.querySelector('.build-slot.has-item .slot-copy small:last-child')?.textContent;
@@ -216,7 +216,7 @@ describe('Candidate build interactions', () => {
     expect(populated.some((slot) => slot.textContent?.includes(firstName))).toBe(true);
     while (page.querySelectorAll('.build-slot.has-item').length < 6) {
       const position = page.querySelectorAll('.build-slot.has-item').length + 1;
-      click(page.querySelector(`[aria-label^="Añadir objeto desde la posición ${position};"]`)!);
+      click(page.querySelector(`[aria-label*="Añadir objeto desde la posición ${position};"]`)!);
       click(page.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!.querySelector('button')!);
     }
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
@@ -227,7 +227,7 @@ describe('Candidate build interactions', () => {
 
   it('[t_c213e376] S2 retains focus and Spanish accessible feedback', async () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    const opener = page.querySelector<HTMLButtonElement>('[aria-label="Añadir objeto desde la posición 1; se añadirá a la posición 1"]')!;
+    const opener = page.querySelector<HTMLButtonElement>('[aria-label*="Añadir objeto desde la posición 1; se añadirá a la posición 1"]')!;
     click(opener);
     const dialog = page.querySelector<HTMLElement>('[role="dialog"]')!;
     expect(dialog.getAttribute('aria-modal')).toBe('true');
@@ -254,6 +254,13 @@ describe('Candidate build interactions', () => {
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
     expect(page.querySelector('[role="dialog"]')).toBeNull();
     expect(document.activeElement).toBe(opener);
+  });
+
+  it('[t_c213e376] S2 keeps the primary add action visible in its accessible name', () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    const primary = page.querySelector<HTMLButtonElement>('.add-slot-next')!;
+    expect(primary.getAttribute('aria-label')).toContain('Añadir siguiente');
+    expect(primary.getAttribute('aria-label')).toContain('se añadirá a la posición 1');
   });
 
   it('[t_c213e376] S2 explains append position when a later empty slot opens the picker', () => {
