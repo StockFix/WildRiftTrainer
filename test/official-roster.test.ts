@@ -35,6 +35,14 @@ it('rejects records outside the captured official allowlist', () => {
   expect(() => assertRosterMatchesAllowlist(records, ['ahri'])).toThrow(/Unknown: jade_test/);
 });
 
+it('[t_ba79603d] S2 rejects a frozen roster whose canonical IDs are duplicated or do not match slugs', () => {
+  const mismatched = [
+    { id: 'champion.ahri', slug: 'ahri', name: 'AHRI', sourceUrl: `${source}ahri/` },
+    { id: 'champion.ahri', slug: 'zed', name: 'ZED', sourceUrl: `${source}zed/` },
+  ];
+  expect(() => assertRosterMatchesAllowlist(mismatched, ['ahri', 'zed'])).toThrow(/canonical IDs/);
+});
+
 it('rejects incomplete roster captures', () => {
   const records = parseOfficialChampionRoster('<a href="/en-us/champions/ahri/">AHRI</a>', source);
 

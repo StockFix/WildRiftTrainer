@@ -208,3 +208,18 @@ export function candidateItemsFromEnvelope(envelope: RawItemRecord): SourceBuild
   if (envelope.patchId !== '7.3b' || envelope.status !== 'candidate') throw new Error('Expected the frozen 7.3b candidate envelope.');
   return envelope.records.map((record) => itemCandidateSchema.parse(record));
 }
+
+type CurrentCandidateEnvelope = {
+  patchId: string; status: string;
+  source: { sourceId: string; sourceUrl: string; revision: string; capturedAt: string; artifactHash: string; artifactBytes: number };
+  records: unknown[];
+};
+
+export function currentCandidateItemsFromEnvelope(envelope: CurrentCandidateEnvelope): SourceBuildItem[] {
+  if (envelope.patchId !== '7.3i' || envelope.status !== 'candidate' || envelope.source.sourceId !== 'changchiyou-wildrift-gold-efficiency-items-7.3i') throw new Error('Expected the pinned 7.3i candidate envelope.');
+  return envelope.records.map((raw) => {
+    const item = itemCandidateSchema.parse(raw);
+    if (item.provenance.patchId !== envelope.patchId || item.provenance.sourceId !== envelope.source.sourceId || item.provenance.capturedAt !== envelope.source.capturedAt || item.provenance.sourceRevision !== envelope.source.revision || item.provenance.artifactHash !== envelope.source.artifactHash || item.provenance.status !== 'candidate') throw new Error(`7.3i candidate provenance mismatch for ${item.id}.`);
+    return item;
+  });
+}

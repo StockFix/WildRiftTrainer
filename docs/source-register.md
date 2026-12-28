@@ -76,6 +76,18 @@
 - **Capture:** `2026-10-18T22:45:06Z`, 95,255 bytes, SHA-256 `de2e37f400b4f5db3f0232901f0a286d43604b40db3359c71c7fc6e95ce237a6`.
 - **Boundary:** candidate and unverified; source amount/formula are displayed without execution; no item art is cleared. The earlier 7.3 YAML remains historical only and is never used as fallback or blended into the 7.3b builder.
 
+### Patch 7.3i candidate preview inputs
+
+- **Boundary:** These sources feed only the separate, unverified local and Pages candidate preview described in [ADR 0009](./adr/0009-patch-7-3i-candidate-preview.md). They do not satisfy SDD-11/13 or Spec 002 verified publication, and do not clear unrelated gameplay data or third-party art for redistribution.
+- **Items:** `changchiyou-wildrift-gold-efficiency-items-7.3i`, pinned to upstream commit `557295e67e9627bb63eb1cd34dc34e2c26acfd63`; captured `2026-12-28T12:08:40.755Z`, 95,253 bytes, SHA-256 `be43ffbd83a35d78f30e318bb1c191b9576b63643a4832039178ebcafdc458b5`. The source's stats-only classification excludes passive-only changes, including passive-only healing and damage redirection; these effects are absent and unverified in this preview. Values remain candidates; no old item fields are used as fallback. The public candidate bundle retains attribution to changchiyou and repository contributors, the upstream `Copyright (c) 2024 changchiyou` line, and a link to the pinned MIT notice. It also attributes the Wiki-derived champion data to League of Legends Wiki contributors and links the applicable CC BY-SA notice. These notices do not broaden candidate-only permission or clear other game data or artwork.
+- **Champions:** `league-wiki-wild-rift-champion-data`; captured `2026-12-28T12:08:40.985Z`, 229,726 bytes, SHA-256 `a8324ae0fa2ab72f33d4f8ded15880f991fb59959ec76bbecdfc2520673652d3`; revision `artifact-sha256:a8324ae0fa2ab72f33d4f8ded15880f991fb59959ec76bbecdfc2520673652d3`. Champion patch context remains null. The 144-name Riot listing captured `2026-12-28T10:57:36.797Z` (SHA-256 `34bdefd254beb611b8fdf44f21435d715f8049d1c797aad7b5011fbce8a6276b`) is only a canonical identity-match check, not gameplay-field verification.
+- **References:**
+  - https://raw.githubusercontent.com/changchiyou/wildrift-gold-efficiency/557295e67e9627bb63eb1cd34dc34e2c26acfd63/_data/items_7_3i.yml
+  - https://github.com/changchiyou/wildrift-gold-efficiency/blob/557295e67e9627bb63eb1cd34dc34e2c26acfd63/LICENSE
+  - https://wiki.leagueoflegends.com/en-us/Module:ChampionDataWR/data?action=raw
+  - https://wiki.leagueoflegends.com/en-us/League_of_Legends_Wiki:Copyrights
+  - https://wildrift.leagueoflegends.com/en-us/champions/
+
 ## WildRiftFire
 
 - **Owner:** North Rock Media Inc.

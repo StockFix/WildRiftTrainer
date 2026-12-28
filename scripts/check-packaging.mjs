@@ -7,6 +7,7 @@ import {
   DEMO_ARTIFACT,
   PAGES_ARTIFACT,
   DEMO_REQUIRED_MARKERS,
+  CANDIDATE_FORBIDDEN_MARKERS,
   PUBLIC_ARTIFACT,
   PUBLIC_FORBIDDEN_MARKERS,
   isAllowedArtifactFile,
@@ -50,17 +51,33 @@ const publicArtifact = await checkArtifact(PUBLIC_ARTIFACT);
 const demoArtifact = await checkArtifact(DEMO_ARTIFACT);
 const pagesArtifact = await checkArtifact(PAGES_ARTIFACT);
 assertNoPublicDemoEntry(publicArtifact.files);
-await test('[t_c213e376] S3 packaging keeps the verified snapshot gate blocked', async () => {
+await test('[t_ba79603d] S3 isolates candidate outputs and keeps verified publication blocked', async () => {
 const sourceManifest = JSON.parse(await readFile(join(root, 'public/data/publication-manifest.json'), 'utf8'));
 const pagesManifest = JSON.parse(await readFile(join(pagesArtifact.artifactRoot, 'data/publication-manifest.json'), 'utf8'));
 if (JSON.stringify(pagesManifest) !== JSON.stringify(sourceManifest)) fail('Pages artifact does not contain the exact checked-in publication manifest');
 if (pagesManifest.status !== 'blocked' || pagesManifest.activePatchId !== null || Object.keys(pagesManifest.snapshotHashes ?? {}).length !== 0) fail('Pages artifact opens the verified-snapshot gate');
 const pagesText = [...pagesArtifact.texts.values()].join('\\n');
-if (!pagesText.includes('/WildRiftTrainer/assets/') || !pagesText.includes('7.3b') || !/candidate.*unverified|datos candidatos.*sin verificar/iu.test(pagesText)) fail('Pages artifact is missing the prefixed candidate preview contract');
+const demoCandidateText = [...demoArtifact.texts.values()].join('\\n');
+if (!pagesText.includes('/WildRiftTrainer/assets/') || !pagesText.includes('7.3i') || !/candidate.*unverified|datos candidatos.*sin verificar/iu.test(pagesText)) fail('Pages artifact is missing the prefixed 7.3i candidate preview contract');
+for (const [name, text] of [['Pages', pagesText], ['local demo', demoCandidateText]]) {
+  if (!text.includes('MIT') || !text.includes('CC BY-SA') || !text.includes('557295e67e9627bb63eb1cd34dc34e2c26acfd63') || !text.includes('League of Legends Wiki')) fail(`${name} artifact is missing applicable candidate source attribution and license notices`);
+  for (const noticePart of ['Copyright (c) 2024 changchiyou', 'Permission is hereby granted, free of charge', 'The above copyright notice and this permission notice shall be included in all', 'copies or substantial portions of the Software.', 'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND']) {
+    if (!text.includes(noticePart)) fail(`${name} artifact is missing pinned MIT notice text: ${noticePart}`);
+  }
+}
+if ([...publicArtifact.texts.values()].some((text) => /CC BY-SA|wildrift-gold-efficiency.*MIT/iu.test(text))) fail('verified public artifact includes candidate-only license notices');
+for (const [artifact, artifactData] of [[DEMO_ARTIFACT, demoArtifact], [PAGES_ARTIFACT, pagesArtifact]]) {
+  const text = [...artifactData.texts.values()].join('\\n');
+  const missingMarkers = DEMO_REQUIRED_MARKERS.filter((marker) => !marker.test(text));
+  const forbiddenMarkers = markerMatches(text, CANDIDATE_FORBIDDEN_MARKERS);
+  if (missingMarkers.length) fail(`${artifact.name} artifact is missing current candidate pins: ${missingMarkers.map(String).join(', ')}`);
+  if (forbiddenMarkers.length) fail(`${artifact.name} artifact contains historical gameplay pins: ${forbiddenMarkers.map(String).join(', ')}`);
+}
 if (pagesArtifact.files.some((file) => /^(?:operator|data\/snapshots|reports|demo(?:\.html)?)\//iu.test(file))) fail('Pages artifact contains operator data, snapshots, reports, or an alternate entrypoint');
 });
 
 const statIconIndex = JSON.parse(await readFile(join(root, 'src/data/demo-stat-icon-index.json'), 'utf8'));
+const pagesText = [...pagesArtifact.texts.values()].join('\n');
 const demoText = [...demoArtifact.texts.values()].join('\n');
 const statIconEntries = Object.values(statIconIndex.icons).filter((record) => record.file);
 if (statIconEntries.length === 0) fail('no locally cached stat icon records are available');
@@ -96,10 +113,10 @@ if (missingDemoMarkers.length) fail(`demo artifact is missing required candidate
 
 const runtimeNetworkMarkers = [/\bfetch\s*\(/iu, /XMLHttpRequest/iu, /WebSocket/iu, /EventSource/iu];
 for (const marker of runtimeNetworkMarkers) {
-  if (marker.test(demoText)) fail(`demo artifact contains a runtime network sink: ${marker}`);
+  if (marker.test(demoText) || marker.test(pagesText)) fail(`candidate artifact contains a runtime network sink: ${marker}`);
 }
-if (/<img\b[^>]*\bsrc\s*=\s*["']https?:/iu.test(demoText) || /\.src\s*=\s*["']https?:/iu.test(demoText)) {
-  fail('demo artifact contains a remote image source sink');
+if (/<img\b[^>]*\bsrc\s*=["']https?:/iu.test(demoText) || /\.src\s*=["']https?:/iu.test(demoText) || /<img\b[^>]*\bsrc\s*=["']https?:/iu.test(pagesText) || /\.src\s*=["']https?:/iu.test(pagesText)) {
+  fail('candidate artifact contains a remote image source sink');
 }
 
 const viteExecutable = join(root, 'node_modules', '.bin', process.platform === 'win32' ? 'vite.cmd' : 'vite');

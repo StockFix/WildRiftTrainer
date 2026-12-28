@@ -52,12 +52,17 @@ export function assertRosterMatchesAllowlist(
   const actual = new Set(records.map((record) => record.slug));
   const unknown = [...actual].filter((slug) => !expected.has(slug));
   const missing = [...expected].filter((slug) => !actual.has(slug));
+  const ids = records.map((record) => record.id);
+  const invalidIds = records.filter((record) => record.id !== `champion.${record.slug}`).map((record) => `${record.slug}=${record.id}`);
+  const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 
-  if (unknown.length || missing.length || records.length !== expected.size) {
+  if (unknown.length || missing.length || records.length !== expected.size || invalidIds.length || duplicateIds.length) {
     throw new Error([
       'Champion roster does not match the official allowlist.',
       unknown.length ? `Unknown: ${unknown.join(', ')}` : '',
       missing.length ? `Missing: ${missing.join(', ')}` : '',
+      invalidIds.length ? `Invalid canonical IDs: ${invalidIds.join(', ')}` : '',
+      duplicateIds.length ? `Duplicate canonical IDs: ${duplicateIds.join(', ')}` : '',
       `Expected ${expected.size} records, received ${records.length}.`,
     ].filter(Boolean).join(' '));
   }

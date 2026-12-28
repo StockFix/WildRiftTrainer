@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { parseOfficialChampionRoster, type OfficialChampion } from './official-roster';
 
 export const OFFICIAL_CHAMPION_LISTING_URL = 'https://wildrift.leagueoflegends.com/en-us/champions/';
@@ -7,6 +8,7 @@ export type RosterCapture = {
   sourceId: 'riot-wild-rift-champion-listing';
   sourceUrl: string;
   capturedAt: string;
+  artifactHash: string;
   verificationStatus: 'candidate';
   champions: OfficialChampion[];
 };
@@ -25,6 +27,7 @@ export async function captureOfficialRoster(
   }
 
   const html = await response.text();
+  const artifactHash = createHash('sha256').update(html).digest('hex');
   const champions = parseOfficialChampionRoster(html, OFFICIAL_CHAMPION_LISTING_URL);
   if (champions.length === 0) {
     throw new Error('Official champion listing produced no champion records.');
@@ -35,6 +38,7 @@ export async function captureOfficialRoster(
     sourceId: 'riot-wild-rift-champion-listing',
     sourceUrl: OFFICIAL_CHAMPION_LISTING_URL,
     capturedAt,
+    artifactHash,
     verificationStatus: 'candidate',
     champions,
   };

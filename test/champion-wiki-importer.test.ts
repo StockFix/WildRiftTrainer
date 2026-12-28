@@ -4,6 +4,9 @@ import {
   importWildRiftChampionCandidates,
   WILD_RIFT_CHAMPION_DATA_SOURCE_URL,
 } from '../src/import/champion-wiki-candidates';
+import championEnvelope from '../operator/candidates/champion-wiki-candidates-7-3i.json';
+import rosterCapture from '../operator/candidates/official-roster-7-3i.json';
+import { assertPinnedChampionCapture } from '../src/import/champion-capture-pin';
 
 const raw = `-- warning
 return {
@@ -35,6 +38,10 @@ const roster = [{
 }];
 
 describe('Wild Rift champion wiki candidate importer', () => {
+  it('[t_ba79603d] S2 rejects a changed champion capture before candidate generation', () => {
+    expect(() => assertPinnedChampionCapture(Buffer.from('captured candidate fixture'))).toThrow(/size mismatch|hash mismatch/);
+  });
+
   it('imports canonical roster data with base and growth stats and mapped roles', () => {
     const result = importWildRiftChampionCandidates(raw, roster, { capturedAt: '2026-09-27T00:00:00Z', patchId: '7.3' });
 
@@ -48,7 +55,7 @@ describe('Wild Rift champion wiki candidate importer', () => {
     });
   });
 
-  it('emits only official champions and reports unmatched and missing records', () => {
+  it('[t_ba79603d] S2 reports unmatched and missing roster names', () => {
     const result = importWildRiftChampionCandidates(raw, [...roster, {
       id: 'champion.missing', slug: 'missing', name: 'Missing', sourceUrl: 'https://example.com/missing',
     }], { capturedAt: '2026-09-27T00:00:00Z' });
@@ -75,5 +82,17 @@ describe('Wild Rift champion wiki candidate importer', () => {
     }], { capturedAt: '2026-09-27T00:00:00Z' });
     expect(result.candidates.find((candidate) => candidate.slug === 'unknown')?.roles).toEqual([]);
     expect(result.missing).toEqual([]);
+  });
+
+  it('[t_ba79603d] S2 matches the Riot roster by name without asserting a champion patch', () => {
+    const rosterIds = new Set(rosterCapture.champions.map((record) => record.id));
+    const ids = championEnvelope.records.map((record) => record.id);
+    expect(championEnvelope).toMatchObject({ status: 'candidate', patchId: null, sourceId: 'league-wiki-wild-rift-champion-data' });
+    expect(new Set(ids)).toEqual(rosterIds);
+    expect(ids).toHaveLength(rosterIds.size);
+    expect(championEnvelope.report).toEqual({ unmatched: [], missing: [] });
+    for (const id of ['champion.sylas', 'champion.reksai']) {
+      expect(championEnvelope.records.find((record) => record.id === id)?.provenance.patchId).toBeNull();
+    }
   });
 });

@@ -14,7 +14,7 @@ Snapshot identity is `sha256` over UTF-8 bytes of the versioned `canonical-json-
 
 The declared digest and (when present) manifest identity descriptor must use exactly `sha256` and `snapshot-identity-v1`; the computed digest must match both the snapshot declaration and the expected manifest identity. Conflicting declaration carriers (`snapshotId`, `snapshotHash`, `contentHash`, `declaredHash`, or algorithm/version aliases) are rejected rather than ignored. Any changed value, missing schema field, unsupported algorithm/version, or unavailable content fails closed with typed `snapshot-integrity-mismatch` or `snapshot-integrity-unavailable` evidence. Canonicalization makes key order irrelevant, but it does not normalize numeric values, array order, Unicode, or omitted fields. The candidate demo extends the same identity contract across the exact complete records, champion record, provenance, valuation values/statuses, frozen exclusions, and calculation metadata consumed by evaluation. Every comparison read, timeline mutation, prefix selection, and raw-option exploration revalidates those inputs; cached numeric results are never trusted after runtime tamper. Share/local restore and publication return the same typed integrity codes and do not restore derived results.
 
-For interface and domain testing while verified snapshot publication is blocked, `demo.html` loads a separate 7.3b source-backed candidate builder. The same constructor is published on GitHub Pages at `https://stockfix.github.io/WildRiftTrainer/` as an unverified candidate preview, using a distinct `dist-pages/` artifact. It uses a frozen 7.3b item artifact and a separately frozen champion capture; neither is a published `Snapshot` or verified gameplay data.
+For interface and domain testing while verified snapshot publication is blocked, `demo.html` loads a separate 7.3i source-backed candidate builder. The same constructor is published on GitHub Pages at `https://stockfix.github.io/WildRiftTrainer/` as an unverified candidate preview, using a distinct `dist-pages/` artifact. It uses the two inputs in ADR 0009: a pinned 7.3i item artifact and a separately captured champion candidate whose patch context remains unknown; neither is a published `Snapshot` or verified gameplay data.
 
 ## Documentation
 
@@ -30,6 +30,7 @@ For interface and domain testing while verified snapshot publication is blocked,
 - [`docs/adr/0002-static-typed-mvp-and-verified-snapshots.md`](./docs/adr/0002-static-typed-mvp-and-verified-snapshots.md): accepted technical and publication architecture.
 - [`docs/adr/0005-local-candidate-build-efficiency-lab.md`](./docs/adr/0005-local-candidate-build-efficiency-lab.md): candidate-demo use cases, language boundary, and verified-snapshot publication limits.
 - [`docs/adr/0007-frozen-patch-7-3b-source-build-maker.md`](./docs/adr/0007-frozen-patch-7-3b-source-build-maker.md): exact frozen source contract for the current local builder.
+- [`docs/adr/0009-patch-7-3i-candidate-preview.md`](./docs/adr/0009-patch-7-3i-candidate-preview.md): separate item and champion inputs for the current unverified preview.
 - [`docs/migrations/001-replace-invalid-catalog.md`](./docs/migrations/001-replace-invalid-catalog.md): required legacy-catalog replacement.
 
 ## Install, run, test, and build
@@ -79,17 +80,17 @@ The same verification sequence used for a local implementation check is therefor
 npm test && npm run typecheck && npm run check && npm run build
 ```
 
-## Current 7.3b candidate preview
+## Current 7.3i candidate preview
 
 1. Run `npm run dev:demo` and open `http://127.0.0.1:5173/demo.html`.
 2. Select a champion, search the item catalog, and add/remove/reorder items. The build panel updates source cost and champion base + supported unconditional item stat totals immediately.
 3. Item amount/formula values are shown exactly as source reference evidence and are not executed or used to fabricate a multiplier. Conditional, formula/reference, unstable and unmapped stat rows remain visible but do not enter totals.
 4. Champion base and growth fields come from the captured ChampionDataWR module; growth is shown but not applied at a guessed level. Cached item, champion, and stat artwork is bundled in the local and Pages candidate-preview artifacts with source/hash provenance; it is not included in the verified-snapshot application and is not a public asset clearance or distribution claim.
-5. The builder visibly labels item data `7.3b` as candidate/unverified. It makes no runtime data/image requests; `public/data/publication-manifest.json` remains blocked. The candidate preview is available at `https://stockfix.github.io/WildRiftTrainer/` after the Pages workflow deploys `main`.
+5. The builder visibly labels item data `7.3i` as candidate/unverified and separately identifies application version `0.3.0`. Champion values have no asserted patch. Both source pins and their limitations are disclosed; no historical fields are used as fallback. It makes no runtime data/image requests; `public/data/publication-manifest.json` remains blocked. The candidate preview is available at `https://stockfix.github.io/WildRiftTrainer/` after the Pages workflow deploys `main`.
 
-The immutable item source is `_data/items_7_3b.yml` at revision `d0ed4a1d13e655c11b2a0af5d25fdff34aa9d7bc`, captured `2026-10-18T22:45:06Z`, 95,255 bytes, SHA-256 `de2e37f400b4f5db3f0232901f0a286d43604b40db3359c71c7fc6e95ce237a6`. Raw capture is local-only at `operator/raw/items_7_3b.yml`; `src/data/demo-items-7-3b-candidates.json` is generated by `npm run import:items-7-3b`, which verifies exact bytes and hash first. The earlier `_data/items_7_3.yml` capture is historical audit material only and contributes no fallback fields.
+The immutable 7.3i item source is `_data/items_7_3i.yml` at revision `557295e67e9627bb63eb1cd34dc34e2c26acfd63`, captured `2026-12-28T12:08:40.755Z`, 95,253 bytes, SHA-256 `be43ffbd83a35d78f30e318bb1c191b9576b63643a4832039178ebcafdc458b5`. Raw capture is local-only at `operator/raw/items_7_3i.yml`; `src/data/demo-items-7-3i-candidates.json` is generated by `npm run import:items-7-3i`, which verifies exact bytes and hash first. The earlier 7.3b artifact remains historical only and contributes no fallback fields.
 
-The champion capture is `operator/raw/champion-data-wr.lua`, captured `2026-10-18T22:42:16Z`, 226,400 bytes, SHA-256 `97efb0b0bd10fb9367ecb65fba234805ebd401f94c6989bbd962628844aa0c6c`. It has no asserted patch; neither champion values nor item records are claimed to be Riot-verified.
+The champion capture is `operator/raw/champion-data-wr-7-3i.lua`, captured `2026-12-28T12:08:40.985Z`, 229,726 bytes, SHA-256 `a8324ae0fa2ab72f33d4f8ded15880f991fb59959ec76bbecdfc2520673652d3`; the normalized candidate output is `operator/candidates/champion-wiki-candidates-7-3i.json`. It has no asserted patch; neither champion values nor item records are claimed to be Riot-verified. Riot's separately captured champion listing checks canonical names only.
 
 ## Historical pre-7.3b demo notes (superseded)
 

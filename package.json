@@ -1,6 +1,6 @@
 {
   "name": "wildrift-trainer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A deterministic, patch-aware Wild Rift build constructor.",
   "type": "module",
@@ -15,6 +15,7 @@
     "import:champions": "tsx scripts/import-champion-candidates.ts",
     "import:items-7-3": "tsx scripts/import-items-7-3.ts",
     "import:items-7-3b": "tsx scripts/import-items-7-3b.ts",
+    "import:items-7-3i": "tsx scripts/import-items-7-3i.ts",
     "cache:items-7-3b-art": "tsx scripts/cache-7-3b-art.ts",
     "cache:champion-art": "tsx scripts/cache-7-3b-champion-art.ts",
     "audit:items-7-3-to-7-3b": "tsx scripts/audit-items-7-3-vs-7-3b.ts",
