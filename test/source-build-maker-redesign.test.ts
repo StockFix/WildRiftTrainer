@@ -5,6 +5,8 @@ import { STAT_ICON_SOURCES } from '../src/data/stat-icon-sources';
 import { championCandidateSchema } from '../src/import/candidate-schemas';
 import { candidateItemsFromEnvelope, isSourceBoot, prioritizedChampionBaseStats, selectableCompletedCandidates, sourceBuildEfficiency, sourceBuildReadiness, sourceEfficiencyPercent, sourceRecordStats, sourceStatCoverage, sourceStatProgressions } from '../src/source-build-model';
 import itemEnvelope from '../src/data/demo-items-7-3b-candidates.json';
+import { parse } from '@babel/parser';
+import { displayCategory, displayItemAdded, displayItemRemoved, displayReason, displayResource, displayResultCount, displayRole, displayStatLabel, displayStatState, unavailable } from '../src/source-build-copy-es';
 
 const component = readFileSync('src/SourceBuildMakerRedesign.tsx', 'utf8');
 const css = readFileSync('src/app.css', 'utf8');
@@ -13,23 +15,60 @@ const items = candidateItemsFromEnvelope(itemEnvelope);
 const champions = championEnvelope.records.map((record) => championCandidateSchema.parse(record));
 
 describe('progressive source build-maker view contract', () => {
+  it('[t_c213e376] S1 keeps Spanish display labels outside the model', () => {
+    const copySource = readFileSync('src/source-build-copy-es.ts', 'utf8');
+    const copyAst = parse(copySource, { sourceType: 'module', plugins: ['typescript'] });
+    expect(copyAst.program.body.filter((node) => node.type === 'ImportDeclaration')).toHaveLength(0);
+    expect(readFileSync('src/source-build-model.ts', 'utf8')).not.toContain('source-build-copy-es');
+    expect(displayStatLabel('attackDamage')).toBe('Daño de ataque');
+    expect(displayRole('Support')).toBe('Apoyo');
+    expect(displayResource('Mana')).toBe('Maná');
+    expect(displayCategory('UNRECOGNIZED')).toBe('No disponible');
+  });
+
+  it('[t_c213e376] S2 localizes category and feedback display without changing identifiers', () => {
+    expect(displayCategory('PHYSICAL DAMAGE ITEMS')).toBe('Daño físico');
+    expect(displayCategory('DEFENSE ITEMS, ACTIVE ITEMS')).toBe('Defensa · Activos');
+    expect(displayCategory('MAGIC DAMAGE ITEMS')).toBe('Daño mágico');
+    expect(displayCategory('UNKNOWN CATEGORY')).toBe('No disponible');
+    expect(displayCategory()).toBe('No disponible');
+    expect(displayStatLabel('unknownStat')).toBe('No disponible');
+    expect(displayResultCount(1, 1)).toBe('1 resultado · se muestran 1 (límite de 40)');
+    expect(displayResultCount(12, 12)).toBe('12 resultados · se muestran 12 (límite de 40)');
+    expect(displayResultCount(51, 40)).toBe('51 resultados · se muestran 40 (límite de 40)');
+    expect(displayItemAdded('Cañón', 2)).toBe('Cañón añadido a la posición 2.');
+    expect(displayItemRemoved('Cañón')).toBe('Cañón eliminado.');
+  });
+
+  it('[t_c213e376] S3 describes excluded and unavailable evidence in Spanish', () => {
+    expect(displayReason('conditional passive')).toContain('pasivo o condicional excluido');
+    expect(displayReason('formula/reference')).toContain('fórmula o referencia');
+    expect(displayReason('unstable')).toContain('inestable excluido');
+    expect(displayReason('unmapped')).toContain('sin correspondencia');
+    expect(displayReason()).toContain('no está disponible');
+    expect(unavailable()).toBe('No disponible');
+    expect(unavailable('PATCH 7.3b')).toBe('No disponible (PATCH 7.3b)');
+    expect(displayStatState(null)).toBe('No disponible');
+    expect(displayStatState(0)).toBe('0');
+  });
+
   it('renders the new champion/build workbench and keeps picker results unmounted until a slot opens', () => {
     expect(entry).toContain('SourceBuildMakerRedesign');
     expect(component).toContain('champion-identity');
     expect(component).toContain('build-slots');
-    expect(component).toContain('FINAL SET EFFICIENCY');
-    expect(component).toContain('<summary>How this is calculated</summary>');
-    expect(component).toContain('Σ(cost × source amount) / Σ(cost)');
-    expect(component).toContain('source-reported candidate values');
-    expect(component).toContain('final-set score is order-independent; purchase-prefix values follow the order above');
-    expect(component).toContain('not a gameplay-performance score or recommendation');
-    expect(component).toContain('Six slots total · slots 4–6 continue below');
+    expect(component).toContain('EFICIENCIA DEL CONJUNTO FINAL');
+    expect(component).toContain('<summary>Cómo se calcula</summary>');
+    expect(component).toContain('Σ(coste × cantidad de origen) / Σ(coste)');
+    expect(component).toContain('valores candidatos declarados por la fuente');
+    expect(component).toContain('no depende del orden');
+    expect(component).toContain('no una puntuación de rendimiento ni una recomendación');
+    expect(component).toContain('Seis posiciones · las posiciones 4–6 continúan abajo');
     expect(component).toContain('pickerSlot !== null &&');
     expect(component).not.toContain('source-item-list');
-    expect(component).toContain('{filteredResults.length} matches · {results.length} shown (40-result limit)');
+    expect(component).toContain('{displayResultCount(filteredResults.length, results.length)}');
     expect(component).toContain('.slice(0, 40)');
-    expect(component).toContain('No matching items. Try another name or clear filters.');
-    expect(component).toContain('Clear</button>');
+    expect(component).toContain('No hay objetos coincidentes. Prueba otro nombre o limpia los filtros.');
+    expect(component).toContain('Limpiar</button>');
     expect(component).toContain("'build-slot empty-build-slot'");
     expect(component).toContain("searchSourceItems(items, search).filter((item) => category === 'All categories' || item.category === category), [search, category]");
   });
@@ -41,9 +80,9 @@ describe('progressive source build-maker view contract', () => {
     expect(component).toContain('event.key === \'Tab\'');
     expect(component).toContain('aria-modal="true"');
     expect(component).toContain('aria-live="polite"');
-    expect(component).toContain('Move ${item.name} up');
-    expect(component).toContain('Move ${item.name} down');
-    expect(component).toContain('Remove ${item.name}');
+    expect(component).toContain('Subir ${item.name}');
+    expect(component).toContain('Bajar ${item.name}');
+    expect(component).toContain('Quitar ${item.name}');
     expect(css).toContain('min-height: 44px');
     expect(css).toContain('font-size: 16px');
     expect(css).toContain('overflow-wrap: anywhere');
@@ -76,10 +115,10 @@ describe('progressive source build-maker view contract', () => {
     expect(sourceBuildReadiness([...build.slice(0, 5), excludedCategorySpoof], selectable).status).toBe('not-selectable');
     expect(sourceBuildReadiness([...build.slice(0, 5), variantSpoof], selectable).status).toBe('not-selectable');
     expect(sourceBuildReadiness([build[0], ...build.slice(1, 5), build[1]], selectable).status).not.toBe('ready');
-    expect(component).toContain('Locally complete · 1 boots + 5 unique completed candidates');
+    expect(component).toContain('Completa localmente · 1 bota + 5 objetos completados y únicos');
     expect(component).toContain('not-selectable');
-    expect(component).toContain('Invalid · contains non-selectable candidate');
-    expect(component).toContain('does not validate recipes, game-time purchase legality, or gameplay optimality');
+    expect(component).toContain('No válido · contiene un candidato no seleccionable');
+    expect(component).toContain('no valida recetas, compras legales durante la partida ni la calidad de juego');
   });
 
   it('prioritizes captured Aatrox attack damage and omits absent ability power without fabricating it', () => {
@@ -89,7 +128,7 @@ describe('progressive source build-maker view contract', () => {
     expect(stats.slice(0, 6).some(([key]) => key === 'attackDamage')).toBe(true);
     const apAbsent = Object.fromEntries(Object.entries(aatrox.baseStats!).filter(([key]) => key !== 'abilityPower'));
     expect(prioritizedChampionBaseStats(apAbsent).some(([key]) => key === 'abilityPower')).toBe(false);
-    expect(component).toContain('All captured champion fields');
+    expect(component).toContain('Todos los campos capturados del campeón');
   });
 
   it('reports full filtered matches independently from the 40 rendered-result cap', () => {
@@ -102,7 +141,7 @@ describe('progressive source build-maker view contract', () => {
     expect(narrow.length).toBeLessThan(40);
     expect(narrow.slice(0, 40)).toHaveLength(narrow.length);
     expect(all.filter((item) => item.name.includes('no item matches this query'))).toHaveLength(0);
-    expect(component).toContain('{filteredResults.length} matches · {results.length} shown (40-result limit)');
+    expect(component).toContain('{displayResultCount(filteredResults.length, results.length)}');
     expect(component).toContain('searchSourceItems(items, search).filter');
   });
 
@@ -121,11 +160,11 @@ describe('progressive source build-maker view contract', () => {
   it('maps canonical regeneration fields to exact cached source icons and reserves aligned icon/value columns', () => {
     const aliases = component.match(/const statAliases: Record<string, string> = \{([^}]+)\}/u)?.[1] ?? '';
     const iconIndex = JSON.parse(readFileSync('src/data/demo-stat-icon-index.json', 'utf8')) as { icons: Record<string, { file?: string }> };
-    for (const [key, sourceType, label] of [['healthRegen', '% Health Regen', 'Health regeneration'], ['manaRegen', '% Mana Regeneration', 'Mana regeneration']]) {
+    for (const [key, sourceType, label] of [['healthRegen', '% Health Regen', 'Regeneración de salud'], ['manaRegen', '% Mana Regeneration', 'Regeneración de maná']]) {
       expect(aliases).toContain(`${key}: '${sourceType}'`);
       expect(STAT_ICON_SOURCES[sourceType]).toBeTruthy();
       expect(iconIndex.icons[STAT_ICON_SOURCES[sourceType]]?.file).toBeTruthy();
-      expect(component).toContain(`${key}: '${label}'`);
+      expect(displayStatLabel(key)).toBe(label);
     }
     expect(component).toContain('className="redesign-stat-icon"');
     expect(component).toContain('className="progression-stat-name"');
@@ -148,13 +187,13 @@ describe('progressive source build-maker view contract', () => {
     expect(sourceBuildReadiness([...build.slice(0, 1), ...build.slice(0, 1), ...build.slice(2)], selectableItems).status).toBe('multiple-boots');
     expect(sourceBuildEfficiency(build)).toBe(sourceBuildEfficiency([...build].reverse()));
     expect(sourceEfficiencyPercent(items.find((item) => item.name === 'Bloodthirster')!)).toBe(119.14);
-    expect(component).toContain('Prefix values follow the order above');
-    expect(component).toContain('no growth scaling, conversion, synergy, combat optimum, or recommendation');
+    expect(component).toContain('Los valores por tramo siguen el orden indicado');
+    expect(component).toContain('no se modelan escalado por crecimiento, conversión, sinergias, rendimiento óptimo ni recomendaciones');
     expect(component).not.toContain('Choose an item for this position');
     expect(component).not.toContain('Wild Rift · Build lab</p>');
     expect(component).not.toContain('LOCAL · PATCH 7.3b');
-    expect(component).toContain('PATCH 7.3b');
-    expect(component).toContain('Not an official Riot Games product');
+    expect(component).toContain('PARCHE 7.3b');
+    expect(component).toContain('No es un producto oficial de Riot Games');
     expect(css).toContain('.slot-continuation-cue { display: none; }');
     expect(css).toContain('@media (max-width: 360px)');
     expect(css).toContain('@media (max-width: 420px)');
@@ -188,21 +227,21 @@ describe('progressive source build-maker view contract', () => {
     const flatItems = items.filter((item) => sourceRecordStats(item).some((row) => row.type === 'Attack Damage' && !row.excluded)).slice(0, 1);
     const missingBase = sourceStatProgressions(missingBaseChampion, flatItems).find((entry) => entry.key === 'attackDamage')!;
     expect(missingBase.steps[0]).toMatchObject({ base: null, nominalTotal: null, composition: 'base-unavailable' });
-    expect(component).toContain('Declared sum');
-    expect(component).toContain('Effective total');
+    expect(component).toContain('Suma declarada');
+    expect(component).toContain('Total efectivo');
   });
 
   it('reports malformed source rows as excluded coverage instead of silently treating them as zero', () => {
     const malformed = { ...items[0], sourceRecord: { ...items[0].sourceRecord, stats: [{ type: 'Attack Damage' }, { type: 'Armor', value: Number.NaN }, null] } } as typeof items[number];
     expect(sourceStatCoverage(malformed)).toMatchObject({ totalRows: 3, parsedRows: 0, malformedRows: 3 });
-    expect(component).toContain('Unparsed source-stat rows · excluded');
+    expect(component).toContain('Filas de estadísticas de origen no interpretadas · excluidas');
   });
 
   it('uses a decorative recognizable item-plus icon with visible text, named control and touch target', () => {
     expect(component).toContain('className="add-item-icon"');
     expect(component).toContain('aria-hidden="true" focusable="false"');
-    expect(component).toContain('<span>Add item</span>');
-    expect(component).toContain('aria-label={`Add item to slot ${index + 1}`}');
+    expect(component).toContain('<span>Añadir objeto</span>');
+    expect(component).toContain('aria-label={`Añadir objeto a la posición ${index + 1}`}');
     expect(css).toContain('.add-slot { min-width: 104px; min-height: 44px;');
   });
 });

@@ -5,6 +5,8 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { SourceBuildMakerRedesign } from '../src/SourceBuildMakerRedesign';
+import { ITEMS_7_3B_ARTIFACT_HASH, ITEMS_7_3B_CAPTURED_AT, ITEMS_7_3B_PARSER_SCHEMA_VERSION, ITEMS_7_3B_SOURCE_REVISION, ITEMS_7_3B_SOURCE_URL } from '../src/data/items-7-3b-source';
+import championEnvelope from '../operator/candidates/champion-wiki-candidates.json';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -31,24 +33,37 @@ function click(element: Element) {
 }
 
 describe('Pages constructor', () => {
-  it('[t_d8931712] S1 identifies the hosted candidate preview in page metadata', () => {
+  it('[t_c213e376] S1 shows the candidate workflow in Spanish', () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    expect(page.querySelector('h1')?.textContent).toContain('Planifica tu');
+    expect(page.querySelector('#build-heading')?.textContent).toContain('Tu configuración');
+    expect(page.querySelector('.build-slots')?.querySelectorAll('li')).toHaveLength(6);
+    expect(page.querySelector('[aria-label="Añadir objeto a la posición 1"]')).toBeTruthy();
+    expect(page.querySelector('.build-title-row')?.textContent).toContain('0/6');
+    expect(page.textContent).toContain('Datos candidatos · sin verificar');
+    expect(page.textContent).toContain('Empieza tu configuración');
+    expect(page.textContent).toContain('Añade objetos para calcular');
+  });
+
+  it('[t_c213e376] S1 identifies the hosted candidate preview in page metadata', () => {
     const html = readFileSync('demo.html', 'utf8');
-    expect(html).toContain('<title>Wild Rift Trainer · Candidate preview</title>');
-    expect(html).toContain('content="Candidate preview of the Wild Rift build constructor; data is unverified."');
+    expect(html).toContain('<title>Wild Rift Trainer · Vista previa candidata</title>');
+    expect(html).toContain('content="Vista previa del creador de configuraciones de Wild Rift; los datos son candidatos y no están verificados."');
+    expect(html).toContain('<html lang="es">');
   });
 
   it('[t_d8931712] S1 renders the real candidate constructor and adds a 7.3b item', () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    expect(page.querySelector('h1')?.textContent).toMatch(/Plan your six-slot build/i);
-    expect(page.textContent).toContain('PATCH 7.3b');
-    expect(page.querySelector('.candidate-pill')?.textContent).toMatch(/candidate.*unverified/i);
+    expect(page.querySelector('h1')?.textContent).toContain('Planifica tu');
+    expect(page.textContent).toContain('PARCHE 7.3b');
+    expect(page.querySelector('.candidate-pill')?.textContent).toContain('Datos candidatos · sin verificar');
     const championSelect = page.querySelector<HTMLSelectElement>('#champion-select')!;
     act(() => {
       championSelect.value = 'champion.chogath';
       championSelect.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    expect(page.querySelector<HTMLImageElement>("img[alt=\"Cho'Gath portrait\"]")?.getAttribute('src')).toBe('/WildRiftTrainer/assets/item-placeholder.svg');
-    click(page.querySelector('[aria-label="Add item to slot 1"]')!);
+    expect(page.querySelector<HTMLImageElement>("img[alt=\"Retrato de Cho'Gath\"]")?.getAttribute('src')).toBe('/WildRiftTrainer/assets/item-placeholder.svg');
+    click(page.querySelector('[aria-label="Añadir objeto a la posición 1"]')!);
     const eligibleItem = page.querySelector<HTMLElement>('.picker-item');
     const itemName = eligibleItem?.querySelector('b')?.textContent;
     expect(itemName).toBeTruthy();
@@ -57,19 +72,134 @@ describe('Pages constructor', () => {
     expect(page.querySelector('.build-slots')?.textContent).toContain(itemName);
   });
 
+  it('[t_c213e376] S3 keeps candidate status and provenance clear in the populated view', () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    click(page.querySelector('[aria-label="Añadir objeto a la posición 1"]')!);
+    const selected = page.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!;
+    click(selected.querySelector('button')!);
+    expect(page.querySelector('.candidate-pill')?.textContent).toBe('Datos candidatos · sin verificar');
+    expect(page.querySelector('.efficiency-summary')?.textContent).toContain('solo descriptiva');
+    expect(page.querySelector('.efficiency-summary')?.textContent).toContain('no una puntuación de rendimiento ni una recomendación');
+    expect(page.querySelector('.stat-progression .progression-stat')).toBeTruthy();
+    const disclosures = [...page.querySelectorAll('details')];
+    disclosures.forEach((disclosure) => { if (!disclosure.open) click(disclosure.querySelector('summary')!); });
+    const evidence = page.querySelector('.evidence-disclosure')!.textContent ?? '';
+    expect(evidence).toContain('parche 7.3b');
+    expect(evidence).toContain(`capturado el ${ITEMS_7_3B_CAPTURED_AT}`);
+    expect(evidence).toContain(ITEMS_7_3B_SOURCE_REVISION);
+    expect(evidence).toContain(ITEMS_7_3B_ARTIFACT_HASH);
+    expect(evidence).toContain(ITEMS_7_3B_PARSER_SCHEMA_VERSION);
+    expect(page.querySelector('.evidence-disclosure a')?.getAttribute('href')).toBe(ITEMS_7_3B_SOURCE_URL);
+    expect(evidence).toContain('sin parche indicado y sin verificar');
+    expect(evidence).toContain(championEnvelope.capturedAt);
+    expect(evidence).toContain('la publicación de instantáneas verificadas sigue bloqueada');
+    expect(page.textContent).toContain('no valida recetas, compras legales durante la partida ni la calidad de juego');
+    expect(page.textContent).toContain('no se modelan escalado por crecimiento');
+  });
+
   it('[t_d8931712] S3 presents only candidate results while verified publication is blocked', () => {
     const page = mountConstructor('/WildRiftTrainer/');
-    click(page.querySelector('[aria-label="Add item to slot 1"]')!);
+    click(page.querySelector('[aria-label="Añadir objeto a la posición 1"]')!);
     const eligibleItem = page.querySelector<HTMLElement>('.picker-item');
     const itemName = eligibleItem?.querySelector('b')?.textContent;
     expect(itemName).toBeTruthy();
     click(eligibleItem!.querySelector('button')!);
-    const disclosure = [...page.querySelectorAll('summary')].find((summary) => summary.textContent?.includes('Source, candidate status'));
+    const disclosure = [...page.querySelectorAll('summary')].find((summary) => summary.textContent?.includes('Fuentes, estado candidato'));
     expect(disclosure).toBeTruthy();
     click(disclosure!);
-    expect(page.textContent).toMatch(/publication of verified snapshots remains blocked/i);
-    expect(page.querySelector('.candidate-pill')?.textContent).toMatch(/candidate.*unverified/i);
+    expect(page.textContent).toContain('la publicación de instantáneas verificadas sigue bloqueada');
+    expect(page.querySelector('.candidate-pill')?.textContent).toContain('Datos candidatos · sin verificar');
     expect(page.querySelector('.evidence-disclosure')?.textContent).not.toMatch(/verified snapshot published/i);
+  });
+});
+
+describe('Candidate build interactions', () => {
+  it('[t_c213e376] S2 filters and edits an ordered candidate build', async () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    click(page.querySelector('[aria-label="Añadir objeto a la posición 1"]')!);
+    const dialog = page.querySelector<HTMLElement>('[role="dialog"]')!;
+    const category = dialog.querySelector<HTMLSelectElement>('#item-category')!;
+    const rawCategory = category.options[1].value;
+    expect(category.options[1].textContent).not.toBe(rawCategory);
+    act(() => { category.value = rawCategory; category.dispatchEvent(new Event('change', { bubbles: true })); });
+    expect(category.value).toBe(rawCategory);
+    expect(dialog.querySelectorAll('.picker-item').length).toBeGreaterThan(0);
+    const search = dialog.querySelector<HTMLInputElement>('#item-search')!;
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(search, 'no existe este objeto');
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(dialog.querySelector('.picker-empty')?.textContent).toContain('No hay objetos coincidentes');
+    expect(dialog.querySelector('.picker-count')?.textContent).toContain('0 resultados');
+    act(() => { dialog.querySelector<HTMLButtonElement>('.clear-filters')!.click(); });
+    expect(dialog.querySelectorAll('.picker-item')).toHaveLength(40);
+    expect(dialog.querySelector('.picker-count')?.textContent).toMatch(/\d+ resultados · se muestran 40 \(límite de 40\)/);
+    const firstItem = dialog.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!;
+    const firstName = firstItem.querySelector('b')!.textContent!;
+    click(firstItem.querySelector('button')!);
+    expect(page.querySelector('#build-heading')?.textContent).toContain('1/6');
+    const firstScore = page.querySelector('.efficiency-summary strong')?.textContent;
+    expect(page.querySelector('.sr-only')?.textContent).toContain(`añadido a la posición 1`);
+    click(page.querySelector('[aria-label="Añadir objeto a la posición 4"]')!);
+    expect(page.querySelector<HTMLButtonElement>(`[aria-label="${firstName} ya está seleccionado"]`)?.disabled).toBe(true);
+    const secondItem = page.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!;
+    const secondName = secondItem.querySelector('b')!.textContent!;
+    click(secondItem.querySelector('button')!);
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(document.activeElement).toBe(page.querySelector('[aria-label="Añadir objeto a la posición 3"]'));
+    expect(page.querySelector('.sr-only')?.textContent).toContain('añadido a la posición 2');
+    const completedScore = page.querySelector('.efficiency-summary strong')?.textContent;
+    const firstPrefixBeforeMove = page.querySelector('.build-slot.has-item .slot-copy small:last-child')?.textContent;
+    expect(completedScore).not.toBe(firstScore);
+    let populated = [...page.querySelectorAll('.build-slot.has-item')];
+    expect(populated).toHaveLength(2);
+    click(populated[1].querySelector('[aria-label^="Subir "]')!);
+    populated = [...page.querySelectorAll('.build-slot.has-item')];
+    expect(populated[0].textContent).toContain(secondName);
+    expect(page.querySelector('.efficiency-summary strong')?.textContent).toBe(completedScore);
+    expect(page.querySelector('.build-slot.has-item .slot-copy small:last-child')?.textContent).not.toBe(firstPrefixBeforeMove);
+    click(page.querySelector('[aria-label^="Quitar "]')!);
+    expect(page.querySelectorAll('.build-slot.has-item')).toHaveLength(1);
+    expect(populated.some((slot) => slot.textContent?.includes(firstName))).toBe(true);
+    while (page.querySelectorAll('.build-slot.has-item').length < 6) {
+      const position = page.querySelectorAll('.build-slot.has-item').length + 1;
+      click(page.querySelector(`[aria-label="Añadir objeto a la posición ${position}"]`)!);
+      click(page.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!.querySelector('button')!);
+    }
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(page.querySelector('#build-heading')?.textContent).toContain('6/6');
+    expect((document.activeElement as HTMLButtonElement).disabled).toBe(false);
+    expect((document.activeElement as HTMLButtonElement).getAttribute('aria-label')).toMatch(/^(Bajar|Quitar) /);
+  });
+
+  it('[t_c213e376] S2 retains focus and Spanish accessible feedback', async () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    const opener = page.querySelector<HTMLButtonElement>('[aria-label="Añadir objeto a la posición 1"]')!;
+    click(opener);
+    const dialog = page.querySelector<HTMLElement>('[role="dialog"]')!;
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(dialog.querySelector('h2')?.textContent).toBe('Elige un objeto');
+    expect(dialog.querySelector<HTMLButtonElement>('.picker-close')?.getAttribute('aria-label')).toBe('Cerrar selector de objetos');
+    const search = dialog.querySelector<HTMLInputElement>('#item-search')!;
+    expect(search.labels?.[0]?.textContent).toContain('Buscar objetos');
+    expect(document.activeElement).toBe(search);
+    const controls = [...dialog.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+    const first = dialog.querySelector<HTMLButtonElement>('.picker-close')!;
+    first.focus();
+    act(() => { first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true })); });
+    expect(document.activeElement).toBe(controls.at(-1));
+    const last = controls.at(-1)!;
+    act(() => { last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true })); });
+    expect(document.activeElement).toBe(first);
+    act(() => { dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
+    expect(page.querySelector('[role="dialog"]')).toBeNull();
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(document.activeElement).toBe(opener);
+    click(opener);
+    click(page.querySelector<HTMLButtonElement>('.picker-close')!);
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(page.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(opener);
   });
 });
 
