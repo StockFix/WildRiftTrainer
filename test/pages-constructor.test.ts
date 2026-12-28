@@ -5,8 +5,8 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { SourceBuildMakerRedesign } from '../src/SourceBuildMakerRedesign';
-import { ITEMS_7_3B_ARTIFACT_HASH, ITEMS_7_3B_CAPTURED_AT, ITEMS_7_3B_PARSER_SCHEMA_VERSION, ITEMS_7_3B_SOURCE_REVISION, ITEMS_7_3B_SOURCE_URL } from '../src/data/items-7-3b-source';
-import championEnvelope from '../operator/candidates/champion-wiki-candidates.json';
+import { ITEMS_7_3I_ARTIFACT_HASH, ITEMS_7_3I_CAPTURED_AT, ITEMS_7_3I_PARSER_SCHEMA_VERSION, ITEMS_7_3I_SOURCE_REVISION, ITEMS_7_3I_SOURCE_URL } from '../src/data/items-7-3i-source';
+import championEnvelope from '../operator/candidates/champion-wiki-candidates-7-3i.json';
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
@@ -33,6 +33,55 @@ function click(element: Element) {
 }
 
 describe('Pages constructor', () => {
+  it('[t_ba79603d] S2 selects refreshed champions and items', () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    const championSelect = page.querySelector<HTMLSelectElement>('#champion-select')!;
+    for (const [id, name] of [['champion.sylas', 'Sylas'], ['champion.reksai', "Rek'Sai"]]) {
+      expect([...championSelect.options].some((option) => option.value === id)).toBe(true);
+      act(() => { championSelect.value = id; championSelect.dispatchEvent(new Event('change', { bubbles: true })); });
+      expect(page.querySelector('.champion-identity')?.textContent).toContain(name);
+    }
+    click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
+    const search = page.querySelector<HTMLInputElement>('#item-search')!;
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(search, 'Stormsurge');
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const stormsurge = page.querySelector<HTMLElement>('.picker-item')!;
+    expect(stormsurge.querySelector('b')?.textContent).toBe('Stormsurge');
+    expect(stormsurge.textContent).toContain('2900 de oro de origen');
+    click(stormsurge.querySelector('button')!);
+    expect(page.querySelector('.build-slots')?.textContent).toContain('Stormsurge');
+    expect(page.textContent).not.toContain('changchiyou-wildrift-gold-efficiency-items-7.3b');
+  });
+
+  it('[t_ba79603d] S1 displays separate versions and both source pins', () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    expect(page.querySelector('.patch-badge')?.textContent).toBe('PARCHE 7.3i');
+    expect(page.textContent).toContain('Datos candidatos · sin verificar');
+    click(page.querySelector('.evidence-disclosure summary')!);
+    const evidence = page.querySelector('.evidence-disclosure')?.textContent ?? '';
+    expect(evidence).toContain('versión 0.3.0');
+    expect(evidence).toContain('changchiyou-wildrift-gold-efficiency-items-7.3i');
+    expect(evidence).toContain(ITEMS_7_3I_CAPTURED_AT);
+    expect(evidence).toContain(ITEMS_7_3I_SOURCE_REVISION);
+    expect(evidence).toContain(ITEMS_7_3I_ARTIFACT_HASH);
+    expect(evidence).toContain(ITEMS_7_3I_PARSER_SCHEMA_VERSION);
+    expect(evidence).toContain('league-wiki-wild-rift-champion-data');
+    expect(evidence).toContain(championEnvelope.capturedAt);
+    expect(evidence).toContain(championEnvelope.sourceRevision);
+    expect(evidence).toContain(championEnvelope.artifactHash);
+    expect(evidence).toContain('parche de estadísticas no declarado');
+    expect(page.querySelector('.evidence-disclosure a')?.getAttribute('href')).toBe(ITEMS_7_3I_SOURCE_URL);
+  });
+
+  it('[t_ba79603d] S1 shows package metadata and Spanish candidate state', () => {
+    const page = mountConstructor('/WildRiftTrainer/');
+    expect(page.textContent).toContain('PARCHE 7.3i');
+    expect(page.textContent).toContain('Datos candidatos · sin verificar');
+    expect(page.textContent).not.toContain('PARCHE 7.3b');
+  });
+
   it('[t_c213e376] S1 shows the candidate workflow in Spanish', () => {
     const page = mountConstructor('/WildRiftTrainer/');
     expect(page.querySelector('h1')?.textContent).toContain('Planifica tu');
@@ -59,10 +108,10 @@ describe('Pages constructor', () => {
     expect(html).toContain('<html lang="es">');
   });
 
-  it('[t_d8931712] S1 renders the real candidate constructor and adds a 7.3b item', () => {
+  it('[t_ba79603d] S2 renders the real candidate constructor and adds a 7.3i item', () => {
     const page = mountConstructor('/WildRiftTrainer/');
     expect(page.querySelector('h1')?.textContent).toContain('Planifica tu');
-    expect(page.textContent).toContain('PARCHE 7.3b');
+    expect(page.textContent).toContain('PARCHE 7.3i');
     expect(page.querySelector('.candidate-pill')?.textContent).toContain('Datos candidatos · sin verificar');
     const championSelect = page.querySelector<HTMLSelectElement>('#champion-select')!;
     act(() => {
@@ -79,7 +128,7 @@ describe('Pages constructor', () => {
     expect(page.querySelector('.build-slots')?.textContent).toContain(itemName);
   });
 
-  it('[t_c213e376] S3 keeps candidate status and provenance clear in the populated view', () => {
+  it('[t_ba79603d] S3 discloses candidate limitations after selection', () => {
     const page = mountConstructor('/WildRiftTrainer/');
     click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const selected = page.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!;
@@ -91,13 +140,13 @@ describe('Pages constructor', () => {
     const disclosures = [...page.querySelectorAll('details')];
     disclosures.forEach((disclosure) => { if (!disclosure.open) click(disclosure.querySelector('summary')!); });
     const evidence = page.querySelector('.evidence-disclosure')!.textContent ?? '';
-    expect(evidence).toContain('parche 7.3b');
-    expect(evidence).toContain(`capturado el ${ITEMS_7_3B_CAPTURED_AT}`);
-    expect(evidence).toContain(ITEMS_7_3B_SOURCE_REVISION);
-    expect(evidence).toContain(ITEMS_7_3B_ARTIFACT_HASH);
-    expect(evidence).toContain(ITEMS_7_3B_PARSER_SCHEMA_VERSION);
-    expect(page.querySelector('.evidence-disclosure a')?.getAttribute('href')).toBe(ITEMS_7_3B_SOURCE_URL);
-    expect(evidence).toContain('sin parche indicado y sin verificar');
+    expect(evidence).toContain('parche 7.3i');
+    expect(evidence).toContain(`capturado el ${ITEMS_7_3I_CAPTURED_AT}`);
+    expect(evidence).toContain(ITEMS_7_3I_SOURCE_REVISION);
+    expect(evidence).toContain(ITEMS_7_3I_ARTIFACT_HASH);
+    expect(evidence).toContain(ITEMS_7_3I_PARSER_SCHEMA_VERSION);
+    expect(page.querySelector('.evidence-disclosure a')?.getAttribute('href')).toBe(ITEMS_7_3I_SOURCE_URL);
+    expect(evidence).toContain('parche de estadísticas no declarado');
     expect(evidence).toContain(championEnvelope.capturedAt);
     expect(evidence).toContain('la publicación de instantáneas verificadas sigue bloqueada');
     expect(page.textContent).toContain('no valida recetas, compras legales durante la partida ni la calidad de juego');
@@ -151,7 +200,7 @@ describe('Pages constructor', () => {
 });
 
 describe('Candidate build interactions', () => {
-  it('[t_c213e376] S2 filters and edits an ordered candidate build', async () => {
+  it('[t_ba79603d] S4 preserves filtering, ordered edits, summaries and disclosures', async () => {
     const page = mountConstructor('/WildRiftTrainer/');
     click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const dialog = page.querySelector<HTMLElement>('[role="dialog"]')!;
@@ -225,7 +274,7 @@ describe('Candidate build interactions', () => {
     expect((document.activeElement as HTMLButtonElement).getAttribute('aria-label')).toMatch(/^(Bajar|Quitar) /);
   });
 
-  it('[t_c213e376] S2 retains focus and Spanish accessible feedback', async () => {
+  it('[t_ba79603d] S4 preserves keyboard open, Escape, focus return and Spanish feedback', async () => {
     const page = mountConstructor('/WildRiftTrainer/');
     const opener = page.querySelector<HTMLButtonElement>('[aria-label*="Añadir objeto desde la posición 1; se añadirá a la posición 1"]')!;
     click(opener);

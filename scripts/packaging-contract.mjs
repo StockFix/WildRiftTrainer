@@ -52,11 +52,28 @@ export const PUBLIC_FORBIDDEN_MARKERS = Object.freeze([
   /ffa236dfe9fe514e2956cdabe2637efe21deae94fc0a3e0ec9f891670cc0c57e/iu,
   /de2e37f400b4f5db3f0232901f0a286d43604b40db3359c71c7fc6e95ce237a6/iu,
   /items_7_3b\.yml/iu,
+  /a8324ae0fa2ab72f33d4f8ded15880f991fb59959ec76bbecdfc2520673652d3/iu,
+  /be43ffbd83a35d78f30e318bb1c191b9576b63643a4832039178ebcafdc458b5/iu,
+  /557295e67e9627bb63eb1cd34dc34e2c26acfd63/iu,
+  /champion-wiki-candidates-7-3i/iu,
 ]);
 
 export const DEMO_REQUIRED_MARKERS = Object.freeze([
-  /7\.3b/iu,
+  /7\.3i/iu,
+  /candidate/iu,
   /source-reference-only/iu,
+  /be43ffbd83a35d78f30e318bb1c191b9576b63643a4832039178ebcafdc458b5/iu,
+  /a8324ae0fa2ab72f33d4f8ded15880f991fb59959ec76bbecdfc2520673652d3/iu,
+  /changchiyou-wildrift-gold-efficiency-items-7\.3i/iu,
+  /league-wiki-wild-rift-champion-data/iu,
+]);
+
+export const CANDIDATE_FORBIDDEN_MARKERS = Object.freeze([
+  /165dfb99da66ca40ddc0dccaf8dcde77d5132cb9747708741b44988826939ca2/iu,
+  /ffa236dfe9fe514e2956cdabe2637efe21deae94fc0a3e0ec9f891670cc0c57e/iu,
+  /de2e37f400b4f5db3f0232901f0a286d43604b40db3359c71c7fc6e95ce237a6/iu,
+  /97efb0b0bd10fb9367ecb65fba234805ebd401f94c6989bbd962628844aa0c6c/iu,
+  /wildrift-gold-efficiency-items-7\.3b/iu,
 ]);
 
 export const TEXT_EXTENSIONS = Object.freeze(new Set(['.html', '.js', '.css', '.svg']));

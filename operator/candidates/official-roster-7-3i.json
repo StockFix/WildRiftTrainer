@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "riot-wild-rift-champion-listing",
+  "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/",
+  "capturedAt": "2026-12-28T10:57:36.797Z",
+  "artifactHash": "34bdefd254beb611b8fdf44f21435d715f8049d1c797aad7b5011fbce8a6276b",
+  "verificationStatus": "candidate",
+  "champions": [
+    {
+      "id": "champion.aatrox",
+      "slug": "aatrox",
+      "name": "AATROX",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/aatrox/"
+    },
+    {
+      "id": "champion.ahri",
+      "slug": "ahri",
+      "name": "AHRI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ahri/"
+    },
+    {
+      "id": "champion.akali",
+      "slug": "akali",
+      "name": "AKALI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/akali/"
+    },
+    {
+      "id": "champion.akshan",
+      "slug": "akshan",
+      "name": "AKSHAN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/akshan/"
+    },
+    {
+      "id": "champion.alistar",
+      "slug": "alistar",
+      "name": "ALISTAR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/alistar/"
+    },
+    {
+      "id": "champion.ambessa",
+      "slug": "ambessa",
+      "name": "AMBESSA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ambessa/"
+    },
+    {
+      "id": "champion.amumu",
+      "slug": "amumu",
+      "name": "AMUMU",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/amumu/"
+    },
+    {
+      "id": "champion.annie",
+      "slug": "annie",
+      "name": "ANNIE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/annie/"
+    },
+    {
+      "id": "champion.ashe",
+      "slug": "ashe",
+      "name": "ASHE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ashe/"
+    },
+    {
+      "id": "champion.aurelion-sol",
+      "slug": "aurelion-sol",
+      "name": "AURELION SOL",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/aurelion-sol/"
+    },
+    {
+      "id": "champion.aurora",
+      "slug": "aurora",
+      "name": "AURORA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/aurora/"
+    },
+    {
+      "id": "champion.bard",
+      "slug": "bard",
+      "name": "BARD",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/bard/"
+    },
+    {
+      "id": "champion.blitzcrank",
+      "slug": "blitzcrank",
+      "name": "BLITZCRANK",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/blitzcrank/"
+    },
+    {
+      "id": "champion.brand",
+      "slug": "brand",
+      "name": "BRAND",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/brand/"
+    },
+    {
+      "id": "champion.braum",
+      "slug": "braum",
+      "name": "BRAUM",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/braum/"
+    },
+    {
+      "id": "champion.caitlyn",
+      "slug": "caitlyn",
+      "name": "CAITLYN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/caitlyn/"
+    },
+    {
+      "id": "champion.camille",
+      "slug": "camille",
+      "name": "CAMILLE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/camille/"
+    },
+    {
+      "id": "champion.chogath",
+      "slug": "chogath",
+      "name": "CHO&#x27;GATH",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/chogath/"
+    },
+    {
+      "id": "champion.corki",
+      "slug": "corki",
+      "name": "CORKI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/corki/"
+    },
+    {
+      "id": "champion.darius",
+      "slug": "darius",
+      "name": "DARIUS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/darius/"
+    },
+    {
+      "id": "champion.diana",
+      "slug": "diana",
+      "name": "DIANA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/diana/"
+    },
+    {
+      "id": "champion.dr-mundo",
+      "slug": "dr-mundo",
+      "name": "DR. MUNDO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/dr-mundo/"
+    },
+    {
+      "id": "champion.draven",
+      "slug": "draven",
+      "name": "DRAVEN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/draven/"
+    },
+    {
+      "id": "champion.ekko",
+      "slug": "ekko",
+      "name": "EKKO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ekko/"
+    },
+    {
+      "id": "champion.evelynn",
+      "slug": "evelynn",
+      "name": "EVELYNN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/evelynn/"
+    },
+    {
+      "id": "champion.ezreal",
+      "slug": "ezreal",
+      "name": "EZREAL",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ezreal/"
+    },
+    {
+      "id": "champion.fiddlesticks",
+      "slug": "fiddlesticks",
+      "name": "FIDDLESTICKS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/fiddlesticks/"
+    },
+    {
+      "id": "champion.fiora",
+      "slug": "fiora",
+      "name": "FIORA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/fiora/"
+    },
+    {
+      "id": "champion.fizz",
+      "slug": "fizz",
+      "name": "FIZZ",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/fizz/"
+    },
+    {
+      "id": "champion.galio",
+      "slug": "galio",
+      "name": "GALIO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/galio/"
+    },
+    {
+      "id": "champion.garen",
+      "slug": "garen",
+      "name": "GAREN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/garen/"
+    },
+    {
+      "id": "champion.gnar",
+      "slug": "gnar",
+      "name": "GNAR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/gnar/"
+    },
+    {
+      "id": "champion.gragas",
+      "slug": "gragas",
+      "name": "GRAGAS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/gragas/"
+    },
+    {
+      "id": "champion.graves",
+      "slug": "graves",
+      "name": "GRAVES",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/graves/"
+    },
+    {
+      "id": "champion.gwen",
+      "slug": "gwen",
+      "name": "GWEN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/gwen/"
+    },
+    {
+      "id": "champion.hecarim",
+      "slug": "hecarim",
+      "name": "HECARIM",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/hecarim/"
+    },
+    {
+      "id": "champion.heimerdinger",
+      "slug": "heimerdinger",
+      "name": "HEIMERDINGER",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/heimerdinger/"
+    },
+    {
+      "id": "champion.hwei",
+      "slug": "hwei",
+      "name": "HWEI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/hwei/"
+    },
+    {
+      "id": "champion.irelia",
+      "slug": "irelia",
+      "name": "IRELIA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/irelia/"
+    },
+    {
+      "id": "champion.janna",
+      "slug": "janna",
+      "name": "JANNA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/janna/"
+    },
+    {
+      "id": "champion.jarvan-iv",
+      "slug": "jarvan-iv",
+      "name": "JARVAN IV",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/jarvan-iv/"
+    },
+    {
+      "id": "champion.jax",
+      "slug": "jax",
+      "name": "JAX",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/jax/"
+    },
+    {
+      "id": "champion.jayce",
+      "slug": "jayce",
+      "name": "JAYCE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/jayce/"
+    },
+    {
+      "id": "champion.jhin",
+      "slug": "jhin",
+      "name": "JHIN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/jhin/"
+    },
+    {
+      "id": "champion.jinx",
+      "slug": "jinx",
+      "name": "JINX",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/jinx/"
+    },
+    {
+      "id": "champion.ksante",
+      "slug": "ksante",
+      "name": "K&#x27;Sante",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ksante/"
+    },
+    {
+      "id": "champion.kaisa",
+      "slug": "kaisa",
+      "name": "KAI&#x27;SA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kaisa/"
+    },
+    {
+      "id": "champion.kalista",
+      "slug": "kalista",
+      "name": "KALISTA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kalista/"
+    },
+    {
+      "id": "champion.karma",
+      "slug": "karma",
+      "name": "KARMA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/karma/"
+    },
+    {
+      "id": "champion.kassadin",
+      "slug": "kassadin",
+      "name": "KASSADIN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kassadin/"
+    },
+    {
+      "id": "champion.katarina",
+      "slug": "katarina",
+      "name": "KATARINA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/katarina/"
+    },
+    {
+      "id": "champion.kayle",
+      "slug": "kayle",
+      "name": "KAYLE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kayle/"
+    },
+    {
+      "id": "champion.kayn",
+      "slug": "kayn",
+      "name": "KAYN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kayn/"
+    },
+    {
+      "id": "champion.kennen",
+      "slug": "kennen",
+      "name": "KENNEN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kennen/"
+    },
+    {
+      "id": "champion.khazix",
+      "slug": "khazix",
+      "name": "KHA&#x27;ZIX",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/khazix/"
+    },
+    {
+      "id": "champion.kindred",
+      "slug": "kindred",
+      "name": "KINDRED",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kindred/"
+    },
+    {
+      "id": "champion.kogmaw",
+      "slug": "kogmaw",
+      "name": "KOG&#x27;MAW",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/kogmaw/"
+    },
+    {
+      "id": "champion.lee-sin",
+      "slug": "lee-sin",
+      "name": "LEE SIN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/lee-sin/"
+    },
+    {
+      "id": "champion.leona",
+      "slug": "leona",
+      "name": "LEONA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/leona/"
+    },
+    {
+      "id": "champion.lillia",
+      "slug": "lillia",
+      "name": "LILLIA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/lillia/"
+    },
+    {
+      "id": "champion.lissandra",
+      "slug": "lissandra",
+      "name": "LISSANDRA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/lissandra/"
+    },
+    {
+      "id": "champion.lucian",
+      "slug": "lucian",
+      "name": "LUCIAN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/lucian/"
+    },
+    {
+      "id": "champion.lulu",
+      "slug": "lulu",
+      "name": "LULU",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/lulu/"
+    },
+    {
+      "id": "champion.lux",
+      "slug": "lux",
+      "name": "LUX",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/lux/"
+    },
+    {
+      "id": "champion.malphite",
+      "slug": "malphite",
+      "name": "MALPHITE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/malphite/"
+    },
+    {
+      "id": "champion.maokai",
+      "slug": "maokai",
+      "name": "MAOKAI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/maokai/"
+    },
+    {
+      "id": "champion.master-yi",
+      "slug": "master-yi",
+      "name": "MASTER YI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/master-yi/"
+    },
+    {
+      "id": "champion.mel",
+      "slug": "mel",
+      "name": "MEL",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/mel/"
+    },
+    {
+      "id": "champion.milio",
+      "slug": "milio",
+      "name": "MILIO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/milio/"
+    },
+    {
+      "id": "champion.miss-fortune",
+      "slug": "miss-fortune",
+      "name": "MISS FORTUNE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/miss-fortune/"
+    },
+    {
+      "id": "champion.mordekaiser",
+      "slug": "mordekaiser",
+      "name": "MORDEKAISER",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/mordekaiser/"
+    },
+    {
+      "id": "champion.morgana",
+      "slug": "morgana",
+      "name": "MORGANA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/morgana/"
+    },
+    {
+      "id": "champion.nami",
+      "slug": "nami",
+      "name": "NAMI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/nami/"
+    },
+    {
+      "id": "champion.nasus",
+      "slug": "nasus",
+      "name": "NASUS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/nasus/"
+    },
+    {
+      "id": "champion.nautilus",
+      "slug": "nautilus",
+      "name": "NAUTILUS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/nautilus/"
+    },
+    {
+      "id": "champion.nidalee",
+      "slug": "nidalee",
+      "name": "NIDALEE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/nidalee/"
+    },
+    {
+      "id": "champion.nilah",
+      "slug": "nilah",
+      "name": "NILAH",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/nilah/"
+    },
+    {
+      "id": "champion.nocturne",
+      "slug": "nocturne",
+      "name": "NOCTURNE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/nocturne/"
+    },
+    {
+      "id": "champion.norra",
+      "slug": "norra",
+      "name": "NORRA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/norra/"
+    },
+    {
+      "id": "champion.nunu-and-willump",
+      "slug": "nunu-and-willump",
+      "name": "NUNU &amp; WILLUMP",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/nunu-and-willump/"
+    },
+    {
+      "id": "champion.olaf",
+      "slug": "olaf",
+      "name": "OLAF",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/olaf/"
+    },
+    {
+      "id": "champion.orianna",
+      "slug": "orianna",
+      "name": "ORIANNA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/orianna/"
+    },
+    {
+      "id": "champion.ornn",
+      "slug": "ornn",
+      "name": "ORNN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ornn/"
+    },
+    {
+      "id": "champion.pantheon",
+      "slug": "pantheon",
+      "name": "PANTHEON",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/pantheon/"
+    },
+    {
+      "id": "champion.poppy",
+      "slug": "poppy",
+      "name": "POPPY",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/poppy/"
+    },
+    {
+      "id": "champion.pyke",
+      "slug": "pyke",
+      "name": "PYKE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/pyke/"
+    },
+    {
+      "id": "champion.rakan",
+      "slug": "rakan",
+      "name": "RAKAN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/rakan/"
+    },
+    {
+      "id": "champion.rammus",
+      "slug": "rammus",
+      "name": "RAMMUS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/rammus/"
+    },
+    {
+      "id": "champion.reksai",
+      "slug": "reksai",
+      "name": "REK&#x27;SAI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/reksai/"
+    },
+    {
+      "id": "champion.rell",
+      "slug": "rell",
+      "name": "RELL",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/rell/"
+    },
+    {
+      "id": "champion.renekton",
+      "slug": "renekton",
+      "name": "RENEKTON",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/renekton/"
+    },
+    {
+      "id": "champion.rengar",
+      "slug": "rengar",
+      "name": "RENGAR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/rengar/"
+    },
+    {
+      "id": "champion.riven",
+      "slug": "riven",
+      "name": "RIVEN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/riven/"
+    },
+    {
+      "id": "champion.rumble",
+      "slug": "rumble",
+      "name": "RUMBLE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/rumble/"
+    },
+    {
+      "id": "champion.ryze",
+      "slug": "ryze",
+      "name": "RYZE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ryze/"
+    },
+    {
+      "id": "champion.samira",
+      "slug": "samira",
+      "name": "SAMIRA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/samira/"
+    },
+    {
+      "id": "champion.senna",
+      "slug": "senna",
+      "name": "SENNA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/senna/"
+    },
+    {
+      "id": "champion.seraphine",
+      "slug": "seraphine",
+      "name": "SERAPHINE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/seraphine/"
+    },
+    {
+      "id": "champion.sett",
+      "slug": "sett",
+      "name": "SETT",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/sett/"
+    },
+    {
+      "id": "champion.shen",
+      "slug": "shen",
+      "name": "SHEN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/shen/"
+    },
+    {
+      "id": "champion.shyvana",
+      "slug": "shyvana",
+      "name": "SHYVANA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/shyvana/"
+    },
+    {
+      "id": "champion.singed",
+      "slug": "singed",
+      "name": "SINGED",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/singed/"
+    },
+    {
+      "id": "champion.sion",
+      "slug": "sion",
+      "name": "SION",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/sion/"
+    },
+    {
+      "id": "champion.sivir",
+      "slug": "sivir",
+      "name": "SIVIR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/sivir/"
+    },
+    {
+      "id": "champion.skarner",
+      "slug": "skarner",
+      "name": "SKARNER",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/skarner/"
+    },
+    {
+      "id": "champion.smolder",
+      "slug": "smolder",
+      "name": "SMOLDER",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/smolder/"
+    },
+    {
+      "id": "champion.sona",
+      "slug": "sona",
+      "name": "SONA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/sona/"
+    },
+    {
+      "id": "champion.soraka",
+      "slug": "soraka",
+      "name": "SORAKA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/soraka/"
+    },
+    {
+      "id": "champion.swain",
+      "slug": "swain",
+      "name": "SWAIN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/swain/"
+    },
+    {
+      "id": "champion.sylas",
+      "slug": "sylas",
+      "name": "SYLAS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/sylas/"
+    },
+    {
+      "id": "champion.syndra",
+      "slug": "syndra",
+      "name": "SYNDRA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/syndra/"
+    },
+    {
+      "id": "champion.taliyah",
+      "slug": "taliyah",
+      "name": "TALIYAH",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/taliyah/"
+    },
+    {
+      "id": "champion.talon",
+      "slug": "talon",
+      "name": "TALON",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/talon/"
+    },
+    {
+      "id": "champion.teemo",
+      "slug": "teemo",
+      "name": "TEEMO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/teemo/"
+    },
+    {
+      "id": "champion.thresh",
+      "slug": "thresh",
+      "name": "THRESH",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/thresh/"
+    },
+    {
+      "id": "champion.tristana",
+      "slug": "tristana",
+      "name": "TRISTANA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/tristana/"
+    },
+    {
+      "id": "champion.tryndamere",
+      "slug": "tryndamere",
+      "name": "TRYNDAMERE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/tryndamere/"
+    },
+    {
+      "id": "champion.twisted-fate",
+      "slug": "twisted-fate",
+      "name": "TWISTED FATE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/twisted-fate/"
+    },
+    {
+      "id": "champion.twitch",
+      "slug": "twitch",
+      "name": "TWITCH",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/twitch/"
+    },
+    {
+      "id": "champion.urgot",
+      "slug": "urgot",
+      "name": "URGOT",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/urgot/"
+    },
+    {
+      "id": "champion.varus",
+      "slug": "varus",
+      "name": "VARUS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/varus/"
+    },
+    {
+      "id": "champion.vayne",
+      "slug": "vayne",
+      "name": "VAYNE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/vayne/"
+    },
+    {
+      "id": "champion.veigar",
+      "slug": "veigar",
+      "name": "VEIGAR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/veigar/"
+    },
+    {
+      "id": "champion.velkoz",
+      "slug": "velkoz",
+      "name": "VEL&#x27;KOZ",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/velkoz/"
+    },
+    {
+      "id": "champion.vex",
+      "slug": "vex",
+      "name": "VEX",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/vex/"
+    },
+    {
+      "id": "champion.vi",
+      "slug": "vi",
+      "name": "VI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/vi/"
+    },
+    {
+      "id": "champion.viego",
+      "slug": "viego",
+      "name": "VIEGO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/viego/"
+    },
+    {
+      "id": "champion.viktor",
+      "slug": "viktor",
+      "name": "VIKTOR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/viktor/"
+    },
+    {
+      "id": "champion.vladimir",
+      "slug": "vladimir",
+      "name": "VLADIMIR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/vladimir/"
+    },
+    {
+      "id": "champion.volibear",
+      "slug": "volibear",
+      "name": "VOLIBEAR",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/volibear/"
+    },
+    {
+      "id": "champion.warwick",
+      "slug": "warwick",
+      "name": "WARWICK",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/warwick/"
+    },
+    {
+      "id": "champion.wukong",
+      "slug": "wukong",
+      "name": "WUKONG",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/wukong/"
+    },
+    {
+      "id": "champion.xayah",
+      "slug": "xayah",
+      "name": "XAYAH",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/xayah/"
+    },
+    {
+      "id": "champion.xin-zhao",
+      "slug": "xin-zhao",
+      "name": "XIN ZHAO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/xin-zhao/"
+    },
+    {
+      "id": "champion.yasuo",
+      "slug": "yasuo",
+      "name": "YASUO",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/yasuo/"
+    },
+    {
+      "id": "champion.yone",
+      "slug": "yone",
+      "name": "YONE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/yone/"
+    },
+    {
+      "id": "champion.yunara",
+      "slug": "yunara",
+      "name": "YUNARA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/yunara/"
+    },
+    {
+      "id": "champion.yuumi",
+      "slug": "yuumi",
+      "name": "YUUMI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/yuumi/"
+    },
+    {
+      "id": "champion.zed",
+      "slug": "zed",
+      "name": "ZED",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/zed/"
+    },
+    {
+      "id": "champion.zeri",
+      "slug": "zeri",
+      "name": "ZERI",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/zeri/"
+    },
+    {
+      "id": "champion.ziggs",
+      "slug": "ziggs",
+      "name": "ZIGGS",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/ziggs/"
+    },
+    {
+      "id": "champion.zilean",
+      "slug": "zilean",
+      "name": "ZILEAN",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/zilean/"
+    },
+    {
+      "id": "champion.zoe",
+      "slug": "zoe",
+      "name": "ZOE",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/zoe/"
+    },
+    {
+      "id": "champion.zyra",
+      "slug": "zyra",
+      "name": "ZYRA",
+      "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/champions/zyra/"
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import championEnvelope from '../operator/candidates/champion-wiki-candidates.json';
+import championEnvelope from '../operator/candidates/champion-wiki-candidates-7-3i.json';
 import { STAT_ICON_SOURCES } from '../src/data/stat-icon-sources';
 import { championCandidateSchema } from '../src/import/candidate-schemas';
-import { candidateItemsFromEnvelope, isSourceBoot, prioritizedChampionBaseStats, selectableCompletedCandidates, sourceBuildEfficiency, sourceBuildReadiness, sourceEfficiencyPercent, sourceRecordStats, sourceStatCoverage, sourceStatProgressions } from '../src/source-build-model';
-import itemEnvelope from '../src/data/demo-items-7-3b-candidates.json';
+import { currentCandidateItemsFromEnvelope, isSourceBoot, prioritizedChampionBaseStats, searchSourceItems, selectableCompletedCandidates, sourceBuildEfficiency, sourceBuildReadiness, sourceEfficiencyPercent, sourceRecordStats, sourceStatCoverage, sourceStatProgressions } from '../src/source-build-model';
+import itemEnvelope from '../src/data/demo-items-7-3i-candidates.json';
 import { parse } from '@babel/parser';
 import { displayCategory, displayItemAdded, displayItemRemoved, displayReason, displayResource, displayResultCount, displayRole, displayStatLabel, displayStatState, unavailable } from '../src/source-build-copy-es';
 
 const component = readFileSync('src/SourceBuildMakerRedesign.tsx', 'utf8');
 const css = readFileSync('src/app.css', 'utf8');
 const entry = readFileSync('src/demo-main.tsx', 'utf8');
-const items = candidateItemsFromEnvelope(itemEnvelope);
+const items = currentCandidateItemsFromEnvelope(itemEnvelope);
 const champions = championEnvelope.records.map((record) => championCandidateSchema.parse(record));
 
 describe('progressive source build-maker view contract', () => {
@@ -53,7 +53,7 @@ describe('progressive source build-maker view contract', () => {
     expect(displayReason('unmapped')).toContain('sin correspondencia');
     expect(displayReason()).toContain('no está disponible');
     expect(unavailable()).toBe('No disponible');
-    expect(unavailable('PATCH 7.3b')).toBe('No disponible (PATCH 7.3b)');
+    expect(unavailable('PATCH 7.3i')).toBe('No disponible (PATCH 7.3i)');
     expect(displayStatState(null)).toBe('No disponible');
     expect(displayStatState(0)).toBe('0');
     const youmuu = selectableCompletedCandidates(items).find((item) => item.name === "Youmuu's Ghostblade");
@@ -105,7 +105,18 @@ describe('progressive source build-maker view contract', () => {
     expect(css).toContain('.add-slot-next');
   });
 
-  it('filters selectable completed candidates by exact source category and requires six selectable unique slots', () => {
+  it('[t_ba79603d] S4 filters the current catalog before limiting results and excludes duplicates', () => {
+    const selectable = selectableCompletedCandidates(items);
+    expect(searchSourceItems(selectable, 'Stormsurge').map((item) => item.id)).toEqual(['item.stormsurge']);
+    const firstBoot = selectable.find(isSourceBoot)!;
+    const build = [firstBoot, ...selectable.filter((item) => item.id !== firstBoot.id && !isSourceBoot(item)).slice(0, 5)];
+    expect(sourceBuildReadiness(build, selectable).status).toBe('ready');
+    expect(sourceBuildReadiness([...build.slice(0, 5), build[1]], selectable).status).not.toBe('ready');
+    expect(component).toContain("searchSourceItems(items, search).filter((item) => category === 'All categories' || item.category === category)");
+    expect(component).toContain('const results = filteredResults.slice(0, 40)');
+  });
+
+  it('[t_ba79603d] S4 preserves eligibility, filtering and readiness with the current catalog', () => {
     const selectable = selectableCompletedCandidates(items);
     expect(items).toHaveLength(243);
     expect(selectable.every((item) => item.evaluatedVariants.length === 0)).toBe(true);
@@ -205,7 +216,8 @@ describe('progressive source build-maker view contract', () => {
     expect(component).not.toContain('Choose an item for this position');
     expect(component).not.toContain('Wild Rift · Build lab</p>');
     expect(component).not.toContain('LOCAL · PATCH 7.3b');
-    expect(component).toContain('PARCHE 7.3b');
+    expect(component).toContain('PARCHE {patchId}');
+    expect(component).toContain("const patchId = '7.3i'");
     expect(component).toContain('No es un producto oficial de Riot Games');
     expect(css).toContain('.slot-continuation-cue { display: none; }');
     expect(css).toContain('@media (max-width: 360px)');
@@ -213,7 +225,7 @@ describe('progressive source build-maker view contract', () => {
     expect(css).toContain('min-height: 60px');
   });
 
-  it('projects each ordered flat-stat prefix as base + item delta = nominal total, invariant at final set', () => {
+  it('[t_ba79603d] S4 preserves ordered stat totals and unavailable bases with current candidates', () => {
     const champion = champions.find((entry) => typeof entry.baseStats?.attackDamage === 'number')!;
     const candidates = items.filter((item) => sourceRecordStats(item).some((row) => row.type === 'Attack Damage' && !row.excluded));
     const pair = candidates.find((first) => candidates.some((second) => second.id !== first.id && sourceRecordStats(second).some((row) => row.type === 'Attack Damage' && !row.excluded && row.value !== sourceRecordStats(first).find((entry) => entry.type === 'Attack Damage' && !entry.excluded)?.value)));
