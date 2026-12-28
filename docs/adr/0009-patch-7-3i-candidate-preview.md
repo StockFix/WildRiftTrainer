@@ -16,7 +16,9 @@ The active candidate constructor imports two separately labelled source artifact
 - Local-only raw input: `operator/raw/items_7_3i.yml`; normalized artifact: `src/data/demo-items-7-3i-candidates.json`
 - Import command: `npm run import:items-7-3i`; verifies byte count and hash before writing and preserves all 243 source rows.
 
-The upstream repository classifies patch changes as stats-only and excludes passive-only changes. This boundary is disclosed in the UI. Source values stay candidate/unverified, and existing completed-item eligibility alone controls selection. No fallback from 7.3b is permitted.
+The upstream repository excludes passive-only changes under its stats-only classification. The UI states that these changes and effects are absent and unverified, including passive-only healing such as Radiant Virtue's Guiding Light and damage redirection such as Knight's Vow's Sacrifice. Source values stay candidate/unverified, and existing completed-item eligibility alone controls selection. No fallback from 7.3b is permitted.
+
+The preview visibly attributes item candidates to changchiyou and repository contributors with the upstream MIT notice, and champion candidates to League of Legends Wiki contributors with its applicable CC BY-SA notice. These notices identify terms and attribution only; they do not expand candidate-only permission or clear unrelated gameplay data or art.
 
 ### Champions
 

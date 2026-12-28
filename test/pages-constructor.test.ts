@@ -72,7 +72,11 @@ describe('Pages constructor', () => {
     expect(evidence).toContain(championEnvelope.sourceRevision);
     expect(evidence).toContain(championEnvelope.artifactHash);
     expect(evidence).toContain('parche de estadísticas no declarado');
-    expect(page.querySelector('.evidence-disclosure a')?.getAttribute('href')).toBe(ITEMS_7_3I_SOURCE_URL);
+    expect(evidence).toContain('MIT');
+    expect(evidence).toContain('CC BY-SA');
+    expect(evidence).toContain('Estos avisos no amplían la autorización');
+    expect(page.querySelector('.evidence-disclosure a[href*="/LICENSE"]')?.getAttribute('href')).toContain('557295e67e9627bb63eb1cd34dc34e2c26acfd63/LICENSE');
+    expect(page.querySelector('.evidence-disclosure a[href*="Copyrights"]')?.getAttribute('href')).toContain('League_of_Legends_Wiki:Copyrights');
   });
 
   it('[t_ba79603d] S1 shows package metadata and Spanish candidate state', () => {
@@ -132,8 +136,25 @@ describe('Pages constructor', () => {
     const page = mountConstructor('/WildRiftTrainer/');
     click(page.querySelector('[aria-label*="Añadir objeto desde la posición 1;"]')!);
     const selected = page.querySelector<HTMLElement>('.picker-item:not(:has(button:disabled))')!;
+    expect(selected.textContent).toContain('Candidato sin verificar');
+    expect(selected.textContent).toContain('changchiyou-wildrift-gold-efficiency-items-7.3i');
+    expect(page.querySelector('.picker-candidate-note')?.textContent).toContain('Candidato sin verificar');
+    expect(page.querySelector('.picker-candidate-note')?.textContent).toContain('changchiyou-wildrift-gold-efficiency-items-7.3i');
+    expect(page.querySelector('.picker-candidate-note a')?.getAttribute('href')).toContain('items_7_3i.yml');
     click(selected.querySelector('button')!);
     expect(page.querySelector('.candidate-pill')?.textContent).toBe('Datos candidatos · sin verificar');
+    expect(page.querySelector('.build-slot.has-item .slot-copy')?.textContent).toContain('Candidato sin verificar');
+    expect(page.querySelector('.build-slot.has-item .slot-copy')?.textContent).toContain('changchiyou-wildrift-gold-efficiency-items-7.3i');
+    expect(page.querySelector('.champion-identity')?.textContent).toContain('league-wiki-wild-rift-champion-data');
+    expect(page.querySelector('.champion-identity a')?.getAttribute('href')).toBe(championEnvelope.sourceUrl);
+    expect(page.querySelector('.picker-item')).toBeNull();
+    click(page.querySelector('.evidence-disclosure summary')!);
+    expect(page.querySelector('.evidence-disclosure')?.textContent).toContain('Los cambios exclusivos de pasivas están excluidos por la fuente');
+    expect(page.querySelector('.evidence-disclosure')?.textContent).toContain('Guiding Light');
+    expect(page.querySelector('.evidence-disclosure')?.textContent).toContain('Sacrifice');
+    expect(page.querySelector('.evidence-disclosure')?.textContent).toContain('no están incluidos ni verificados');
+    expect(page.querySelector('.evidence-disclosure')?.textContent).toContain('MIT');
+    expect(page.querySelector('.evidence-disclosure')?.textContent).toContain('CC BY-SA');
     expect(page.querySelector('.efficiency-summary')?.textContent).toContain('solo descriptiva');
     expect(page.querySelector('.efficiency-summary')?.textContent).toContain('no una puntuación de rendimiento ni una recomendación');
     expect(page.querySelector('.stat-progression .progression-stat')).toBeTruthy();
@@ -259,7 +280,7 @@ describe('Candidate build interactions', () => {
     populated = [...page.querySelectorAll('.build-slot.has-item')];
     expect(populated[0].textContent).toContain(secondName);
     expect(page.querySelector('.efficiency-summary strong')?.textContent).toBe(completedScore);
-    expect(page.querySelector('.build-slot.has-item .slot-copy small:last-child')?.textContent).not.toBe(firstPrefixBeforeMove);
+    expect(page.querySelector('.build-slot.has-item .slot-copy small:nth-of-type(2)')?.textContent).not.toBe(firstPrefixBeforeMove);
     click(page.querySelector('[aria-label^="Quitar "]')!);
     expect(page.querySelectorAll('.build-slot.has-item')).toHaveLength(1);
     expect(populated.some((slot) => slot.textContent?.includes(firstName))).toBe(true);

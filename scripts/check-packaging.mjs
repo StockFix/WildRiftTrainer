@@ -57,7 +57,12 @@ const pagesManifest = JSON.parse(await readFile(join(pagesArtifact.artifactRoot,
 if (JSON.stringify(pagesManifest) !== JSON.stringify(sourceManifest)) fail('Pages artifact does not contain the exact checked-in publication manifest');
 if (pagesManifest.status !== 'blocked' || pagesManifest.activePatchId !== null || Object.keys(pagesManifest.snapshotHashes ?? {}).length !== 0) fail('Pages artifact opens the verified-snapshot gate');
 const pagesText = [...pagesArtifact.texts.values()].join('\\n');
+const demoCandidateText = [...demoArtifact.texts.values()].join('\\n');
 if (!pagesText.includes('/WildRiftTrainer/assets/') || !pagesText.includes('7.3i') || !/candidate.*unverified|datos candidatos.*sin verificar/iu.test(pagesText)) fail('Pages artifact is missing the prefixed 7.3i candidate preview contract');
+for (const [name, text] of [['Pages', pagesText], ['local demo', demoCandidateText]]) {
+  if (!text.includes('MIT') || !text.includes('CC BY-SA') || !text.includes('557295e67e9627bb63eb1cd34dc34e2c26acfd63') || !text.includes('League of Legends Wiki')) fail(`${name} artifact is missing applicable candidate source attribution and license notices`);
+}
+if ([...publicArtifact.texts.values()].some((text) => /CC BY-SA|wildrift-gold-efficiency.*MIT/iu.test(text))) fail('verified public artifact includes candidate-only license notices');
 for (const [artifact, artifactData] of [[DEMO_ARTIFACT, demoArtifact], [PAGES_ARTIFACT, pagesArtifact]]) {
   const text = [...artifactData.texts.values()].join('\\n');
   const missingMarkers = DEMO_REQUIRED_MARKERS.filter((marker) => !marker.test(text));
